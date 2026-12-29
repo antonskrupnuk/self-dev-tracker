@@ -71,23 +71,23 @@
       background: #010204;
     }
 
-    /* ==================== TRANSPARENT OPTICAL LENS CURSOR ==================== */
+    /* ==================== ULTRA-TRANSPARENT GLASS CURSOR ==================== */
     .cursor-lens {
       position: fixed;
       top: 0;
       left: 0;
-      width: 40px;
-      height: 40px;
-      margin-left: -20px;
-      margin-top: -20px;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
       pointer-events: none;
       z-index: 9999;
       opacity: 0;
       transition:
-        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        margin 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.22s ease;
+        width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
       will-change: transform, width, height;
     }
 
@@ -100,67 +100,56 @@
       inset: 0;
       border-radius: 50%;
       background: radial-gradient(
-        circle at 32% 30%,
-        rgba(224, 242, 254, 0.11) 0%,
-        rgba(56, 189, 248, 0.04) 55%,
-        rgba(29, 78, 216, 0.015) 100%
+        circle,
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(186, 230, 253, 0.01) 48%,
+        transparent 75%
       );
-      backdrop-filter: brightness(1.24) contrast(1.06);
-      -webkit-backdrop-filter: brightness(1.24) contrast(1.06);
-      border: 1px solid rgba(186, 230, 253, 0.26);
-      box-shadow:
-        0 0 22px rgba(56, 189, 248, 0.14),
-        inset 0 0 11px rgba(186, 230, 253, 0.09);
+      backdrop-filter: brightness(1.12);
+      -webkit-backdrop-filter: brightness(1.12);
+      border: 1px solid rgba(255, 255, 255, 0);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0);
       transition:
-        border-color 0.24s ease,
-        box-shadow 0.24s ease,
-        background 0.24s ease,
-        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background 0.28s ease,
+        backdrop-filter 0.28s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cursor-lens-svg {
-      position: absolute;
-      inset: -4px;
-      width: calc(100% + 8px);
-      height: calc(100% + 8px);
-      animation: reticleSpin 26s linear infinite;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-    }
-
-    @keyframes reticleSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Interactive Hover Morph */
+    /* Subtle Transparent Glass Effect on Interactive Hover */
     .cursor-lens.is-hover {
-      width: 54px;
-      height: 54px;
-      margin-left: -27px;
-      margin-top: -27px;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
     }
 
     .cursor-lens.is-hover .cursor-lens-glass {
-      border-color: rgba(56, 189, 248, 0.56);
       background: radial-gradient(
-        circle at 35% 35%,
-        rgba(186, 230, 253, 0.14) 0%,
-        rgba(56, 189, 248, 0.05) 60%,
-        transparent 100%
+        circle at 35% 32%,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(186, 230, 253, 0.025) 52%,
+        transparent 78%
       );
+      backdrop-filter: brightness(1.22) contrast(1.04);
+      -webkit-backdrop-filter: brightness(1.22) contrast(1.04);
+      border-color: rgba(255, 255, 255, 0.11);
       box-shadow:
-        0 0 28px rgba(56, 189, 248, 0.26),
-        inset 0 0 14px rgba(56, 189, 248, 0.14);
+        inset 0 0 12px rgba(255, 255, 255, 0.08),
+        0 0 16px rgba(186, 230, 253, 0.05);
     }
 
-    .cursor-lens.is-hover .cursor-lens-svg {
-      animation-play-state: paused;
-    }
-
-    /* Subtle Click Pulse */
+    /* Barely-There Click Compression */
     .cursor-lens.is-down .cursor-lens-glass {
-      transform: scale(0.84);
-      border-color: rgba(224, 242, 254, 0.78);
+      transform: scale(0.86);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(186, 230, 253, 0.03) 55%,
+        transparent 80%
+      );
     }
 
     @media (hover: none), (pointer: coarse) {
@@ -267,12 +256,12 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(125, 211, 252, 0.06),
-        transparent 52%
+        300px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.032),
+        transparent 55%
       );
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.3s ease;
       pointer-events: none;
     }
 
@@ -1461,18 +1450,9 @@
 </head>
 <body>
 
-  <!-- Transparent Astronomical Glass Lens Cursor -->
+  <!-- Pure Transparent Glass Cursor -->
   <div class="cursor-lens" id="cursorLens" aria-hidden="true">
     <div class="cursor-lens-glass"></div>
-    <svg class="cursor-lens-svg" viewBox="0 0 64 64" fill="none">
-      <!-- Segmented orbital arcs -->
-      <circle cx="32" cy="32" r="27" stroke="rgba(186, 230, 253, 0.34)" stroke-width="0.9" stroke-dasharray="14 8 4 8" />
-      <!-- 4 Precision telescope hairlines -->
-      <line x1="32" y1="1.5" x2="32" y2="5.5" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
-      <line x1="32" y1="58.5" x2="32" y2="62.5" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
-      <line x1="1.5" y1="32" x2="5.5" y2="32" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
-      <line x1="58.5" y1="32" x2="62.5" y2="32" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
-    </svg>
   </div>
 
   <!-- Photorealistic Astrophotography Starry Sky -->
@@ -3055,11 +3035,11 @@
       active: false
     };
 
-    (function initOpticalLensCursor() {
+    (function initTransparentGlassCursor() {
       const lens = document.getElementById('cursorLens');
       if (!lens || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
-      const interactiveSelector = 'button, a, input, select, textarea, label, .task-click, .pulse-card, .cal-cell, .vibe-chip, .chip, .date-pill-btn';
+      const interactiveSelector = 'button, a, input, select, textarea, label, .task-click, .pulse-card, .cal-cell, .vibe-chip, .chip, .date-pill-btn, .nav-tab';
 
       window.addEventListener('mousemove', (e) => {
         pointer.x = e.clientX;
@@ -3071,7 +3051,6 @@
           lens.classList.add('visible');
         }
 
-        // Subtle glass specular reflection on cards
         document.querySelectorAll('.card').forEach(card => {
           const r = card.getBoundingClientRect();
           card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -3097,8 +3076,8 @@
 
       function tickLens() {
         if (pointer.active) {
-          pointer.lensX += (pointer.x - pointer.lensX) * 0.24;
-          pointer.lensY += (pointer.y - pointer.lensY) * 0.24;
+          pointer.lensX += (pointer.x - pointer.lensX) * 0.28;
+          pointer.lensY += (pointer.y - pointer.lensY) * 0.28;
           lens.style.transform = `translate3d(${pointer.lensX.toFixed(1)}px, ${pointer.lensY.toFixed(1)}px, 0)`;
         }
         requestAnimationFrame(tickLens);
@@ -3299,12 +3278,11 @@
           s.phase += s.speed;
           const glow = 0.5 + 0.5 * Math.sin(s.phase);
 
-          // Optical lens starlight boost near cursor
           let lensBoost = 0;
           if (pointer.active) {
             const dist = Math.hypot(pointer.lensX - s.x, pointer.lensY - s.y);
-            if (dist < 90) {
-              lensBoost = (1 - dist / 90) * 0.55;
+            if (dist < 65) {
+              lensBoost = (1 - dist / 65) * 0.22;
             }
           }
 
@@ -3313,7 +3291,7 @@
             ctx.globalAlpha = finalAlpha;
             ctx.fillStyle = s.color;
             ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r + lensBoost * 0.45, 0, Math.PI * 2);
+            ctx.arc(s.x, s.y, s.r + lensBoost * 0.3, 0, Math.PI * 2);
             ctx.fill();
           }
         }
