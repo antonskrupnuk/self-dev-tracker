@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#020510" />
-  <title>ASTRAL // Особистий простір</title>
+  <meta name="theme-color" content="#01040c" />
+  <title>COSMOS // Особистий простір</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #020510;
-      --bg-navy: #040b1e;
-      --bg-deep: #071333;
-      --glass: rgba(7, 15, 38, 0.58);
-      --glass-strong: rgba(5, 11, 29, 0.82);
-      --glass-hover: rgba(12, 24, 58, 0.72);
-      --border: rgba(110, 168, 254, 0.14);
-      --border-bright: rgba(56, 189, 248, 0.36);
-      --text: #f1f6ff;
-      --text-soft: #96add6;
-      --text-muted: #536991;
-      --blue-core: #2563eb;
-      --blue-glow: #3b82f6;
+      --bg-void: #01040c;
+      --bg-abyss: #03091a;
+      --bg-midnight: #06122e;
+      --glass: rgba(6, 14, 36, 0.56);
+      --glass-deep: rgba(3, 8, 22, 0.78);
+      --glass-hover: rgba(11, 24, 58, 0.72);
+      --border: rgba(96, 165, 250, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.38);
+      --text: #f0f6ff;
+      --text-soft: #93add6;
+      --text-muted: #4f6791;
+      --blue-core: #1d4ed8;
+      --blue-bright: #3b82f6;
       --cyan: #38bdf8;
-      --indigo: #6366f1;
-      /* Priority Colors */
+      --ice: #bae6fd;
+      /* Priorities */
       --prio-high: #f43f5e;
       --prio-high-bg: rgba(244, 63, 94, 0.14);
       --prio-high-border: rgba(244, 63, 94, 0.38);
@@ -35,9 +35,8 @@
       --prio-low: #38bdf8;
       --prio-low-bg: rgba(56, 189, 248, 0.13);
       --prio-low-border: rgba(56, 189, 248, 0.34);
-      /* Status */
       --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-bg: rgba(16, 185, 129, 0.15);
       --radius-2xl: 26px;
       --radius-xl: 20px;
       --radius-lg: 14px;
@@ -61,7 +60,7 @@
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.52;
-      padding-bottom: 115px;
+      padding-bottom: 135px;
     }
 
     ::selection {
@@ -69,112 +68,104 @@
       color: #fff;
     }
 
-    /* Deep Starry Night Background */
-    .cosmos-bg {
+    /* Deep Volumetric Space Background */
+    .space-backdrop {
       position: fixed;
       inset: 0;
-      z-index: -3;
+      z-index: -4;
       background:
-        radial-gradient(ellipse 80% 55% at 20% 10%, rgba(16, 44, 118, 0.42) 0%, transparent 60%),
-        radial-gradient(ellipse 70% 50% at 85% 20%, rgba(10, 32, 92, 0.48) 0%, transparent 58%),
-        radial-gradient(ellipse 90% 60% at 50% 100%, rgba(13, 48, 132, 0.38) 0%, transparent 65%),
-        linear-gradient(180deg, #02040d 0%, #040b1f 48%, #020614 100%);
+        radial-gradient(ellipse 85% 60% at 15% 8%, rgba(15, 42, 115, 0.45) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 55% at 88% 18%, rgba(8, 30, 88, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 95% 65% at 50% 100%, rgba(12, 46, 130, 0.42) 0%, transparent 68%),
+        linear-gradient(180deg, #01030a 0%, #03091c 45%, #010512 100%);
     }
 
-    .nebula {
+    .nebula-cloud {
       position: fixed;
       border-radius: 50%;
-      filter: blur(110px);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -3;
+      opacity: 0.45;
+      animation: cloudFloat 28s ease-in-out infinite alternate;
+    }
+
+    .cloud-1 {
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, #1e3a8a, transparent 70%);
+      top: -180px;
+      left: -140px;
+    }
+
+    .cloud-2 {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, #0369a1, transparent 70%);
+      bottom: 4%;
+      right: -150px;
+      animation-delay: -10s;
+      animation-duration: 34s;
+    }
+
+    .cloud-3 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, #172554, transparent 70%);
+      top: 38%;
+      left: 34%;
+      animation-delay: -18s;
+    }
+
+    @keyframes cloudFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.07); }
+      100% { transform: translate(-30px, 35px) scale(0.95); }
+    }
+
+    /* Subtle Giant Background Orbit Rings */
+    .bg-orbit {
+      position: fixed;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.045);
       pointer-events: none;
       z-index: -2;
-      opacity: 0.48;
-      animation: nebulaDrift 26s ease-in-out infinite alternate;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
     }
 
-    .nebula-1 {
-      width: 560px;
-      height: 560px;
-      background: radial-gradient(circle, #1e40af, transparent 70%);
-      top: -160px;
-      left: -120px;
-    }
+    .bg-orbit-1 { width: 780px; height: 780px; }
+    .bg-orbit-2 { width: 1220px; height: 1220px; border-style: dashed; border-color: rgba(96, 165, 250, 0.035); }
 
-    .nebula-2 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, #0369a1, transparent 70%);
-      bottom: 8%;
-      right: -140px;
-      animation-delay: -9s;
-      animation-duration: 32s;
-    }
-
-    .nebula-3 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, #172554, transparent 70%);
-      top: 40%;
-      left: 38%;
-      animation-delay: -16s;
-    }
-
-    @keyframes nebulaDrift {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -25px) scale(1.06); }
-      100% { transform: translate(-25px, 30px) scale(0.96); }
-    }
-
-    #starCanvas {
+    #cosmosCanvas {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
     }
 
-    /* Ultra-subtle Transparent Cursor Aurora (No solid dot, no ring) */
-    .cursor-aura {
-      position: fixed;
-      width: 480px;
-      height: 480px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(56, 189, 248, 0.065) 0%,
-        rgba(37, 99, 235, 0.028) 32%,
-        rgba(15, 23, 42, 0) 68%
-      );
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 50;
-      mix-blend-mode: screen;
-      will-change: left, top;
-    }
-
-    @media (hover: none) and (pointer: coarse) {
-      .cursor-aura { display: none; }
-    }
-
-    /* Layout */
+    /* Main Layout */
     .shell {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 22px 18px 0;
+      padding: 20px 18px 0;
     }
 
-    /* Top Header */
+    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 13px 20px;
+      padding: 12px 20px;
       margin-bottom: 24px;
-      background: rgba(5, 11, 28, 0.62);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      background: rgba(4, 10, 26, 0.62);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px rgba(0, 0, 0, 0.5);
     }
 
     .brand {
@@ -183,24 +174,32 @@
       gap: 13px;
     }
 
-    .brand-orb {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
+    .brand-sphere {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc 0%, #2563eb 48%, #091536 95%);
       box-shadow:
-        0 0 24px rgba(37, 99, 235, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        0 0 22px rgba(56, 189, 248, 0.45),
+        inset -4px -4px 10px rgba(0, 0, 0, 0.65),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.45);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-sphere::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      transform: rotateX(68deg) rotateY(-18deg);
     }
 
     .brand-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       letter-spacing: -0.02em;
       background: linear-gradient(95deg, #ffffff 10%, #bae6fd 65%, #60a5fa 100%);
       -webkit-background-clip: text;
@@ -208,31 +207,43 @@
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-soft);
       text-transform: capitalize;
     }
 
-    .header-right {
+    .topbar-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    /* Premium Glass Cards */
+    .live-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ice);
+      background: rgba(8, 18, 46, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Glass Cards */
     .card {
       position: relative;
-      background: linear-gradient(160deg, rgba(8, 17, 42, 0.68) 0%, rgba(3, 8, 22, 0.84) 100%);
-      backdrop-filter: blur(24px) saturate(135%);
-      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      background: linear-gradient(160deg, rgba(7, 16, 40, 0.68) 0%, rgba(2, 7, 20, 0.85) 100%);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
       border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
       padding: 22px;
       box-shadow:
         inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-        0 20px 50px rgba(0, 0, 0, 0.55);
+        0 22px 52px rgba(0, 0, 0, 0.58);
       overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
     .card::before {
@@ -241,38 +252,31 @@
       inset: 0;
       background: radial-gradient(
         460px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(56, 189, 248, 0.075),
-        transparent 45%
+        rgba(56, 189, 248, 0.08),
+        transparent 46%
       );
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
     }
 
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover {
-      border-color: rgba(96, 165, 250, 0.28);
-    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: rgba(96, 165, 250, 0.28); }
 
     /* Views */
     .view {
       display: none;
-      animation: fadeScale 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: planetArrive 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .view.active {
-      display: block;
-    }
+    .view.active { display: block; }
 
-    @keyframes fadeScale {
-      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+    @keyframes planetArrive {
+      from { opacity: 0; transform: translateY(14px) scale(0.988); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Typography & Section Headers */
+    /* Headers & Badges */
     .card-head {
       display: flex;
       align-items: center;
@@ -284,7 +288,7 @@
 
     .card-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       display: flex;
@@ -303,7 +307,7 @@
       color: #93c5fd;
     }
 
-    /* Inputs & Buttons */
+    /* Form Controls */
     .form-row {
       display: flex;
       gap: 9px;
@@ -312,12 +316,11 @@
 
     input[type="text"],
     input[type="number"],
-    input[type="time"],
     select,
     textarea {
       width: 100%;
-      background: rgba(2, 6, 18, 0.76);
-      border: 1px solid rgba(110, 168, 254, 0.16);
+      background: rgba(2, 6, 18, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.16);
       color: var(--text);
       padding: 11px 14px;
       border-radius: var(--radius-lg);
@@ -325,11 +328,6 @@
       font-size: 0.9rem;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    input[type="time"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.8) sepia(1) saturate(3) hue-rotate(180deg);
-      cursor: pointer;
     }
 
     input::placeholder,
@@ -341,7 +339,7 @@
     select:focus,
     textarea:focus {
       border-color: var(--cyan);
-      background: rgba(4, 10, 28, 0.92);
+      background: rgba(4, 10, 28, 0.94);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
     }
 
@@ -360,7 +358,7 @@
       justify-content: center;
       gap: 7px;
       white-space: nowrap;
-      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
@@ -369,12 +367,10 @@
       box-shadow: 0 8px 28px rgba(56, 189, 248, 0.42);
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-ghost {
-      background: rgba(10, 21, 52, 0.55);
+      background: rgba(9, 19, 48, 0.58);
       border: 1px solid var(--border);
       color: var(--text-soft);
       box-shadow: none;
@@ -382,8 +378,8 @@
 
     .btn-ghost:hover {
       color: #fff;
-      background: rgba(18, 36, 84, 0.72);
-      border-color: var(--border-bright);
+      background: rgba(16, 34, 80, 0.74);
+      border-color: var(--border-glow);
       box-shadow: none;
     }
 
@@ -397,7 +393,7 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: rgba(9, 19, 46, 0.6);
+      background: rgba(8, 18, 44, 0.65);
       border: 1px solid var(--border);
       color: var(--text-soft);
       cursor: pointer;
@@ -427,13 +423,81 @@
       background: rgba(251, 191, 36, 0.14);
     }
 
-    /* ==================== 1. HOME ==================== */
+    /* ==================== 1. TRANSFORMATION PLANET ==================== */
+    .transform-hero {
+      background: linear-gradient(135deg, rgba(10, 26, 70, 0.76) 0%, rgba(3, 8, 22, 0.9) 100%);
+      border-color: rgba(56, 189, 248, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .transform-form-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .transform-form-grid { grid-template-columns: 1fr; }
+    }
+
+    .transform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .transform-card {
+      background: rgba(3, 8, 22, 0.76);
+      border: 1px solid rgba(96, 165, 250, 0.14);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .transform-card:hover {
+      border-color: rgba(56, 189, 248, 0.36);
+      transform: translateY(-2px);
+    }
+
+    .transform-card.done-state {
+      border-color: rgba(16, 185, 129, 0.32);
+      background: linear-gradient(155deg, rgba(6, 26, 34, 0.72), rgba(3, 8, 22, 0.85));
+    }
+
+    .t-status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .t-active { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28); }
+    .t-habit { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28); }
+    .t-done { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
+
+    .t-vector-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 18, 46, 0.75);
+      border-left: 2.5px solid var(--cyan);
+      font-size: 0.84rem;
+      color: var(--ice);
+    }
+
+    /* ==================== 2. HOME PLANET ==================== */
     .hero-banner {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 24px;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       background: linear-gradient(135deg, rgba(12, 29, 76, 0.78) 0%, rgba(4, 10, 26, 0.9) 100%);
       border-color: rgba(56, 189, 248, 0.25);
     }
@@ -493,7 +557,7 @@
       gap: 11px;
       height: 86px;
       padding: 12px 16px;
-      background: rgba(2, 6, 18, 0.62);
+      background: rgba(2, 6, 18, 0.65);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
     }
@@ -530,8 +594,55 @@
       color: var(--text-muted);
     }
 
-    .w-col.today .w-day {
-      color: var(--cyan);
+    .w-col.today .w-day { color: var(--cyan); }
+
+    /* Home Pulse Strip (3 live widgets) */
+    .pulse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .pulse-grid { grid-template-columns: 1fr; }
+    }
+
+    .pulse-card {
+      padding: 16px 18px;
+      cursor: pointer;
+    }
+
+    .pulse-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .pulse-kicker {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .pulse-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pulse-sub {
+      font-size: 0.79rem;
+      color: var(--text-soft);
     }
 
     .dual-grid {
@@ -548,7 +659,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      max-height: 440px;
+      max-height: 420px;
       overflow-y: auto;
       padding-right: 3px;
     }
@@ -566,7 +677,7 @@
       gap: 12px;
       padding: 12px 14px;
       background: rgba(3, 8, 22, 0.65);
-      border: 1px solid rgba(110, 168, 254, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.1);
       border-radius: var(--radius-lg);
       transition: all 0.2s ease;
     }
@@ -618,7 +729,7 @@
       color: var(--text-muted);
     }
 
-    /* ==================== 2. CALENDAR ==================== */
+    /* ==================== 3. CALENDAR PLANET ==================== */
     .cal-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -667,7 +778,7 @@
       aspect-ratio: 1 / 0.92;
       min-height: 52px;
       background: rgba(3, 8, 22, 0.62);
-      border: 1px solid rgba(110, 168, 254, 0.09);
+      border: 1px solid rgba(96, 165, 250, 0.09);
       border-radius: var(--radius-lg);
       padding: 7px 6px;
       display: flex;
@@ -685,9 +796,7 @@
       transform: translateY(-1px);
     }
 
-    .cal-cell.other-month {
-      opacity: 0.32;
-    }
+    .cal-cell.other-month { opacity: 0.3; }
 
     .cal-cell.is-today {
       border-color: rgba(56, 189, 248, 0.55);
@@ -724,6 +833,66 @@
     .cal-dot.medium { background: var(--prio-med); box-shadow: 0 0 6px var(--prio-med); }
     .cal-dot.low { background: var(--prio-low); box-shadow: 0 0 6px var(--prio-low); }
 
+    /* Custom Space Time Picker (Zero native browser popups) */
+    .time-picker-box {
+      background: rgba(2, 6, 18, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      margin-bottom: 11px;
+    }
+
+    .time-picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .time-selects {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .time-selects select {
+      width: auto;
+      padding: 5px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      background: rgba(8, 18, 46, 0.95);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .quick-times {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-time-btn {
+      background: rgba(8, 18, 46, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-time-btn:hover { border-color: var(--cyan); color: #fff; }
+    .q-time-btn.active {
+      background: rgba(37, 99, 235, 0.32);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
     .prio-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -732,22 +901,22 @@
     }
 
     .prio-opt {
-      padding: 9px 8px;
+      padding: 9px 6px;
       border-radius: var(--radius-md);
       background: rgba(3, 8, 22, 0.72);
       border: 1px solid var(--border);
       color: var(--text-soft);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.18s ease;
     }
 
-    .prio-opt:hover { border-color: var(--border-bright); color: #fff; }
+    .prio-opt:hover { border-color: var(--border-glow); color: #fff; }
 
     .prio-opt.active[data-prio="high"] {
       background: var(--prio-high-bg);
@@ -774,7 +943,7 @@
       gap: 10px;
       padding: 12px 14px;
       background: rgba(3, 8, 22, 0.72);
-      border: 1px solid rgba(110, 168, 254, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.12);
       border-left-width: 3.5px;
       border-radius: var(--radius-lg);
       margin-bottom: 9px;
@@ -798,7 +967,7 @@
     .event-badge.medium { background: var(--prio-med-bg); color: #fcd34d; }
     .event-badge.low { background: var(--prio-low-bg); color: #7dd3fc; }
 
-    /* ==================== 3. HABITS ==================== */
+    /* ==================== 4. HABITS PLANET ==================== */
     .habit-row {
       display: flex;
       align-items: center;
@@ -806,7 +975,7 @@
       gap: 16px;
       padding: 16px 18px;
       background: rgba(3, 8, 22, 0.7);
-      border: 1px solid rgba(110, 168, 254, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.12);
       border-radius: var(--radius-xl);
       margin-bottom: 12px;
       flex-wrap: wrap;
@@ -860,7 +1029,7 @@
       height: 38px;
       border-radius: 9px;
       background: rgba(7, 15, 38, 0.82);
-      border: 1px solid rgba(110, 168, 254, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -879,21 +1048,21 @@
 
     .strip-day.today { border-color: var(--cyan); }
 
-    /* ==================== 4. BOOKS ==================== */
+    /* ==================== 5. BOOKS PLANET ==================== */
     .chip-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .chip {
-      background: rgba(5, 11, 29, 0.75);
+      background: rgba(5, 11, 29, 0.78);
       border: 1px solid var(--border);
       color: var(--text-soft);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -902,7 +1071,7 @@
       transition: all 0.18s ease;
     }
 
-    .chip:hover { border-color: var(--border-bright); color: #fff; }
+    .chip:hover { border-color: var(--border-glow); color: #fff; }
 
     .chip.active {
       background: linear-gradient(135deg, rgba(29, 78, 216, 0.85), rgba(2, 132, 199, 0.85));
@@ -919,7 +1088,7 @@
 
     .book-item {
       background: rgba(3, 8, 22, 0.74);
-      border: 1px solid rgba(110, 168, 254, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.12);
       border-radius: var(--radius-xl);
       padding: 18px;
       display: flex;
@@ -946,15 +1115,15 @@
     .tag-want { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28); }
     .tag-done { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
 
-    /* ==================== 5. JOURNAL ==================== */
+    /* ==================== 6. JOURNAL PLANET ==================== */
     .journal-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr 1.18fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       .journal-grid { grid-template-columns: 1fr; }
     }
 
@@ -962,56 +1131,102 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .vibe-chip {
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(3, 8, 22, 0.75);
+      background: rgba(3, 8, 22, 0.78);
       border: 1px solid var(--border);
       color: var(--text-soft);
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.16s ease;
     }
 
-    .vibe-chip:hover { border-color: var(--border-bright); color: #fff; }
+    .vibe-chip:hover { border-color: var(--border-glow); color: #fff; }
     .vibe-chip.active {
-      background: rgba(37, 99, 235, 0.24);
+      background: rgba(37, 99, 235, 0.26);
       border-color: var(--cyan);
       color: #bae6fd;
     }
 
-    .prompt-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+    .tag-del-x {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      padding: 0 2px;
+      border-radius: 50%;
     }
 
-    .prompt-btn {
-      background: rgba(14, 30, 72, 0.55);
-      border: 1px dashed rgba(96, 165, 250, 0.3);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 8px;
+    .tag-del-x:hover {
+      opacity: 1;
+      color: #fda4af;
+    }
+
+    /* Date History Archive Box in Journal */
+    .archive-box {
+      background: rgba(2, 6, 18, 0.74);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .archive-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    .archive-dates-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .archive-dates-strip::-webkit-scrollbar { height: 4px; }
+    .archive-dates-strip::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+    }
+
+    .date-pill-btn {
+      background: rgba(8, 18, 46, 0.82);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
 
-    .prompt-btn:hover {
-      background: rgba(37, 99, 235, 0.25);
-      border-style: solid;
+    .date-pill-btn:hover { border-color: var(--cyan); color: #fff; }
+    .date-pill-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      border-color: var(--cyan);
       color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
     .entry-card {
-      background: rgba(3, 8, 22, 0.72);
-      border: 1px solid rgba(110, 168, 254, 0.12);
+      background: rgba(3, 8, 22, 0.74);
+      border: 1px solid rgba(96, 165, 250, 0.12);
       border-radius: var(--radius-xl);
       padding: 16px 18px;
       margin-bottom: 12px;
@@ -1020,7 +1235,7 @@
 
     .entry-card.is-pinned {
       border-color: rgba(251, 191, 36, 0.35);
-      background: linear-gradient(155deg, rgba(24, 24, 48, 0.78), rgba(3, 8, 22, 0.85));
+      background: linear-gradient(155deg, rgba(22, 22, 46, 0.8), rgba(3, 8, 22, 0.86));
     }
 
     .entry-top {
@@ -1055,85 +1270,163 @@
       border-radius: 999px;
     }
 
-    /* ==================== FLOATING BOTTOM DOCK ==================== */
-    .dock-wrap {
+    /* ==================== PLANETARY ORBIT NAVIGATION DOCK ==================== */
+    .solar-dock-wrap {
       position: fixed;
-      bottom: 18px;
+      bottom: 14px;
       left: 0;
       right: 0;
       display: flex;
       justify-content: center;
-      padding: 0 12px;
+      padding: 0 10px;
       z-index: 100;
       pointer-events: none;
     }
 
-    .dock {
+    .solar-dock {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 7px;
-      background: rgba(4, 10, 26, 0.82);
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      border: 1px solid rgba(96, 165, 250, 0.24);
-      border-radius: 24px;
+      gap: 8px;
+      padding: 9px 14px;
+      background: rgba(3, 8, 22, 0.78);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 32px;
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.8),
-        0 0 32px rgba(29, 78, 216, 0.22),
+        0 22px 55px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(29, 78, 216, 0.22),
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
     }
 
-    .dock-btn {
+    .solar-dock::-webkit-scrollbar { display: none; }
+
+    .planet-nav {
       background: transparent;
-      border: none;
-      color: var(--text-soft);
-      padding: 10px 15px;
-      border-radius: 17px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      padding: 7px 11px;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 6px;
+      color: var(--text-soft);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      min-width: 82px;
+      position: relative;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .dock-btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    .dock-btn:hover {
+    .planet-nav:hover {
       color: #fff;
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(37, 99, 235, 0.12);
+      transform: translateY(-3px);
     }
 
-    .dock-btn.active {
+    .planet-nav.active {
       color: #fff;
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
-      box-shadow:
-        0 6px 20px rgba(37, 99, 235, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.28), rgba(6, 16, 42, 0.6));
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.2);
+    }
+
+    /* 3D Animated Planet Orbs */
+    .planet-orb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: planetBob 4.2s ease-in-out infinite;
+    }
+
+    .planet-nav:nth-child(2) .planet-orb { animation-delay: -0.7s; }
+    .planet-nav:nth-child(3) .planet-orb { animation-delay: -1.4s; }
+    .planet-nav:nth-child(4) .planet-orb { animation-delay: -2.1s; }
+    .planet-nav:nth-child(5) .planet-orb { animation-delay: -2.8s; }
+    .planet-nav:nth-child(6) .planet-orb { animation-delay: -3.5s; }
+
+    @keyframes planetBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
+    }
+
+    .planet-nav:hover .planet-orb,
+    .planet-nav.active .planet-orb {
+      transform: scale(1.16) translateY(-2px);
+    }
+
+    /* Orbital Ring around planets */
+    .planet-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      transform: rotateX(70deg) rotateY(-18deg);
+      pointer-events: none;
+      transition: border-color 0.3s ease, transform 0.5s ease;
+    }
+
+    .planet-nav.active .planet-ring {
+      border-color: #7dd3fc;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      transform: rotateX(66deg) rotateY(18deg) scale(1.08);
+    }
+
+    /* Individual Planet Shaders */
+    /* 1. Трансформація (Pulsar Cyan-Sapphire) */
+    .p-transform {
+      background: radial-gradient(circle at 30% 28%, #e0f2fe 0%, #38bdf8 32%, #1d4ed8 72%, #050c24 100%);
+      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.7), 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+    /* 2. Головна (Deep Royal Terra) */
+    .p-home {
+      background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 45%, #1e3a8a 78%, #04091c 100%);
+      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(37, 99, 235, 0.45);
+    }
+    /* 3. Календар (Ringed Azure Giant) */
+    .p-calendar {
+      background: radial-gradient(circle at 30% 30%, #bae6fd 0%, #0284c7 42%, #172554 80%, #030716 100%);
+      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(2, 132, 199, 0.42);
+    }
+    /* 4. Звички (Electric Storm Cobalt) */
+    .p-habits {
+      background: radial-gradient(circle at 28% 26%, #67e8f9 0%, #0ea5e9 38%, #1e40af 76%, #04081a 100%);
+      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(14, 165, 233, 0.45);
+    }
+    /* 5. Книги (Astral Indigo-Blue Moon) */
+    .p-books {
+      background: radial-gradient(circle at 32% 28%, #c7d2fe 0%, #4f46e5 44%, #1e1b4b 80%, #030617 100%);
+      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(99, 102, 241, 0.42);
+    }
+    /* 6. Щоденник (Silver-Blue Lunar Archive) */
+    .p-journal {
+      background: radial-gradient(circle at 30% 28%, #f0f9ff 0%, #7dd3fc 38%, #1e3a8a 78%, #03081a 100%);
+      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(125, 211, 252, 0.4);
     }
 
     @media (max-width: 640px) {
-      .dock {
-        width: 100%;
-        justify-content: space-between;
+      .solar-dock {
+        padding: 7px 8px;
         gap: 3px;
-        padding: 6px;
+        border-radius: 26px;
       }
-      .dock-btn {
-        flex: 1;
-        flex-direction: column;
-        gap: 4px;
-        padding: 8px 4px;
-        font-size: 0.69rem;
-        border-radius: 15px;
+      .planet-nav {
+        min-width: 62px;
+        padding: 6px 4px;
+        font-size: 0.64rem;
+        gap: 5px;
+      }
+      .planet-orb {
+        width: 24px;
+        height: 24px;
       }
     }
 
@@ -1141,7 +1434,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 16, 0.8);
+      background: rgba(1, 4, 12, 0.82);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -1155,12 +1448,12 @@
     .modal-panel {
       width: 100%;
       max-width: 460px;
-      background: linear-gradient(165deg, #091432 0%, #030818 100%);
-      border: 1px solid rgba(96, 165, 250, 0.26);
+      background: linear-gradient(165deg, #081330 0%, #020614 100%);
+      border: 1px solid rgba(96, 165, 250, 0.28);
       border-radius: var(--radius-2xl);
       padding: 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
-      animation: fadeScale 0.2s ease;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
+      animation: planetArrive 0.22s ease;
     }
 
     .f-group { margin-bottom: 13px; }
@@ -1174,7 +1467,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 34px 16px;
+      padding: 32px 16px;
       border: 1px dashed rgba(96, 165, 250, 0.2);
       border-radius: var(--radius-xl);
       color: var(--text-muted);
@@ -1199,7 +1492,7 @@
     }
 
     .toast {
-      background: rgba(6, 15, 38, 0.94);
+      background: rgba(5, 13, 34, 0.95);
       border: 1px solid var(--cyan);
       color: #fff;
       padding: 10px 16px;
@@ -1207,58 +1500,104 @@
       font-size: 0.84rem;
       font-weight: 600;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-      animation: fadeScale 0.2s ease;
+      animation: planetArrive 0.2s ease;
     }
   </style>
 </head>
 <body>
 
-  <!-- Starry Midnight Cosmos -->
-  <div class="cosmos-bg"></div>
-  <div class="nebula nebula-1"></div>
-  <div class="nebula nebula-2"></div>
-  <div class="nebula nebula-3"></div>
-  <canvas id="starCanvas"></canvas>
-
-  <!-- Subtle Transparent Cursor Aurora -->
-  <div class="cursor-aura" id="cursorAura"></div>
+  <!-- Living Deep Space Background -->
+  <div class="space-backdrop"></div>
+  <div class="nebula-cloud cloud-1"></div>
+  <div class="nebula-cloud cloud-2"></div>
+  <div class="nebula-cloud cloud-3"></div>
+  <div class="bg-orbit bg-orbit-1"></div>
+  <div class="bg-orbit bg-orbit-2"></div>
+  <canvas id="cosmosCanvas"></canvas>
 
   <div class="shell">
-    <!-- Top Bar -->
+    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-orb">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"></path>
-          </svg>
-        </div>
+        <div class="brand-sphere"></div>
         <div>
-          <div class="brand-name">ASTRAL // TRACKER</div>
+          <div class="brand-name">COSMOS // PERSONAL OS</div>
           <div class="brand-sub" id="todayHeaderLabel">Сьогодні</div>
         </div>
       </div>
 
-      <div class="header-right">
+      <div class="topbar-right">
+        <div class="live-clock" id="liveClock">00:00</div>
         <button class="btn btn-ghost btn-sm" onclick="openModal('backupModal')">💾 Бекап</button>
       </div>
     </header>
 
-    <!-- 1. ГОЛОВНА -->
+    <!-- 1. ПЛАНЕТА: ТРАНСФОРМАЦІЯ (ПЕРЕД ГОЛОВНОЮ) -->
+    <section id="view-transform" class="view">
+      <div class="card transform-hero">
+        <div class="card-head">
+          <div class="card-title">
+            <span>💠 Трансформація — що я хочу змінити в собі</span>
+            <span class="pill-badge" id="transformCountPill">0</span>
+          </div>
+        </div>
+
+        <form class="transform-form-grid" onsubmit="addTransformation(event)">
+          <input type="text" id="transformWhatInput" placeholder="Що саме хочу змінити в собі? (напр. Перестати відкладати справи)" required />
+          <input type="text" id="transformHowInput" placeholder="На що замінити / як діяти (необов'язково)..." />
+          <button type="submit" class="btn">+ Додати вектор</button>
+        </form>
+      </div>
+
+      <div id="transformContainer"></div>
+    </section>
+
+    <!-- 2. ПЛАНЕТА: ГОЛОВНА -->
     <section id="view-home" class="view active">
       <div class="card hero-banner">
         <div>
-          <div class="hero-tag">✦ Прогрес тижня</div>
+          <div class="hero-tag">✦ Пульс тижня</div>
           <div class="hero-metric">
             <div class="hero-num" id="weekTasksNum">0</div>
             <div class="hero-desc">задач виконано за цей тиждень</div>
           </div>
-          <div class="hero-footnote" id="weekTasksSub">Сьогодні закрито: 0 • За весь час: 0</div>
+          <div class="hero-footnote" id="weekTasksSub">Сьогодні закрито: 0 • За весь час: 0 • День пройшов на 0%</div>
         </div>
         <div class="week-chart" id="weekChartBars"></div>
       </div>
 
+      <!-- 3 Live Summary Cards from other Planets -->
+      <div class="pulse-grid">
+        <div class="card pulse-card" onclick="goPlanet('transform')">
+          <div class="pulse-kicker">
+            <span>💠 Фокус трансформації</span>
+            <span>→</span>
+          </div>
+          <div class="pulse-main" id="pulseTransformTitle">Немає активних цілей змін</div>
+          <div class="pulse-sub" id="pulseTransformSub">Натисни, щоб задати те, що хочеш змінити</div>
+        </div>
+
+        <div class="card pulse-card" onclick="goPlanet('habits')">
+          <div class="pulse-kicker">
+            <span>⚡ Звички сьогодні</span>
+            <span id="pulseHabitsRatio">0/0</span>
+          </div>
+          <div class="pulse-main" id="pulseHabitsMain">Ще не додано звичок</div>
+          <div class="pulse-sub" id="pulseHabitsSub">Перейти до планети звичок</div>
+        </div>
+
+        <div class="card pulse-card" onclick="goPlanet('calendar')">
+          <div class="pulse-kicker">
+            <span>🗓️ Найближча подія</span>
+            <span>→</span>
+          </div>
+          <div class="pulse-main" id="pulseCalTitle">Запланованих подій немає</div>
+          <div class="pulse-sub" id="pulseCalSub">Відкрити календар подій</div>
+        </div>
+      </div>
+
+      <!-- Daily & All-Time Tasks -->
       <div class="dual-grid">
-        <!-- Daily Tasks -->
         <div class="card">
           <div class="card-head">
             <div class="card-title">
@@ -1267,13 +1606,12 @@
             </div>
           </div>
           <form class="form-row" onsubmit="addTask(event, 'daily')">
-            <input type="text" id="dailyInput" placeholder="План на сьогодні..." required />
+            <input type="text" id="dailyInput" placeholder="Що треба зробити сьогодні?" required />
             <button type="submit" class="btn">+ Додати</button>
           </form>
           <div class="scroll-list" id="dailyList"></div>
         </div>
 
-        <!-- General All-Time Tasks -->
         <div class="card">
           <div class="card-head">
             <div class="card-title">
@@ -1282,7 +1620,7 @@
             </div>
           </div>
           <form class="form-row" onsubmit="addTask(event, 'general')">
-            <input type="text" id="generalInput" placeholder="Справа на весь час..." required />
+            <input type="text" id="generalInput" placeholder="Глобальна задача на весь час..." required />
             <button type="submit" class="btn">+ Додати</button>
           </form>
           <div class="scroll-list" id="generalList"></div>
@@ -1290,13 +1628,12 @@
       </div>
     </section>
 
-    <!-- 2. КАЛЕНДАР -->
+    <!-- 3. ПЛАНЕТА: КАЛЕНДАР -->
     <section id="view-calendar" class="view">
       <div class="cal-layout">
-        <!-- Calendar Grid -->
         <div class="card">
           <div class="card-head">
-            <div class="card-title">🗓️ Календар подій</div>
+            <div class="card-title">🗓️ Календар</div>
             <div class="cal-nav">
               <button class="icon-action" onclick="changeMonth(-1)" title="Попередній місяць">‹</button>
               <div class="cal-month-title" id="calMonthLabel">Грудень 2026</div>
@@ -1311,13 +1648,12 @@
           <div class="cal-grid" id="calendarGrid"></div>
 
           <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; font-size:0.76rem; color:var(--text-soft);">
-            <span><span class="cal-dot high" style="display:inline-block; margin-right:5px;"></span>Дуже важлива</span>
-            <span><span class="cal-dot medium" style="display:inline-block; margin-right:5px;"></span>Важлива</span>
-            <span><span class="cal-dot low" style="display:inline-block; margin-right:5px;"></span>Таке собі</span>
+            <span><span class="cal-dot high" style="display:inline-block; margin-right:5px;"></span>Дуже важливо</span>
+            <span><span class="cal-dot medium" style="display:inline-block; margin-right:5px;"></span>Важливо</span>
+            <span><span class="cal-dot low" style="display:inline-block; margin-right:5px;"></span>Звичайне</span>
           </div>
         </div>
 
-        <!-- Selected Day Events -->
         <div style="display:flex; flex-direction:column; gap:20px;">
           <div class="card">
             <div class="card-head">
@@ -1326,15 +1662,34 @@
             </div>
 
             <form onsubmit="addCalendarEvent(event)">
-              <div class="form-row" style="margin-bottom:10px;">
+              <div style="margin-bottom:10px;">
                 <input type="text" id="eventTitleInput" placeholder="Що заплановано на цей день?" required />
-                <input type="time" id="eventTimeInput" style="width:118px; flex-shrink:0;" title="Час (необов'язково)" />
+              </div>
+
+              <!-- Custom Cosmic Time Selector (No native popup) -->
+              <div class="time-picker-box">
+                <div class="time-picker-top">
+                  <span>🕒 Час події (необов'язково)</span>
+                  <div class="time-selects">
+                    <select id="eventHourSel" onchange="syncCustomTime()"></select>
+                    <span>:</span>
+                    <select id="eventMinSel" onchange="syncCustomTime()"></select>
+                  </div>
+                </div>
+                <div class="quick-times" id="quickTimeChips">
+                  <button type="button" class="q-time-btn active" data-t="" onclick="setQuickTime('', this)">Без часу</button>
+                  <button type="button" class="q-time-btn" data-t="09:00" onclick="setQuickTime('09:00', this)">09:00</button>
+                  <button type="button" class="q-time-btn" data-t="12:00" onclick="setQuickTime('12:00', this)">12:00</button>
+                  <button type="button" class="q-time-btn" data-t="15:00" onclick="setQuickTime('15:00', this)">15:00</button>
+                  <button type="button" class="q-time-btn" data-t="18:00" onclick="setQuickTime('18:00', this)">18:00</button>
+                  <button type="button" class="q-time-btn" data-t="21:00" onclick="setQuickTime('21:00', this)">21:00</button>
+                </div>
               </div>
 
               <div class="prio-selector" id="eventPrioSelector">
-                <button type="button" class="prio-opt active" data-prio="high" onclick="selectEventPrio(this)">🔴 Дуже важлива</button>
-                <button type="button" class="prio-opt" data-prio="medium" onclick="selectEventPrio(this)">🟡 Важлива</button>
-                <button type="button" class="prio-opt" data-prio="low" onclick="selectEventPrio(this)">🔵 Таке собі</button>
+                <button type="button" class="prio-opt active" data-prio="high" onclick="selectEventPrio(this)">🔴 Дуже важливо</button>
+                <button type="button" class="prio-opt" data-prio="medium" onclick="selectEventPrio(this)">🟡 Важливо</button>
+                <button type="button" class="prio-opt" data-prio="low" onclick="selectEventPrio(this)">🔵 Звичайне</button>
               </div>
 
               <button type="submit" class="btn" style="width:100%;">+ Записати в календар</button>
@@ -1353,18 +1708,18 @@
       </div>
     </section>
 
-    <!-- 3. ЗВИЧКИ -->
+    <!-- 4. ПЛАНЕТА: ЗВИЧКИ -->
     <section id="view-habits" class="view">
       <div class="card">
         <div class="card-head">
           <div class="card-title">
-            <span>🔥 Мої звички</span>
+            <span>⚡ Мої щоденні звички</span>
             <span class="pill-badge" id="habitsPill">0/0 сьогодні</span>
           </div>
         </div>
 
         <form class="form-row" onsubmit="addHabit(event)" style="max-width:640px;">
-          <input type="text" id="habitInput" placeholder="Додай звичку, яка буде з тобою щодня..." required />
+          <input type="text" id="habitInput" placeholder="Впиши звичку, яка буде закріплена щодня..." required />
           <button type="submit" class="btn">+ Додати звичку</button>
         </form>
 
@@ -1372,12 +1727,12 @@
       </div>
     </section>
 
-    <!-- 4. КНИГИ -->
+    <!-- 5. ПЛАНЕТА: КНИГИ -->
     <section id="view-books" class="view">
       <div class="card">
         <div class="card-head">
           <div class="card-title">
-            <span>📚 Книги</span>
+            <span>📚 Бібліотека</span>
             <span class="pill-badge" id="booksPill">0</span>
           </div>
           <button class="btn" onclick="openBookModal()">+ Додати книгу</button>
@@ -1394,7 +1749,7 @@
       </div>
     </section>
 
-    <!-- 5. ЩОДЕННИК -->
+    <!-- 6. ПЛАНЕТА: ЩОДЕННИК -->
     <section id="view-journal" class="view">
       <div class="journal-grid">
         <!-- Write / Edit Entry -->
@@ -1408,24 +1763,25 @@
             <input type="hidden" id="editJournalId" value="" />
 
             <div class="f-group">
-              <label>Стан / Настрій</label>
+              <label>Стан настрою</label>
               <div class="vibe-row" id="vibeSelector">
                 <button type="button" class="vibe-chip active" data-vibe="⚡ На підйомі" onclick="selectVibe(this)">⚡ На підйомі</button>
                 <button type="button" class="vibe-chip" data-vibe="🧠 В фокусі" onclick="selectVibe(this)">🧠 В фокусі</button>
+                <button type="button" class="vibe-chip" data-vibe="🔥 Заряджений" onclick="selectVibe(this)">🔥 Заряджений</button>
                 <button type="button" class="vibe-chip" data-vibe="😌 Спокійно" onclick="selectVibe(this)">😌 Спокійно</button>
+                <button type="button" class="vibe-chip" data-vibe="🤔 В роздумах" onclick="selectVibe(this)">🤔 В роздумах</button>
                 <button type="button" class="vibe-chip" data-vibe="😴 Втома" onclick="selectVibe(this)">😴 Втома</button>
                 <button type="button" class="vibe-chip" data-vibe="😤 Напруга" onclick="selectVibe(this)">😤 Напруга</button>
+                <button type="button" class="vibe-chip" data-vibe="🌧️ Важкий день" onclick="selectVibe(this)">🌧️ Важкий день</button>
               </div>
             </div>
 
             <div class="f-group">
-              <label>Теги (можна обрати кілька)</label>
-              <div class="vibe-row" id="journalTagSelector">
-                <button type="button" class="vibe-chip" data-tag="#думки" onclick="toggleJournalTag(this)">#думки</button>
-                <button type="button" class="vibe-chip" data-tag="#навчання" onclick="toggleJournalTag(this)">#навчання</button>
-                <button type="button" class="vibe-chip" data-tag="#тренування" onclick="toggleJournalTag(this)">#тренування</button>
-                <button type="button" class="vibe-chip" data-tag="#ідеї" onclick="toggleJournalTag(this)">#ідеї</button>
-                <button type="button" class="vibe-chip" data-tag="#особисте" onclick="toggleJournalTag(this)">#особисте</button>
+              <label>Твої теги (натисни щоб обрати, «×» щоб видалити непотрібний)</label>
+              <div class="vibe-row" id="journalTagSelector"></div>
+              <div style="display:flex; gap:7px; margin-top:6px;">
+                <input type="text" id="newCustomTagInput" placeholder="Новий тег (напр. спорт, цілі)..." style="padding:7px 11px; font-size:0.82rem;" />
+                <button type="button" class="btn btn-ghost btn-sm" onclick="createCustomTag()">+ Тег</button>
               </div>
             </div>
 
@@ -1434,41 +1790,37 @@
             </div>
 
             <div class="f-group">
-              <div class="prompt-bar">
-                <button type="button" class="prompt-btn" onclick="insertPrompt('🔥 Головне за сьогодні:\n• ')">+ Головне за день</button>
-                <button type="button" class="prompt-btn" onclick="insertPrompt('💡 Ідея / Інсайт:\n')">+ Ідея</button>
-                <button type="button" class="prompt-btn" onclick="insertPrompt('🎯 Фокус на завтра:\n• ')">+ План на завтра</button>
-              </div>
-              <textarea id="journalBody" rows="7" placeholder="Пиши все, що вважаєш за потрібне..." oninput="updateWordCount()" required></textarea>
+              <textarea id="journalBody" rows="7" placeholder="Записуй усе, що хочеш зберегти..." oninput="updateWordCount()" required></textarea>
               <div style="text-align:right; font-size:0.73rem; color:var(--text-muted); margin-top:4px; font-family:'JetBrains Mono', monospace;" id="journalWordCount">0 слів</div>
             </div>
 
-            <button type="submit" class="btn" style="width:100%;" id="saveJournalBtn">Зберегти запис</button>
+            <button type="submit" class="btn" style="width:100%;" id="saveJournalBtn">Зберегти в щоденник</button>
           </form>
         </div>
 
-        <!-- Entries Feed -->
+        <!-- History & Archive Feed -->
         <div class="card">
           <div class="card-head">
             <div class="card-title">
-              <span>📓 Записи щоденника</span>
+              <span>📓 Усі записи</span>
               <span class="pill-badge" id="journalTotalPill">0</span>
             </div>
           </div>
 
-          <div class="form-row" style="margin-bottom:12px;">
-            <input type="text" id="journalSearchInput" placeholder="Пошук по записах..." oninput="renderJournal()" />
+          <!-- Dedicated Date Archive Browser -->
+          <div class="archive-box">
+            <div class="archive-head">
+              <span>🕰️ Перегляд за датами (архів днів)</span>
+              <span id="archiveSelectedLabel" style="color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.74rem;">Усі дні</span>
+            </div>
+            <div class="archive-dates-strip" id="archiveDatesStrip"></div>
           </div>
 
-          <div class="chip-bar" id="journalFilterChips" style="margin-bottom:14px;">
-            <button class="chip active" data-jtag="all" onclick="setJournalFilter('all', this)">Усі</button>
-            <button class="chip" data-jtag="pinned" onclick="setJournalFilter('pinned', this)">📌 Закріплені</button>
-            <button class="chip" data-jtag="#думки" onclick="setJournalFilter('#думки', this)">#думки</button>
-            <button class="chip" data-jtag="#навчання" onclick="setJournalFilter('#навчання', this)">#навчання</button>
-            <button class="chip" data-jtag="#тренування" onclick="setJournalFilter('#тренування', this)">#тренування</button>
-            <button class="chip" data-jtag="#ідеї" onclick="setJournalFilter('#ідеї', this)">#ідеї</button>
-            <button class="chip" data-jtag="#особисте" onclick="setJournalFilter('#особисте', this)">#особисте</button>
+          <div class="form-row" style="margin-bottom:12px;">
+            <input type="text" id="journalSearchInput" placeholder="Пошук по тексту чи заголовку..." oninput="renderJournal()" />
           </div>
+
+          <div class="chip-bar" id="journalFilterChips" style="margin-bottom:14px;"></div>
 
           <div id="journalFeed"></div>
         </div>
@@ -1476,47 +1828,36 @@
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION DOCK -->
-  <nav class="dock-wrap" aria-label="Навігація">
-    <div class="dock">
-      <button class="dock-btn active" data-view="home" onclick="switchView('home', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
+  <!-- ORBITAL PLANETARY NAVIGATION DOCK -->
+  <nav class="solar-dock-wrap" aria-label="Планетарна навігація">
+    <div class="solar-dock">
+      <button class="planet-nav" data-view="transform" onclick="switchView('transform', this)">
+        <div class="planet-orb p-transform"><span class="planet-ring"></span></div>
+        <span>Трансформація</span>
+      </button>
+
+      <button class="planet-nav active" data-view="home" onclick="switchView('home', this)">
+        <div class="planet-orb p-home"><span class="planet-ring"></span></div>
         <span>Головна</span>
       </button>
 
-      <button class="dock-btn" data-view="calendar" onclick="switchView('calendar', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
+      <button class="planet-nav" data-view="calendar" onclick="switchView('calendar', this)">
+        <div class="planet-orb p-calendar"><span class="planet-ring"></span></div>
         <span>Календар</span>
       </button>
 
-      <button class="dock-btn" data-view="habits" onclick="switchView('habits', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-        </svg>
+      <button class="planet-nav" data-view="habits" onclick="switchView('habits', this)">
+        <div class="planet-orb p-habits"><span class="planet-ring"></span></div>
         <span>Звички</span>
       </button>
 
-      <button class="dock-btn" data-view="books" onclick="switchView('books', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-        </svg>
+      <button class="planet-nav" data-view="books" onclick="switchView('books', this)">
+        <div class="planet-orb p-books"><span class="planet-ring"></span></div>
         <span>Книги</span>
       </button>
 
-      <button class="dock-btn" data-view="journal" onclick="switchView('journal', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
+      <button class="planet-nav" data-view="journal" onclick="switchView('journal', this)">
+        <div class="planet-orb p-journal"><span class="planet-ring"></span></div>
         <span>Щоденник</span>
       </button>
     </div>
@@ -1577,7 +1918,7 @@
         <button class="icon-action" onclick="closeModal('backupModal')">✕</button>
       </div>
       <p style="font-size:0.86rem; color:var(--text-soft); margin-bottom:16px;">
-        Збережи файл резервної копії, щоб перенести всі дані між пристроями або відновити їх у будь-який момент.
+        Збережи файл резервної копії, щоб мати додатковий бекап усіх записів або перенести їх на інший пристрій.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button class="btn" onclick="exportData()">⬇️ Завантажити копію (.json)</button>
@@ -1592,11 +1933,12 @@
   <div class="toasts" id="toastBox"></div>
 
   <script>
-    const STORAGE_KEY = 'astral_tracker_v3';
-    const LEGACY_KEY = 'abyss_self_tracker_v2';
+    const STORAGE_KEY = 'cosmos_os_v4';
+    const LEGACY_KEYS = ['astral_tracker_v3', 'abyss_self_tracker_v2'];
+    const DEFAULT_TAGS = ['#думки', '#навчання', '#тренування', '#ідеї', '#особисте'];
 
-    function formatDateStr(dateObj) {
-      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    function formatDateStr(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function getTodayStr() {
@@ -1627,34 +1969,63 @@
 
     function loadInitialState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
-        if (!raw) return { tasks: [], events: [], habits: [], books: [], journal: [] };
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_KEYS) {
+            if (localStorage.getItem(k)) {
+              raw = localStorage.getItem(k);
+              break;
+            }
+          }
+        }
+        if (!raw) {
+          return {
+            transformations: [],
+            tasks: [],
+            events: [],
+            habits: [],
+            books: [],
+            journal: [],
+            customTags: [...DEFAULT_TAGS]
+          };
+        }
         const parsed = JSON.parse(raw);
         return {
+          transformations: Array.isArray(parsed.transformations) ? parsed.transformations : [],
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
           events: Array.isArray(parsed.events) ? parsed.events : [],
           habits: Array.isArray(parsed.habits) ? parsed.habits : [],
           books: Array.isArray(parsed.books) ? parsed.books : [],
-          journal: Array.isArray(parsed.journal) ? parsed.journal : []
+          journal: Array.isArray(parsed.journal) ? parsed.journal : [],
+          customTags: Array.isArray(parsed.customTags) ? parsed.customTags : [...DEFAULT_TAGS]
         };
       } catch (e) {
-        return { tasks: [], events: [], habits: [], books: [], journal: [] };
+        return {
+          transformations: [],
+          tasks: [],
+          events: [],
+          habits: [],
+          books: [],
+          journal: [],
+          customTags: [...DEFAULT_TAGS]
+        };
       }
     }
 
     let state = loadInitialState();
 
-    // Calendar UI state
+    // UI States
     let calViewYear = new Date().getFullYear();
     let calViewMonth = new Date().getMonth();
     let selectedCalDate = getTodayStr();
     let selectedEventPrio = 'high';
+    let selectedEventTime = '';
 
-    // Books & Journal UI state
     let bookFilter = 'all';
     let selectedVibe = '⚡ На підйомі';
     let selectedTags = new Set();
     let journalFilter = 'all';
+    let journalDateFilter = 'all';
 
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1680,21 +2051,114 @@
         el.style.transform = 'translateY(-6px)';
         el.style.transition = 'all 0.2s ease';
         setTimeout(() => el.remove(), 200);
-      }, 2400);
+      }, 2300);
     }
 
     function switchView(name, btn) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.planet-nav').forEach(b => b.classList.remove('active'));
       document.getElementById(`view-${name}`).classList.add('active');
       if (btn) btn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function goPlanet(name) {
+      const btn = document.querySelector(`.planet-nav[data-view="${name}"]`);
+      switchView(name, btn);
+    }
+
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // ==================== 1. HOME (TASKS + WEEKLY COUNTER) ====================
+    // Live Clock & Day Progress
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${hh}:${mm}`;
+    }
+    setInterval(updateClock, 10000);
+    updateClock();
+
+    // ==================== 1. TRANSFORMATION PLANET ====================
+    function addTransformation(e) {
+      e.preventDefault();
+      const whatInput = document.getElementById('transformWhatInput');
+      const howInput = document.getElementById('transformHowInput');
+      const what = whatInput.value.trim();
+      const how = howInput.value.trim();
+      if (!what) return;
+
+      state.transformations.unshift({
+        id: Date.now() + Math.random(),
+        what,
+        how,
+        status: 'active',
+        createdAt: getTodayStr()
+      });
+
+      whatInput.value = '';
+      howInput.value = '';
+      save();
+      notify('Додано у вектор змін');
+    }
+
+    function updateTransformStatus(id, status) {
+      const item = state.transformations.find(x => x.id === id);
+      if (!item) return;
+      item.status = status;
+      save();
+    }
+
+    function deleteTransformation(id) {
+      state.transformations = state.transformations.filter(x => x.id !== id);
+      save();
+    }
+
+    function renderTransformations() {
+      document.getElementById('transformCountPill').textContent = state.transformations.length;
+      const container = document.getElementById('transformContainer');
+
+      if (!state.transformations.length) {
+        container.innerHTML = `
+          <div class="card">
+            <div class="empty-state">
+              <strong>Тут поки чисто — простір для твоїх правил</strong>
+              Впиши вище те, що ти хочеш змінити в собі, у звичках чи в підході до життя. Записи залишатимуться тут статично.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const statusLabels = {
+        active: '<span class="t-status-pill t-active">💠 В процесі змін</span>',
+        habit: '<span class="t-status-pill t-habit">⚡ Закріплюю</span>',
+        done: '<span class="t-status-pill t-done">✅ Змінено</span>'
+      };
+
+      container.innerHTML = `<div class="transform-grid">${state.transformations.map(t => `
+        <div class="transform-card ${t.status === 'done' ? 'done-state' : ''}">
+          <div>
+            ${statusLabels[t.status] || statusLabels.active}
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.02rem; margin-top:10px; line-height:1.4;">
+              ${esc(t.what)}
+            </div>
+            ${t.how ? `<div class="t-vector-box">→ ${esc(t.how)}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(96,165,250,0.09);">
+            <select style="padding:6px 10px; font-size:0.78rem; border-radius:9px;" onchange="updateTransformStatus(${t.id}, this.value)">
+              <option value="active" ${t.status === 'active' ? 'selected' : ''}>💠 В процесі змін</option>
+              <option value="habit" ${t.status === 'habit' ? 'selected' : ''}>⚡ Закріплюю</option>
+              <option value="done" ${t.status === 'done' ? 'selected' : ''}>✅ Змінено</option>
+            </select>
+            <button class="icon-action del" onclick="deleteTransformation(${t.id})" title="Видалити">✕</button>
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    // ==================== 2. HOME PLANET ====================
     function addTask(e, scope) {
       e.preventDefault();
       const input = document.getElementById(scope === 'daily' ? 'dailyInput' : 'generalInput');
@@ -1733,8 +2197,11 @@
       const todayDone = state.tasks.filter(t => t.done && t.completedAt === today).length;
       const totalDone = state.tasks.filter(t => t.done).length;
 
+      const now = new Date();
+      const dayPct = Math.round(((now.getHours() * 60 + now.getMinutes()) / 1440) * 100);
+
       document.getElementById('weekTasksNum').textContent = weekDone.length;
-      document.getElementById('weekTasksSub').textContent = `Сьогодні закрито: ${todayDone} • Всього закрито: ${totalDone}`;
+      document.getElementById('weekTasksSub').textContent = `Сьогодні закрито: ${todayDone} • За весь час: ${totalDone} • День пройшов на ${dayPct}%`;
 
       const dayCounts = week.map(d => ({
         ...d,
@@ -1752,6 +2219,45 @@
         `;
       }).join('');
 
+      // Pulse Widget 1: Transformation
+      const activeTransform = state.transformations.find(t => t.status !== 'done') || state.transformations[0];
+      if (activeTransform) {
+        document.getElementById('pulseTransformTitle').textContent = activeTransform.what;
+        document.getElementById('pulseTransformSub').textContent = activeTransform.how
+          ? `→ ${activeTransform.how}`
+          : `Усього векторів змін: ${state.transformations.length}`;
+      } else {
+        document.getElementById('pulseTransformTitle').textContent = 'Немає активних цілей змін';
+        document.getElementById('pulseTransformSub').textContent = 'Натисни, щоб додати те, що хочеш змінити';
+      }
+
+      // Pulse Widget 2: Habits
+      const habitsDoneToday = state.habits.filter(h => h.completedDates.includes(today)).length;
+      document.getElementById('pulseHabitsRatio').textContent = `${habitsDoneToday}/${state.habits.length}`;
+      if (state.habits.length) {
+        const nextHabit = state.habits.find(h => !h.completedDates.includes(today));
+        document.getElementById('pulseHabitsMain').textContent = nextHabit
+          ? `Далі: ${nextHabit.name}`
+          : 'Усі звички на сьогодні виконано!';
+        document.getElementById('pulseHabitsSub').textContent = `Виконано сьогодні: ${habitsDoneToday} із ${state.habits.length}`;
+      } else {
+        document.getElementById('pulseHabitsMain').textContent = 'Ще не додано звичок';
+        document.getElementById('pulseHabitsSub').textContent = 'Натисни, щоб налаштувати звички';
+      }
+
+      // Pulse Widget 3: Next Calendar Event
+      const nextEv = state.events
+        .filter(ev => ev.date >= today && !ev.done)
+        .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '99:99').localeCompare(b.time || '99:99'))[0];
+      if (nextEv) {
+        document.getElementById('pulseCalTitle').textContent = nextEv.title;
+        document.getElementById('pulseCalSub').textContent = `${formatHumanDate(nextEv.date)}${nextEv.time ? ` о ${nextEv.time}` : ''}`;
+      } else {
+        document.getElementById('pulseCalTitle').textContent = 'Найближчих подій немає';
+        document.getElementById('pulseCalSub').textContent = 'Натисни, щоб відкрити календар';
+      }
+
+      // Daily & General Task Lists
       const dailyVisible = state.tasks.filter(t => t.scope === 'daily' && (!t.done || t.completedAt === today));
       document.getElementById('dailyPill').textContent = `${dailyVisible.filter(t => t.done).length}/${dailyVisible.length}`;
       document.getElementById('dailyList').innerHTML = dailyVisible.length
@@ -1777,7 +2283,52 @@
       `;
     }
 
-    // ==================== 2. CALENDAR ====================
+    // ==================== 3. CALENDAR PLANET ====================
+    function initCustomTimeSelectors() {
+      const hSel = document.getElementById('eventHourSel');
+      const mSel = document.getElementById('eventMinSel');
+      let hOpts = '<option value="">--</option>';
+      for (let h = 0; h < 24; h++) {
+        const val = String(h).padStart(2, '0');
+        hOpts += `<option value="${val}">${val}</option>`;
+      }
+      let mOpts = '<option value="">--</option>';
+      for (let m = 0; m < 60; m += 5) {
+        const val = String(m).padStart(2, '0');
+        mOpts += `<option value="${val}">${val}</option>`;
+      }
+      hSel.innerHTML = hOpts;
+      mSel.innerHTML = mOpts;
+    }
+
+    function setQuickTime(timeStr, btn) {
+      selectedEventTime = timeStr;
+      document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (!timeStr) {
+        document.getElementById('eventHourSel').value = '';
+        document.getElementById('eventMinSel').value = '';
+      } else {
+        const [h, m] = timeStr.split(':');
+        document.getElementById('eventHourSel').value = h;
+        document.getElementById('eventMinSel').value = m;
+      }
+    }
+
+    function syncCustomTime() {
+      const h = document.getElementById('eventHourSel').value;
+      const m = document.getElementById('eventMinSel').value;
+      document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => b.classList.remove('active'));
+      if (h !== '' && m !== '') {
+        selectedEventTime = `${h}:${m}`;
+      } else if (h !== '') {
+        document.getElementById('eventMinSel').value = '00';
+        selectedEventTime = `${h}:00`;
+      } else {
+        selectedEventTime = '';
+      }
+    }
+
     function changeMonth(delta) {
       calViewMonth += delta;
       if (calViewMonth < 0) {
@@ -1812,21 +2363,20 @@
     function addCalendarEvent(e) {
       e.preventDefault();
       const titleInput = document.getElementById('eventTitleInput');
-      const timeInput = document.getElementById('eventTimeInput');
       const title = titleInput.value.trim();
       if (!title) return;
 
       state.events.push({
         id: Date.now() + Math.random(),
         date: selectedCalDate,
-        time: timeInput.value || '',
+        time: selectedEventTime || '',
         title,
         priority: selectedEventPrio,
         done: false
       });
 
       titleInput.value = '';
-      timeInput.value = '';
+      setQuickTime('', document.querySelector('#quickTimeChips .q-time-btn[data-t=""]'));
       save();
       notify('Подію додано в календар');
     }
@@ -1857,7 +2407,7 @@
       document.getElementById('calMonthLabel').textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
 
       const firstDay = new Date(calViewYear, calViewMonth, 1);
-      const startDow = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1; // Mon=0..Sun=6
+      const startDow = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const prevMonthDays = new Date(calViewYear, calViewMonth, 0).getDate();
 
@@ -1885,7 +2435,6 @@
 
         const dateStr = formatDateStr(dateObj);
         const dayEvents = state.events.filter(ev => ev.date === dateStr);
-        // Sort dots: high -> medium -> low
         const prioOrder = { high: 1, medium: 2, low: 3 };
         dayEvents.sort((a, b) => prioOrder[a.priority] - prioOrder[b.priority]);
 
@@ -1903,7 +2452,6 @@
 
       document.getElementById('calendarGrid').innerHTML = cellsHtml;
 
-      // Selected Date Panel
       document.getElementById('selectedDateHeading').textContent = `📌 ${formatHumanDate(selectedCalDate)}`;
       const selEvents = state.events
         .filter(ev => ev.date === selectedCalDate)
@@ -1916,14 +2464,14 @@
       document.getElementById('selectedDateCount').textContent = selEvents.length;
 
       const prioLabels = {
-        high: '🔴 Дуже важлива',
-        medium: '🟡 Важлива',
-        low: '🔵 Таке собі'
+        high: '🔴 Дуже важливо',
+        medium: '🟡 Важливо',
+        low: '🔵 Звичайне'
       };
 
       const selListEl = document.getElementById('selectedDateEventsList');
       if (!selEvents.length) {
-        selListEl.innerHTML = `<div class="empty-state" style="padding:22px 12px;">На цю дату поки нічого не записано</div>`;
+        selListEl.innerHTML = `<div class="empty-state" style="padding:20px 12px;">На цю дату поки нічого не записано</div>`;
       } else {
         selListEl.innerHTML = selEvents.map(ev => `
           <div class="event-card prio-${ev.priority} ${ev.done ? 'done' : ''}">
@@ -1939,7 +2487,6 @@
         `).join('');
       }
 
-      // Upcoming events (today and future)
       const upcoming = state.events
         .filter(ev => ev.date >= today && !ev.done)
         .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '99:99').localeCompare(b.time || '99:99'))
@@ -1963,7 +2510,7 @@
       }
     }
 
-    // ==================== 3. HABITS ====================
+    // ==================== 4. HABITS PLANET ====================
     function addHabit(e) {
       e.preventDefault();
       const input = document.getElementById('habitInput');
@@ -2058,7 +2605,7 @@
       }).join('');
     }
 
-    // ==================== 4. BOOKS ====================
+    // ==================== 5. BOOKS PLANET ====================
     function openBookModal(id = null) {
       const heading = document.getElementById('bookModalHeading');
       if (id) {
@@ -2182,7 +2729,7 @@
                 <button class="btn btn-ghost btn-sm" style="padding:2px 8px; font-size:0.7rem;" onclick="bumpPages(${b.id}, 10)">+10 стор.</button>
               </div>
               <div style="width:100%; height:6px; background:rgba(30,58,138,0.35); border-radius:999px; overflow:hidden;">
-                <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,var(--blue-glow),var(--cyan)); border-radius:999px;"></div>
+                <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,var(--blue-bright),var(--cyan)); border-radius:999px;"></div>
               </div>
             </div>
           `;
@@ -2197,7 +2744,7 @@
               ${progHtml}
               ${b.note ? `<div style="margin-top:10px; font-size:0.81rem; color:var(--text-soft); background:rgba(7,15,38,0.7); padding:8px 10px; border-radius:9px; border-left:2px solid var(--cyan); white-space:pre-line;">${esc(b.note)}</div>` : ''}
             </div>
-            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(110,168,254,0.09);">
+            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(96,165,250,0.09);">
               <select style="padding:6px 10px; font-size:0.78rem; border-radius:9px;" onchange="updateBookStatus(${b.id}, this.value)">
                 <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>📖 Читаю зараз</option>
                 <option value="want" ${b.status === 'want' ? 'selected' : ''}>🔖 Хочу прочитати</option>
@@ -2211,30 +2758,65 @@
       }).join('')}</div>`;
     }
 
-    // ==================== 5. JOURNAL ====================
+    // ==================== 6. JOURNAL PLANET ====================
     function selectVibe(btn) {
       document.querySelectorAll('#vibeSelector .vibe-chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       selectedVibe = btn.dataset.vibe;
     }
 
-    function toggleJournalTag(btn) {
-      const tag = btn.dataset.tag;
-      if (selectedTags.has(tag)) {
-        selectedTags.delete(tag);
-        btn.classList.remove('active');
+    function createCustomTag() {
+      const inp = document.getElementById('newCustomTagInput');
+      let val = inp.value.trim().toLowerCase().replace(/\s+/g, '_');
+      if (!val) return;
+      if (!val.startsWith('#')) val = '#' + val;
+      if (!state.customTags.includes(val)) {
+        state.customTags.push(val);
+        selectedTags.add(val);
+        save();
+        notify(`Тег ${val} додано`);
       } else {
-        selectedTags.add(tag);
-        btn.classList.add('active');
+        selectedTags.add(val);
+        renderJournalTagsUI();
       }
+      inp.value = '';
     }
 
-    function insertPrompt(snippet) {
-      const ta = document.getElementById('journalBody');
-      const prefix = ta.value && !ta.value.endsWith('\n') ? '\n\n' : '';
-      ta.value += prefix + snippet;
-      ta.focus();
-      updateWordCount();
+    function removeCustomTag(e, tag) {
+      e.stopPropagation();
+      state.customTags = state.customTags.filter(t => t !== tag);
+      selectedTags.delete(tag);
+      if (journalFilter === tag) journalFilter = 'all';
+      save();
+      notify(`Тег ${tag} видалено`);
+    }
+
+    function toggleJournalTag(tag) {
+      if (selectedTags.has(tag)) selectedTags.delete(tag);
+      else selectedTags.add(tag);
+      renderJournalTagsUI();
+    }
+
+    function renderJournalTagsUI() {
+      const selector = document.getElementById('journalTagSelector');
+      selector.innerHTML = state.customTags.map(tag => {
+        const active = selectedTags.has(tag);
+        return `
+          <div class="vibe-chip ${active ? 'active' : ''}" onclick="toggleJournalTag('${esc(tag)}')">
+            <span>${esc(tag)}</span>
+            <span class="tag-del-x" onclick="removeCustomTag(event, '${esc(tag)}')" title="Видалити тег">✕</span>
+          </div>
+        `;
+      }).join('');
+
+      const filterBar = document.getElementById('journalFilterChips');
+      filterBar.innerHTML = `
+        <button class="chip ${journalFilter === 'all' ? 'active' : ''}" onclick="setJournalFilter('all')">Усі</button>
+        <button class="chip ${journalFilter === 'pinned' ? 'active' : ''}" onclick="setJournalFilter('pinned')">📌 Закріплені</button>
+        ${state.customTags.map(tag => `
+          <button class="chip ${journalFilter === tag ? 'active' : ''}" onclick="setJournalFilter('${esc(tag)}')">${esc(tag)}</button>
+        `).join('')}
+      `;
     }
 
     function updateWordCount() {
@@ -2246,12 +2828,12 @@
     function resetJournalForm() {
       document.getElementById('editJournalId').value = '';
       document.getElementById('journalFormHeading').textContent = '✍️ Новий запис';
-      document.getElementById('saveJournalBtn').textContent = 'Зберегти запис';
+      document.getElementById('saveJournalBtn').textContent = 'Зберегти в щоденник';
       document.getElementById('cancelEditJournalBtn').style.display = 'none';
       document.getElementById('journalTitle').value = '';
       document.getElementById('journalBody').value = '';
       selectedTags.clear();
-      document.querySelectorAll('#journalTagSelector .vibe-chip').forEach(c => c.classList.remove('active'));
+      renderJournalTagsUI();
       updateWordCount();
     }
 
@@ -2271,10 +2853,7 @@
       });
 
       selectedTags = new Set(Array.isArray(entry.tags) ? entry.tags : []);
-      document.querySelectorAll('#journalTagSelector .vibe-chip').forEach(c => {
-        c.classList.toggle('active', selectedTags.has(c.dataset.tag));
-      });
-
+      renderJournalTagsUI();
       updateWordCount();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2303,6 +2882,7 @@
         const dateStr = now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
         state.journal.unshift({
           id: Date.now() + Math.random(),
+          dateKey: getTodayStr(),
           title,
           text,
           vibe: selectedVibe,
@@ -2310,7 +2890,7 @@
           pinned: false,
           dateLabel: `${dateStr} • ${time}`
         });
-        notify('Запис збережено');
+        notify('Запис збережено назавжди');
       }
 
       resetJournalForm();
@@ -2329,18 +2909,77 @@
       save();
     }
 
-    function setJournalFilter(tag, btn) {
+    function setJournalFilter(tag) {
       journalFilter = tag;
-      document.querySelectorAll('#journalFilterChips .chip').forEach(c => c.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      renderJournalTagsUI();
       renderJournal();
+    }
+
+    function setJournalDateFilter(dateKey) {
+      journalDateFilter = dateKey;
+      renderJournal();
+    }
+
+    function getEntryDateKey(entry) {
+      if (entry.dateKey) return entry.dateKey;
+      // Fallback for older entries
+      if (typeof entry.id === 'number' && entry.id > 1000000000000) {
+        return formatDateStr(new Date(Math.floor(entry.id)));
+      }
+      return getTodayStr();
+    }
+
+    function formatArchiveLabel(dateKey) {
+      const today = getTodayStr();
+      const yesterday = getOffsetDateStr(-1);
+      if (dateKey === today) return 'Сьогодні';
+      if (dateKey === yesterday) return 'Вчора';
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' });
     }
 
     function renderJournal() {
       document.getElementById('journalTotalPill').textContent = state.journal.length;
-      const q = (document.getElementById('journalSearchInput').value || '').trim().toLowerCase();
+      renderJournalTagsUI();
 
+      // Build unique dates archive strip
+      const dateCounts = {};
+      state.journal.forEach(entry => {
+        const dk = getEntryDateKey(entry);
+        dateCounts[dk] = (dateCounts[dk] || 0) + 1;
+      });
+      const uniqueDates = Object.keys(dateCounts).sort((a, b) => b.localeCompare(a));
+
+      if (journalDateFilter !== 'all' && !dateCounts[journalDateFilter]) {
+        journalDateFilter = 'all';
+      }
+
+      document.getElementById('archiveSelectedLabel').textContent =
+        journalDateFilter === 'all' ? `Усі дні (${state.journal.length})` : formatHumanDate(journalDateFilter);
+
+      const stripEl = document.getElementById('archiveDatesStrip');
+      if (!uniqueDates.length) {
+        stripEl.innerHTML = `<span style="font-size:0.78rem; color:var(--text-muted);">Тут з'являться дати твоїх записів (Сьогодні, Вчора та інші дні)</span>`;
+      } else {
+        stripEl.innerHTML = `
+          <button type="button" class="date-pill-btn ${journalDateFilter === 'all' ? 'active' : ''}" onclick="setJournalDateFilter('all')">
+            Усі дні (${state.journal.length})
+          </button>
+          ${uniqueDates.map(dk => `
+            <button type="button" class="date-pill-btn ${journalDateFilter === dk ? 'active' : ''}" onclick="setJournalDateFilter('${dk}')">
+              ${formatArchiveLabel(dk)} · ${dateCounts[dk]}
+            </button>
+          `).join('')}
+        `;
+      }
+
+      const q = (document.getElementById('journalSearchInput').value || '').trim().toLowerCase();
       let list = [...state.journal];
+
+      if (journalDateFilter !== 'all') {
+        list = list.filter(x => getEntryDateKey(x) === journalDateFilter);
+      }
+
       if (journalFilter === 'pinned') {
         list = list.filter(x => x.pinned);
       } else if (journalFilter !== 'all') {
@@ -2354,12 +2993,11 @@
         );
       }
 
-      // Pinned entries first
       list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
       const feed = document.getElementById('journalFeed');
       if (!list.length) {
-        feed.innerHTML = `<div class="empty-state"><strong>Записів не знайдено</strong>Напиши новий запис зліва або зміни фільтр пошуку</div>`;
+        feed.innerHTML = `<div class="empty-state"><strong>Записів не знайдено</strong>Напиши новий запис зліва або обери інший день в архіві зверху</div>`;
         return;
       }
 
@@ -2391,7 +3029,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `astral-backup-${getTodayStr()}.json`;
+      a.download = `cosmos-backup-${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       notify('Копію завантажено');
@@ -2405,11 +3043,13 @@
         try {
           const p = JSON.parse(evt.target.result);
           state = {
+            transformations: Array.isArray(p.transformations) ? p.transformations : [],
             tasks: Array.isArray(p.tasks) ? p.tasks : [],
             events: Array.isArray(p.events) ? p.events : [],
             habits: Array.isArray(p.habits) ? p.habits : [],
             books: Array.isArray(p.books) ? p.books : [],
-            journal: Array.isArray(p.journal) ? p.journal : []
+            journal: Array.isArray(p.journal) ? p.journal : [],
+            customTags: Array.isArray(p.customTags) ? p.customTags : [...DEFAULT_TAGS]
           };
           save();
           closeModal('backupModal');
@@ -2427,6 +3067,7 @@
         day: 'numeric',
         month: 'long'
       });
+      renderTransformations();
       renderHome();
       renderCalendar();
       renderHabits();
@@ -2434,25 +3075,9 @@
       renderJournal();
     }
 
-    // ==================== STARRY SKY & TRANSPARENT CURSOR AURA ====================
-    (function initCosmos() {
-      const aura = document.getElementById('cursorAura');
-      let mx = window.innerWidth / 2;
-      let my = window.innerHeight / 2;
-      let ax = mx;
-      let ay = my;
-
-      window.addEventListener('mousemove', (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        document.querySelectorAll('.card').forEach(card => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-        });
-      });
-
-      const canvas = document.getElementById('starCanvas');
+    // ==================== LIVING DEEP SPACE + COMET CURSOR TRAIL ====================
+    (function initCosmosEngine() {
+      const canvas = document.getElementById('cosmosCanvas');
       const ctx = canvas.getContext('2d');
       let w = canvas.width = window.innerWidth;
       let h = canvas.height = window.innerHeight;
@@ -2462,105 +3087,174 @@
         h = canvas.height = window.innerHeight;
       });
 
-      // Multi-layered stars
-      const starColors = ['255, 255, 255', '186, 230, 253', '147, 197, 253', '224, 242, 254'];
-      const stars = Array.from({ length: 175 }, () => {
-        const layer = Math.random();
+      let mouse = { x: w / 2, y: h / 2, active: false };
+      const trail = [];
+      const stardust = [];
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+
+        trail.push({ x: e.clientX, y: e.clientY, life: 1 });
+        if (trail.length > 26) trail.shift();
+
+        // Spawn tiny sparkling stardust particles on movement
+        if (Math.random() < 0.65) {
+          stardust.push({
+            x: e.clientX + (Math.random() - 0.5) * 8,
+            y: e.clientY + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.9 - 0.25,
+            size: Math.random() * 1.8 + 0.6,
+            life: 1
+          });
+        }
+
+        // Update glass card spotlight
+        document.querySelectorAll('.card').forEach(card => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+
+      // Multi-depth drifting stars
+      const palette = ['255,255,255', '186,230,253', '147,197,253', '125,211,252'];
+      const stars = Array.from({ length: 195 }, () => {
+        const z = Math.random();
         return {
           x: Math.random() * w,
           y: Math.random() * h,
-          r: layer < 0.7 ? Math.random() * 1.1 + 0.35 : Math.random() * 1.9 + 0.9,
-          alpha: Math.random() * 0.65 + 0.25,
-          twinkleSpeed: Math.random() * 0.02 + 0.005,
+          vx: (z * 0.16 + 0.03) * (Math.random() < 0.5 ? 1 : -0.4),
+          vy: -(z * 0.12 + 0.02),
+          r: z < 0.72 ? Math.random() * 1.1 + 0.35 : Math.random() * 2 + 0.9,
+          baseAlpha: Math.random() * 0.6 + 0.25,
           phase: Math.random() * Math.PI * 2,
-          depth: layer * 0.6 + 0.2,
-          color: starColors[Math.floor(Math.random() * starColors.length)],
-          bright: layer > 0.91
+          twinkle: Math.random() * 0.025 + 0.006,
+          z,
+          rgb: palette[Math.floor(Math.random() * palette.length)],
+          halo: z > 0.9
         };
       });
 
-      // Occasional shooting star
-      let meteor = null;
-      function spawnMeteor() {
-        meteor = {
-          x: Math.random() * w * 0.85,
-          y: Math.random() * h * 0.35,
-          len: Math.random() * 110 + 70,
-          speed: Math.random() * 9 + 10,
+      // Shooting comets
+      let comet = null;
+      function launchComet() {
+        comet = {
+          x: Math.random() * w * 0.8,
+          y: Math.random() * h * 0.3,
+          len: Math.random() * 130 + 80,
+          speed: Math.random() * 10 + 11,
           alpha: 1
         };
       }
       setInterval(() => {
-        if (!meteor && Math.random() < 0.65) spawnMeteor();
-      }, 4500);
+        if (!comet && Math.random() < 0.7) launchComet();
+      }, 4200);
 
-      function loop() {
-        // Smooth transparent aura follow
-        ax += (mx - ax) * 0.1;
-        ay += (my - ay) * 0.1;
-        aura.style.left = `${ax}px`;
-        aura.style.top = `${ay}px`;
-
+      function renderFrame() {
         ctx.clearRect(0, 0, w, h);
 
-        const offsetX = (ax - w / 2) * 0.015;
-        const offsetY = (ay - h / 2) * 0.015;
-
+        // 1. Drifting & Twinkling Stars
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          s.phase += s.twinkleSpeed;
-          const twinkle = 0.65 + 0.35 * Math.sin(s.phase);
+          s.x = (s.x + s.vx + w) % w;
+          s.y = (s.y + s.vy + h) % h;
+          s.phase += s.twinkle;
 
-          const drawX = (s.x - offsetX * s.depth + w) % w;
-          const drawY = (s.y - offsetY * s.depth + h) % h;
-
-          // Subtle boost when transparent cursor aura passes nearby
-          const dist = Math.hypot(ax - drawX, ay - drawY);
-          const cursorBoost = dist < 170 ? (1 - dist / 170) * 0.45 : 0;
-          const finalAlpha = Math.min(1, s.alpha * twinkle + cursorBoost);
+          const pulse = 0.65 + 0.35 * Math.sin(s.phase);
+          const dist = mouse.active ? Math.hypot(mouse.x - s.x, mouse.y - s.y) : 9999;
+          const nearBoost = dist < 160 ? (1 - dist / 160) * 0.55 : 0;
+          const alpha = Math.min(1, s.baseAlpha * pulse + nearBoost);
 
           ctx.beginPath();
-          ctx.arc(drawX, drawY, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${s.color}, ${finalAlpha})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
           ctx.fill();
 
-          if (s.bright) {
+          if (s.halo) {
             ctx.beginPath();
-            ctx.arc(drawX, drawY, s.r * 3.2, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(56, 189, 248, ${finalAlpha * 0.18})`;
+            ctx.arc(s.x, s.y, s.r * 3.4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(56, 189, 248, ${alpha * 0.2})`;
             ctx.fill();
           }
-        }
 
-        if (meteor) {
-          const grad = ctx.createLinearGradient(
-            meteor.x, meteor.y,
-            meteor.x - meteor.len, meteor.y - meteor.len * 0.55
-          );
-          grad.addColorStop(0, `rgba(224, 242, 254, ${meteor.alpha})`);
-          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
-
-          ctx.beginPath();
-          ctx.moveTo(meteor.x, meteor.y);
-          ctx.lineTo(meteor.x - meteor.len, meteor.y - meteor.len * 0.55);
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-
-          meteor.x += meteor.speed;
-          meteor.y += meteor.speed * 0.55;
-          meteor.alpha -= 0.018;
-          if (meteor.alpha <= 0 || meteor.x > w + 150 || meteor.y > h + 150) {
-            meteor = null;
+          // Subtle constellation thread to close stars
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.22})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
           }
         }
 
-        requestAnimationFrame(loop);
+        // 2. Shooting Comet
+        if (comet) {
+          const g = ctx.createLinearGradient(comet.x, comet.y, comet.x - comet.len, comet.y - comet.len * 0.52);
+          g.addColorStop(0, `rgba(224, 242, 254, ${comet.alpha})`);
+          g.addColorStop(0.4, `rgba(56, 189, 248, ${comet.alpha * 0.5})`);
+          g.addColorStop(1, 'rgba(37, 99, 235, 0)');
+
+          ctx.beginPath();
+          ctx.moveTo(comet.x, comet.y);
+          ctx.lineTo(comet.x - comet.len, comet.y - comet.len * 0.52);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          comet.x += comet.speed;
+          comet.y += comet.speed * 0.52;
+          comet.alpha -= 0.016;
+          if (comet.alpha <= 0 || comet.x > w + 160 || comet.y > h + 160) comet = null;
+        }
+
+        // 3. Fluid Comet Ribbon behind Cursor
+        if (trail.length > 1) {
+          for (let i = 1; i < trail.length; i++) {
+            const p0 = trail[i - 1];
+            const p1 = trail[i];
+            const ratio = i / trail.length;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${ratio * p1.life * 0.45})`;
+            ctx.lineWidth = ratio * 3.2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+        }
+
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].life -= 0.045;
+          if (trail[i].life <= 0) trail.splice(i, 1);
+        }
+
+        // 4. Sparkling Stardust Particles
+        for (let i = stardust.length - 1; i >= 0; i--) {
+          const sp = stardust[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= 0.03;
+          if (sp.life <= 0) {
+            stardust.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 230, 253, ${sp.life * 0.8})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(renderFrame);
       }
 
-      loop();
+      renderFrame();
     })();
 
+    initCustomTimeSelectors();
     renderAll();
   </script>
 </body>
