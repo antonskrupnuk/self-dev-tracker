@@ -117,7 +117,6 @@
         transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Subtle Transparent Glass Effect on Interactive Hover */
     .cursor-lens.is-hover {
       width: 48px;
       height: 48px;
@@ -140,7 +139,6 @@
         0 0 16px rgba(186, 230, 253, 0.05);
     }
 
-    /* Barely-There Click Compression */
     .cursor-lens.is-down .cursor-lens-glass {
       transform: scale(0.86);
       border-color: rgba(255, 255, 255, 0.18);
@@ -172,7 +170,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 13px 22px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       background: rgba(4, 7, 15, 0.66);
       backdrop-filter: blur(22px) saturate(135%);
       -webkit-backdrop-filter: blur(22px) saturate(135%);
@@ -247,7 +245,6 @@
       box-shadow:
         inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
         0 20px 50px rgba(0, 0, 0, 0.72);
-      overflow: hidden;
       transition: border-color 0.22s ease, transform 0.22s ease;
     }
 
@@ -255,6 +252,7 @@
       content: '';
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       background: radial-gradient(
         300px circle at var(--mx, 50%) var(--my, 50%),
         rgba(255, 255, 255, 0.032),
@@ -326,7 +324,6 @@
 
     input[type="text"],
     input[type="number"],
-    select,
     textarea {
       width: 100%;
       background: rgba(2, 5, 12, 0.84);
@@ -346,11 +343,157 @@
     }
 
     input:focus,
-    select:focus,
     textarea:focus {
       border-color: var(--cyan);
       background: rgba(4, 8, 20, 0.95);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
+    /* ==================== CUSTOM GLASS DROPDOWNS ==================== */
+    .c-select {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .c-select.compact {
+      width: auto;
+      min-width: 62px;
+    }
+
+    .c-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(4, 9, 22, 0.9);
+      border: 1px solid rgba(148, 197, 255, 0.18);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .c-select.compact .c-select-trigger {
+      padding: 5px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      border-radius: 9px;
+      background: rgba(6, 13, 32, 0.95);
+      border-color: rgba(56, 189, 248, 0.26);
+      color: var(--ice);
+    }
+
+    .c-select-trigger:hover,
+    .c-select.open .c-select-trigger {
+      border-color: var(--cyan);
+      background: rgba(8, 18, 42, 0.96);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
+    .c-select-arrow {
+      flex-shrink: 0;
+      color: var(--text-soft);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .c-select.open .c-select-arrow {
+      transform: rotate(180deg);
+      color: var(--cyan);
+    }
+
+    .c-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 100%;
+      max-height: 224px;
+      overflow-y: auto;
+      background: rgba(4, 9, 22, 0.96);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      z-index: 260;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.98);
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s;
+    }
+
+    .c-select.compact .c-select-menu {
+      min-width: 74px;
+      left: 50%;
+      transform: translate(-50%, -6px) scale(0.98);
+    }
+
+    .c-select.open .c-select-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .c-select.compact.open .c-select-menu {
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .c-select-menu::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .c-select-menu::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .c-select-menu::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.32);
+      border-radius: 999px;
+    }
+
+    .c-select-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .c-select.compact .c-select-opt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      justify-content: center;
+      padding: 6px 8px;
+    }
+
+    .c-select-opt:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: #fff;
+    }
+
+    .c-select-opt.active {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.65), rgba(2, 132, 199, 0.55));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.35);
     }
 
     .btn {
@@ -433,7 +576,99 @@
       background: rgba(251, 191, 36, 0.14);
     }
 
-    /* ==================== 1. ЩО ХОЧУ ЗМІНИТИ ==================== */
+    /* ==================== JULY 1 COUNTDOWN BANNER ==================== */
+    .countdown-banner {
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(6, 16, 40, 0.74) 0%, rgba(2, 5, 13, 0.88) 100%);
+      border-color: rgba(56, 189, 248, 0.24);
+      padding: 18px 22px;
+    }
+
+    .countdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    .countdown-total-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .countdown-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cd-box {
+      background: rgba(2, 5, 13, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 12px 8px;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cd-box:hover {
+      border-color: rgba(56, 189, 248, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .cd-box.sec-box {
+      border-color: rgba(56, 189, 248, 0.26);
+      background: linear-gradient(160deg, rgba(14, 34, 74, 0.45), rgba(2, 5, 13, 0.85));
+    }
+
+    .cd-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 75%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cd-box.sec-box .cd-val {
+      background: linear-gradient(180deg, #e0f2fe 15%, #38bdf8 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cd-lbl {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: lowercase;
+    }
+
+    /* ==================== 1. ЩО ХОЧУ В СОБІ ЗМІНИТИ ==================== */
     .transform-hero {
       background: linear-gradient(135deg, rgba(8, 18, 44, 0.72) 0%, rgba(2, 5, 12, 0.86) 100%);
       border-color: rgba(56, 189, 248, 0.22);
@@ -442,7 +677,7 @@
 
     .transform-form-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
+      grid-template-columns: 1.15fr 1fr auto;
       gap: 10px;
       align-items: center;
     }
@@ -453,12 +688,12 @@
 
     .transform-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
       gap: 16px;
     }
 
     .transform-card {
-      background: rgba(3, 6, 15, 0.78);
+      background: rgba(3, 6, 15, 0.8);
       border: 1px solid rgba(148, 197, 255, 0.12);
       border-radius: var(--radius-xl);
       padding: 18px;
@@ -466,12 +701,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .transform-card:hover {
       border-color: rgba(56, 189, 248, 0.34);
-      transform: translateY(-2px);
     }
 
     .transform-card.done-state {
@@ -491,14 +725,147 @@
     .t-habit { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28); }
     .t-done { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
 
-    .t-vector-box {
-      margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(6, 13, 30, 0.8);
-      border-left: 2.5px solid var(--cyan);
-      font-size: 0.84rem;
-      color: var(--ice);
+    /* Sub-steps inside Transformation Card */
+    .t-steps-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(5, 11, 25, 0.82);
+      border: 1px solid rgba(148, 197, 255, 0.1);
+    }
+
+    .t-steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .t-steps-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(30, 58, 138, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .t-steps-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-bright), var(--cyan));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .t-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .t-step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(2, 5, 12, 0.75);
+      border: 1px solid rgba(148, 197, 255, 0.08);
+      font-size: 0.83rem;
+      transition: border-color 0.16s ease;
+    }
+
+    .t-step-item:hover {
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .t-step-click {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .t-step-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(96, 165, 250, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #fff;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .t-step-item.done .t-step-check {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .t-step-item.done .t-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .t-step-del {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .t-step-del:hover {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    .t-add-step-form {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .t-add-step-form input {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+      background: rgba(2, 5, 12, 0.9);
+    }
+
+    .t-add-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(29, 78, 216, 0.35);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .t-add-step-btn:hover {
+      background: rgba(56, 189, 248, 0.35);
+      border-color: var(--cyan);
     }
 
     /* ==================== 2. ГОЛОВНА ==================== */
@@ -841,6 +1208,8 @@
     .cal-dot.low { background: var(--prio-low); box-shadow: 0 0 6px var(--prio-low); }
 
     .time-picker-box {
+      position: relative;
+      z-index: 30;
       background: rgba(2, 5, 12, 0.8);
       border: 1px solid rgba(148, 197, 255, 0.14);
       border-radius: var(--radius-lg);
@@ -861,17 +1230,7 @@
     .time-selects {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .time-selects select {
-      width: auto;
-      padding: 5px 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      border-radius: 8px;
-      background: rgba(6, 13, 32, 0.95);
-      border-color: rgba(56, 189, 248, 0.25);
+      gap: 6px;
     }
 
     .quick-times {
@@ -1101,12 +1460,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .book-item:hover {
       border-color: rgba(56, 189, 248, 0.32);
-      transform: translateY(-2px);
     }
 
     .book-tag {
@@ -1365,7 +1723,7 @@
         flex-direction: column;
         gap: 4px;
         padding: 7px 9px;
-        font-size: 0.66rem;
+        font-size: 0.65rem;
         min-width: 62px;
       }
       .nav-tab svg {
@@ -1479,19 +1837,19 @@
       </div>
     </header>
 
-    <!-- 1. ВКЛАДКА: ЩО ХОЧУ ЗМІНИТИ -->
+    <!-- 1. ВКЛАДКА: ЩО ХОЧУ В СОБІ ЗМІНИТИ -->
     <section id="view-transform" class="view">
       <div class="card transform-hero">
         <div class="card-head">
           <div class="card-title">
-            <span>💠 Що я хочу собі змінити</span>
+            <span>💠 Що хочу в собі змінити</span>
             <span class="pill-badge" id="transformCountPill">0</span>
           </div>
         </div>
 
         <form class="transform-form-grid" onsubmit="addTransformation(event)">
-          <input type="text" id="transformWhatInput" placeholder="Що саме хочу змінити в собі?" required />
-          <input type="text" id="transformHowInput" placeholder="На що замінити / як діяти (необов'язково)..." />
+          <input type="text" id="transformWhatInput" placeholder="Що саме хочу в собі змінити?" required />
+          <input type="text" id="transformStepInput" placeholder="Перший конкретний крок (можна додати ще в картці)..." />
           <button type="submit" class="btn">+ Додати</button>
         </form>
       </div>
@@ -1501,6 +1859,42 @@
 
     <!-- 2. ВКЛАДКА: ГОЛОВНА -->
     <section id="view-home" class="view active">
+      <!-- Таймер до 1 липня -->
+      <div class="card countdown-banner">
+        <div class="countdown-top">
+          <div class="countdown-title">
+            <span>⏳ Відлік до 1 липня <span id="cdTargetYear">2027</span></span>
+          </div>
+          <div class="countdown-total-pill" id="cdTotalDays">Загалом: 0 дн.</div>
+        </div>
+        <div class="countdown-grid">
+          <div class="cd-box">
+            <div class="cd-val" id="cdMonths">0</div>
+            <div class="cd-lbl" id="cdMonthsLbl">місяців</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-val" id="cdWeeks">0</div>
+            <div class="cd-lbl" id="cdWeeksLbl">тижнів</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-val" id="cdDays">0</div>
+            <div class="cd-lbl" id="cdDaysLbl">днів</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-val" id="cdHours">00</div>
+            <div class="cd-lbl" id="cdHoursLbl">годин</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-val" id="cdMinutes">00</div>
+            <div class="cd-lbl" id="cdMinutesLbl">хвилин</div>
+          </div>
+          <div class="cd-box sec-box">
+            <div class="cd-val" id="cdSeconds">00</div>
+            <div class="cd-lbl" id="cdSecondsLbl">секунд</div>
+          </div>
+        </div>
+      </div>
+
       <div class="card hero-banner">
         <div>
           <div class="hero-tag">✦ Пульс тижня</div>
@@ -1517,11 +1911,11 @@
       <div class="pulse-grid">
         <div class="card pulse-card" onclick="goTab('transform')">
           <div class="pulse-kicker">
-            <span>💠 Що хочу змінити</span>
+            <span>💠 Що хочу в собі змінити</span>
             <span>→</span>
           </div>
           <div class="pulse-main" id="pulseTransformTitle">Немає доданих пунктів</div>
-          <div class="pulse-sub" id="pulseTransformSub">Натисни, щоб записати те, що хочеш змінити</div>
+          <div class="pulse-sub" id="pulseTransformSub">Натисни, щоб записати ціль і кроки</div>
         </div>
 
         <div class="card pulse-card" onclick="goTab('habits')">
@@ -1543,7 +1937,7 @@
         </div>
       </div>
 
-      <!-- Daily & All-Time Tasks -->
+      <!-- Daily & Long-Term Tasks -->
       <div class="dual-grid">
         <div class="card">
           <div class="card-head">
@@ -1562,12 +1956,12 @@
         <div class="card">
           <div class="card-head">
             <div class="card-title">
-              <span>🌌 Задачі взагалі (на весь час)</span>
+              <span>🚀 Довгострокові задачі</span>
               <span class="pill-badge" id="generalPill">0/0</span>
             </div>
           </div>
           <form class="form-row" onsubmit="addTask(event, 'general')">
-            <input type="text" id="generalInput" placeholder="Глобальна задача на весь час..." required />
+            <input type="text" id="generalInput" placeholder="Додати довгострокову задачу..." required />
             <button type="submit" class="btn">+ Додати</button>
           </form>
           <div class="scroll-list" id="generalList"></div>
@@ -1617,9 +2011,23 @@
                 <div class="time-picker-top">
                   <span>🕒 Час події (необов'язково)</span>
                   <div class="time-selects">
-                    <select id="eventHourSel" onchange="syncCustomTime()"></select>
-                    <span>:</span>
-                    <select id="eventMinSel" onchange="syncCustomTime()"></select>
+                    <!-- Custom Glass Hour Dropdown -->
+                    <div class="c-select compact" id="hourSelectWrap">
+                      <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('hourSelectWrap', event)">
+                        <span id="hourSelectVal">--</span>
+                        <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </button>
+                      <div class="c-select-menu" id="hourSelectMenu"></div>
+                    </div>
+                    <span style="font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--text-soft);">:</span>
+                    <!-- Custom Glass Minute Dropdown -->
+                    <div class="c-select compact" id="minSelectWrap">
+                      <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('minSelectWrap', event)">
+                        <span id="minSelectVal">--</span>
+                        <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </button>
+                      <div class="c-select-menu" id="minSelectMenu"></div>
+                    </div>
                   </div>
                 </div>
                 <div class="quick-times" id="quickTimeChips">
@@ -1778,7 +2186,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
         </svg>
-        <span>Що хочу змінити</span>
+        <span>Що хочу в собі змінити</span>
       </button>
 
       <button class="nav-tab active" data-view="home" onclick="switchView('home', this)">
@@ -1840,11 +2248,18 @@
         </div>
         <div class="f-group">
           <label>Категорія</label>
-          <select id="bookStatus" onchange="toggleBookPages()">
-            <option value="reading">📖 Читаю зараз</option>
-            <option value="want">🔖 Хочу прочитати</option>
-            <option value="done">✅ Прочитав</option>
-          </select>
+          <input type="hidden" id="bookStatus" value="reading" />
+          <div class="c-select" id="modalBookStatusWrap">
+            <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('modalBookStatusWrap', event)" style="padding:11px 14px; border-radius:var(--radius-lg); font-size:0.88rem;">
+              <span id="modalBookStatusLabel">📖 Читаю зараз</span>
+              <svg class="c-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="c-select-menu">
+              <button type="button" class="c-select-opt active" data-val="reading" onclick="setModalBookStatus('reading', event)">📖 Читаю зараз</button>
+              <button type="button" class="c-select-opt" data-val="want" onclick="setModalBookStatus('want', event)">🔖 Хочу прочитати</button>
+              <button type="button" class="c-select-opt" data-val="done" onclick="setModalBookStatus('done', event)">✅ Прочитав</button>
+            </div>
+          </div>
         </div>
         <div id="bookPagesRow" class="f-group" style="display:flex; gap:10px;">
           <div style="flex:1;">
@@ -1925,6 +2340,20 @@
       });
     }
 
+    function normalizeTransformations(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map(t => {
+        let steps = Array.isArray(t.steps) ? t.steps : [];
+        if (!steps.length && t.how && t.how.trim()) {
+          steps = [{ id: Date.now() + Math.random(), text: t.how.trim(), done: false }];
+        }
+        return {
+          ...t,
+          steps
+        };
+      });
+    }
+
     function loadInitialState() {
       try {
         let raw = localStorage.getItem(STORAGE_KEY);
@@ -1949,7 +2378,7 @@
         }
         const parsed = JSON.parse(raw);
         return {
-          transformations: Array.isArray(parsed.transformations) ? parsed.transformations : [],
+          transformations: normalizeTransformations(parsed.transformations),
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
           events: Array.isArray(parsed.events) ? parsed.events : [],
           habits: Array.isArray(parsed.habits) ? parsed.habits : [],
@@ -1977,6 +2406,8 @@
     let calViewMonth = new Date().getMonth();
     let selectedCalDate = getTodayStr();
     let selectedEventPrio = 'high';
+    let selectedEventHour = '';
+    let selectedEventMin = '';
     let selectedEventTime = '';
 
     let bookFilter = 'all';
@@ -2028,42 +2459,196 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    function updateClock() {
+    // ==================== CUSTOM GLASS SELECT CONTROLLER ====================
+    function closeAllCustomSelects(exceptId = null) {
+      document.querySelectorAll('.c-select.open').forEach(el => {
+        if (!exceptId || el.id !== exceptId) {
+          el.classList.remove('open');
+        }
+      });
+    }
+
+    function toggleCustomSelect(id, e) {
+      if (e) e.stopPropagation();
+      const wrap = document.getElementById(id);
+      if (!wrap) return;
+      const wasOpen = wrap.classList.contains('open');
+      closeAllCustomSelects();
+      if (!wasOpen) {
+        wrap.classList.add('open');
+        const activeOpt = wrap.querySelector('.c-select-opt.active');
+        if (activeOpt) {
+          activeOpt.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.c-select')) {
+        closeAllCustomSelects();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllCustomSelects();
+      }
+    });
+
+    // ==================== LIVE CLOCK & JULY 1 COUNTDOWN ====================
+    function pluralUk(n, one, few, many) {
+      const abs = Math.abs(n) % 100;
+      const last = abs % 10;
+      if (abs > 10 && abs < 20) return many;
+      if (last > 1 && last < 5) return few;
+      if (last === 1) return one;
+      return many;
+    }
+
+    function updateClockAndCountdown() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       document.getElementById('liveClock').textContent = `${hh}:${mm}`;
-    }
-    setInterval(updateClock, 10000);
-    updateClock();
 
-    // ==================== 1. ЩО ХОЧУ ЗМІНИТИ ====================
+      // Target: upcoming July 1 at 00:00:00
+      let targetYear = now.getFullYear();
+      let target = new Date(targetYear, 6, 1, 0, 0, 0, 0);
+      if (now >= target) {
+        targetYear++;
+        target = new Date(targetYear, 6, 1, 0, 0, 0, 0);
+      }
+
+      document.getElementById('cdTargetYear').textContent = targetYear;
+
+      // Exact calendar months remaining
+      let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+      let cursor = new Date(
+        now.getFullYear(),
+        now.getMonth() + months,
+        now.getDate(),
+        now.getHours(),
+        now.getMinutes(),
+        now.getSeconds(),
+        now.getMilliseconds()
+      );
+      if (cursor > target) {
+        months = Math.max(0, months - 1);
+        cursor = new Date(
+          now.getFullYear(),
+          now.getMonth() + months,
+          now.getDate(),
+          now.getHours(),
+          now.getMinutes(),
+          now.getSeconds(),
+          now.getMilliseconds()
+        );
+      }
+
+      const diffMs = Math.max(0, target - cursor);
+      const remSec = Math.floor(diffMs / 1000);
+      const remDaysTotal = Math.floor(remSec / 86400);
+      const weeks = Math.floor(remDaysTotal / 7);
+      const days = remDaysTotal % 7;
+      const hours = Math.floor((remSec % 86400) / 3600);
+      const minutes = Math.floor((remSec % 3600) / 60);
+      const seconds = remSec % 60;
+
+      const overallDays = Math.max(0, Math.ceil((target - now) / 86400000));
+      document.getElementById('cdTotalDays').textContent = `Загалом: ${overallDays} ${pluralUk(overallDays, 'день', 'дні', 'днів')}`;
+
+      document.getElementById('cdMonths').textContent = months;
+      document.getElementById('cdMonthsLbl').textContent = pluralUk(months, 'місяць', 'місяці', 'місяців');
+
+      document.getElementById('cdWeeks').textContent = weeks;
+      document.getElementById('cdWeeksLbl').textContent = pluralUk(weeks, 'тиждень', 'тижні', 'тижнів');
+
+      document.getElementById('cdDays').textContent = days;
+      document.getElementById('cdDaysLbl').textContent = pluralUk(days, 'день', 'дні', 'днів');
+
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdHoursLbl').textContent = pluralUk(hours, 'година', 'години', 'годин');
+
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdMinutesLbl').textContent = pluralUk(minutes, 'хвилина', 'хвилини', 'хвилин');
+
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('cdSecondsLbl').textContent = pluralUk(seconds, 'секунда', 'секунди', 'секунд');
+    }
+
+    setInterval(updateClockAndCountdown, 1000);
+    updateClockAndCountdown();
+
+    // ==================== 1. ЩО ХОЧУ В СОБІ ЗМІНИТИ ====================
     function addTransformation(e) {
       e.preventDefault();
       const whatInput = document.getElementById('transformWhatInput');
-      const howInput = document.getElementById('transformHowInput');
+      const stepInput = document.getElementById('transformStepInput');
       const what = whatInput.value.trim();
-      const how = howInput.value.trim();
+      const firstStep = stepInput.value.trim();
       if (!what) return;
+
+      const steps = firstStep
+        ? [{ id: Date.now() + Math.random(), text: firstStep, done: false }]
+        : [];
 
       state.transformations.unshift({
         id: Date.now() + Math.random(),
         what,
-        how,
+        steps,
         status: 'active',
         createdAt: getTodayStr()
       });
 
       whatInput.value = '';
-      howInput.value = '';
+      stepInput.value = '';
       save();
-      notify('Додано у список змін');
+      notify('Додано в список змін');
     }
 
-    function updateTransformStatus(id, status) {
+    function addTransformStep(e, transformId) {
+      e.preventDefault();
+      const input = document.getElementById(`step-inp-${transformId}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = state.transformations.find(x => x.id === transformId);
+      if (!item) return;
+      if (!Array.isArray(item.steps)) item.steps = [];
+
+      item.steps.push({
+        id: Date.now() + Math.random(),
+        text,
+        done: false
+      });
+
+      input.value = '';
+      save();
+    }
+
+    function toggleTransformStep(transformId, stepId) {
+      const item = state.transformations.find(x => x.id === transformId);
+      if (!item || !Array.isArray(item.steps)) return;
+      const st = item.steps.find(s => s.id === stepId);
+      if (!st) return;
+      st.done = !st.done;
+      save();
+    }
+
+    function deleteTransformStep(transformId, stepId) {
+      const item = state.transformations.find(x => x.id === transformId);
+      if (!item || !Array.isArray(item.steps)) return;
+      item.steps = item.steps.filter(s => s.id !== stepId);
+      save();
+    }
+
+    function updateTransformStatus(id, status, e) {
+      if (e) e.stopPropagation();
       const item = state.transformations.find(x => x.id === id);
       if (!item) return;
       item.status = status;
+      closeAllCustomSelects();
       save();
     }
 
@@ -2080,13 +2665,19 @@
         container.innerHTML = `
           <div class="card">
             <div class="empty-state">
-              <strong>Тут поки чисто — запиши сюди те, що хочеш змінити</strong>
-              Додай вище те, що ти хочеш змінити в собі, у звичках чи підході до життя. Записи залишатимуться тут статично.
+              <strong>Тут поки чисто — запиши те, що хочеш в собі змінити</strong>
+              Додай ціль вище, а всередині кожної картки зможеш розписати конкретні кроки та підпункти.
             </div>
           </div>
         `;
         return;
       }
+
+      const statusOptions = [
+        { val: 'active', label: '💠 В процесі змін' },
+        { val: 'habit', label: '⚡ Закріплюю' },
+        { val: 'done', label: '✅ Змінено' }
+      ];
 
       const statusLabels = {
         active: '<span class="t-status-pill t-active">💠 В процесі змін</span>',
@@ -2094,25 +2685,74 @@
         done: '<span class="t-status-pill t-done">✅ Змінено</span>'
       };
 
-      container.innerHTML = `<div class="transform-grid">${state.transformations.map(t => `
-        <div class="transform-card ${t.status === 'done' ? 'done-state' : ''}">
-          <div>
-            ${statusLabels[t.status] || statusLabels.active}
-            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.02rem; margin-top:10px; line-height:1.4;">
-              ${esc(t.what)}
+      container.innerHTML = `<div class="transform-grid">${state.transformations.map(t => {
+        const steps = Array.isArray(t.steps) ? t.steps : [];
+        const doneSteps = steps.filter(s => s.done).length;
+        const pct = steps.length ? Math.round((doneSteps / steps.length) * 100) : 0;
+        const currentOpt = statusOptions.find(o => o.val === t.status) || statusOptions[0];
+        const selId = `tSel-${String(t.id).replace('.', '_')}`;
+
+        return `
+          <div class="transform-card ${t.status === 'done' ? 'done-state' : ''}">
+            <div>
+              ${statusLabels[t.status] || statusLabels.active}
+              <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.04rem; margin-top:10px; line-height:1.4;">
+                ${esc(t.what)}
+              </div>
+
+              <div class="t-steps-box">
+                <div class="t-steps-head">
+                  <span>Конкретні кроки</span>
+                  <span style="font-family:'JetBrains Mono',monospace; color:var(--cyan);">${doneSteps}/${steps.length}</span>
+                </div>
+
+                ${steps.length ? `
+                  <div class="t-steps-bar">
+                    <div class="t-steps-bar-fill" style="width:${pct}%;"></div>
+                  </div>
+                  <div class="t-step-list">
+                    ${steps.map(st => `
+                      <div class="t-step-item ${st.done ? 'done' : ''}">
+                        <div class="t-step-click" onclick="toggleTransformStep(${t.id}, ${st.id})">
+                          <div class="t-step-check">${st.done ? '✓' : ''}</div>
+                          <span class="t-step-text">${esc(st.text)}</span>
+                        </div>
+                        <button type="button" class="t-step-del" onclick="deleteTransformStep(${t.id}, ${st.id})" title="Видалити крок">✕</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">
+                    Додай підпункти, щоб розбити цю зміну на конкретні дії:
+                  </div>
+                `}
+
+                <form class="t-add-step-form" onsubmit="addTransformStep(event, ${t.id})">
+                  <input type="text" id="step-inp-${t.id}" placeholder="+ Додати конкретний крок..." />
+                  <button type="submit" class="t-add-step-btn" title="Додати крок">+</button>
+                </form>
+              </div>
             </div>
-            ${t.how ? `<div class="t-vector-box">→ ${esc(t.how)}</div>` : ''}
+
+            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(148,197,255,0.09);">
+              <div class="c-select" id="${selId}">
+                <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('${selId}', event)">
+                  <span>${currentOpt.label}</span>
+                  <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="c-select-menu">
+                  ${statusOptions.map(opt => `
+                    <button type="button" class="c-select-opt ${opt.val === t.status ? 'active' : ''}" onclick="updateTransformStatus(${t.id}, '${opt.val}', event)">
+                      ${opt.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <button class="icon-action del" onclick="deleteTransformation(${t.id})" title="Видалити">✕</button>
+            </div>
           </div>
-          <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(148,197,255,0.09);">
-            <select style="padding:6px 10px; font-size:0.78rem; border-radius:9px;" onchange="updateTransformStatus(${t.id}, this.value)">
-              <option value="active" ${t.status === 'active' ? 'selected' : ''}>💠 В процесі змін</option>
-              <option value="habit" ${t.status === 'habit' ? 'selected' : ''}>⚡ Закріплюю</option>
-              <option value="done" ${t.status === 'done' ? 'selected' : ''}>✅ Змінено</option>
-            </select>
-            <button class="icon-action del" onclick="deleteTransformation(${t.id})" title="Видалити">✕</button>
-          </div>
-        </div>
-      `).join('')}</div>`;
+        `;
+      }).join('')}</div>`;
     }
 
     // ==================== 2. ГОЛОВНА ====================
@@ -2179,12 +2819,18 @@
       const activeTransform = state.transformations.find(t => t.status !== 'done') || state.transformations[0];
       if (activeTransform) {
         document.getElementById('pulseTransformTitle').textContent = activeTransform.what;
-        document.getElementById('pulseTransformSub').textContent = activeTransform.how
-          ? `→ ${activeTransform.how}`
-          : `Усього пунктів: ${state.transformations.length}`;
+        const steps = Array.isArray(activeTransform.steps) ? activeTransform.steps : [];
+        const nextStep = steps.find(s => !s.done);
+        if (nextStep) {
+          document.getElementById('pulseTransformSub').textContent = `Крок: ${nextStep.text}`;
+        } else if (steps.length) {
+          document.getElementById('pulseTransformSub').textContent = `Усі кроки виконано (${steps.length}/${steps.length})`;
+        } else {
+          document.getElementById('pulseTransformSub').textContent = `Усього пунктів: ${state.transformations.length}`;
+        }
       } else {
         document.getElementById('pulseTransformTitle').textContent = 'Немає доданих пунктів';
-        document.getElementById('pulseTransformSub').textContent = 'Натисни, щоб записати те, що хочеш змінити';
+        document.getElementById('pulseTransformSub').textContent = 'Натисни, щоб записати ціль і кроки';
       }
 
       const habitsDoneToday = state.habits.filter(h => h.completedDates.includes(today)).length;
@@ -2221,7 +2867,7 @@
       document.getElementById('generalPill').textContent = `${generalAll.filter(t => t.done).length}/${generalAll.length}`;
       document.getElementById('generalList').innerHTML = generalAll.length
         ? generalAll.map(renderTaskHTML).join('')
-        : `<div class="empty-state"><strong>Список на весь час порожній</strong>Додай глобальні задачі</div>`;
+        : `<div class="empty-state"><strong>Довгострокових задач поки немає</strong>Додай важливі цілі та задачі на майбутнє</div>`;
     }
 
     function renderTaskHTML(t) {
@@ -2236,22 +2882,69 @@
       `;
     }
 
-    // ==================== 3. КАЛЕНДАР ====================
+    // ==================== 3. КАЛЕНДАР (CUSTOM GLASS TIME DROPDOWNS) ====================
     function initCustomTimeSelectors() {
-      const hSel = document.getElementById('eventHourSel');
-      const mSel = document.getElementById('eventMinSel');
-      let hOpts = '<option value="">--</option>';
+      const hMenu = document.getElementById('hourSelectMenu');
+      const mMenu = document.getElementById('minSelectMenu');
+
+      let hHtml = `<button type="button" class="c-select-opt active" data-val="" onclick="selectCustomHour('', event)">--</button>`;
       for (let h = 0; h < 24; h++) {
         const val = String(h).padStart(2, '0');
-        hOpts += `<option value="${val}">${val}</option>`;
+        hHtml += `<button type="button" class="c-select-opt" data-val="${val}" onclick="selectCustomHour('${val}', event)">${val}</button>`;
       }
-      let mOpts = '<option value="">--</option>';
+
+      let mHtml = `<button type="button" class="c-select-opt active" data-val="" onclick="selectCustomMin('', event)">--</button>`;
       for (let m = 0; m < 60; m += 5) {
         const val = String(m).padStart(2, '0');
-        mOpts += `<option value="${val}">${val}</option>`;
+        mHtml += `<button type="button" class="c-select-opt" data-val="${val}" onclick="selectCustomMin('${val}', event)">${val}</button>`;
       }
-      hSel.innerHTML = hOpts;
-      mSel.innerHTML = mOpts;
+
+      hMenu.innerHTML = hHtml;
+      mMenu.innerHTML = mHtml;
+    }
+
+    function updateTimeDropdownVisuals() {
+      document.getElementById('hourSelectVal').textContent = selectedEventHour || '--';
+      document.getElementById('minSelectVal').textContent = selectedEventMin || '--';
+
+      document.querySelectorAll('#hourSelectMenu .c-select-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === selectedEventHour);
+      });
+      document.querySelectorAll('#minSelectMenu .c-select-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === selectedEventMin);
+      });
+    }
+
+    function selectCustomHour(val, e) {
+      if (e) e.stopPropagation();
+      selectedEventHour = val;
+      if (val && !selectedEventMin) {
+        selectedEventMin = '00';
+      } else if (!val) {
+        selectedEventMin = '';
+      }
+      selectedEventTime = (selectedEventHour && selectedEventMin) ? `${selectedEventHour}:${selectedEventMin}` : '';
+      document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.t === selectedEventTime);
+      });
+      updateTimeDropdownVisuals();
+      closeAllCustomSelects();
+    }
+
+    function selectCustomMin(val, e) {
+      if (e) e.stopPropagation();
+      selectedEventMin = val;
+      if (val && !selectedEventHour) {
+        selectedEventHour = '12';
+      } else if (!val) {
+        selectedEventHour = '';
+      }
+      selectedEventTime = (selectedEventHour && selectedEventMin) ? `${selectedEventHour}:${selectedEventMin}` : '';
+      document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.t === selectedEventTime);
+      });
+      updateTimeDropdownVisuals();
+      closeAllCustomSelects();
     }
 
     function setQuickTime(timeStr, btn) {
@@ -2259,27 +2952,14 @@
       document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       if (!timeStr) {
-        document.getElementById('eventHourSel').value = '';
-        document.getElementById('eventMinSel').value = '';
+        selectedEventHour = '';
+        selectedEventMin = '';
       } else {
         const [h, m] = timeStr.split(':');
-        document.getElementById('eventHourSel').value = h;
-        document.getElementById('eventMinSel').value = m;
+        selectedEventHour = h;
+        selectedEventMin = m;
       }
-    }
-
-    function syncCustomTime() {
-      const h = document.getElementById('eventHourSel').value;
-      const m = document.getElementById('eventMinSel').value;
-      document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => b.classList.remove('active'));
-      if (h !== '' && m !== '') {
-        selectedEventTime = `${h}:${m}`;
-      } else if (h !== '') {
-        document.getElementById('eventMinSel').value = '00';
-        selectedEventTime = `${h}:00`;
-      } else {
-        selectedEventTime = '';
-      }
+      updateTimeDropdownVisuals();
     }
 
     function changeMonth(delta) {
@@ -2559,6 +3239,23 @@
     }
 
     // ==================== 5. КНИГИ ====================
+    const BOOK_STATUS_LABELS = {
+      reading: '📖 Читаю зараз',
+      want: '🔖 Хочу прочитати',
+      done: '✅ Прочитав'
+    };
+
+    function setModalBookStatus(val, e) {
+      if (e) e.stopPropagation();
+      document.getElementById('bookStatus').value = val;
+      document.getElementById('modalBookStatusLabel').textContent = BOOK_STATUS_LABELS[val] || BOOK_STATUS_LABELS.reading;
+      document.querySelectorAll('#modalBookStatusWrap .c-select-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === val);
+      });
+      toggleBookPages();
+      closeAllCustomSelects();
+    }
+
     function openBookModal(id = null) {
       const heading = document.getElementById('bookModalHeading');
       if (id) {
@@ -2568,7 +3265,7 @@
         document.getElementById('editBookId').value = b.id;
         document.getElementById('bookTitle').value = b.title;
         document.getElementById('bookAuthor').value = b.author || '';
-        document.getElementById('bookStatus').value = b.status;
+        setModalBookStatus(b.status);
         document.getElementById('bookCurrPage').value = b.currentPage || 0;
         document.getElementById('bookTotalPage').value = b.totalPages || '';
         document.getElementById('bookNote').value = b.note || '';
@@ -2577,12 +3274,11 @@
         document.getElementById('editBookId').value = '';
         document.getElementById('bookTitle').value = '';
         document.getElementById('bookAuthor').value = '';
-        document.getElementById('bookStatus').value = bookFilter !== 'all' ? bookFilter : 'reading';
+        setModalBookStatus(bookFilter !== 'all' ? bookFilter : 'reading');
         document.getElementById('bookCurrPage').value = 0;
         document.getElementById('bookTotalPage').value = '';
         document.getElementById('bookNote').value = '';
       }
-      toggleBookPages();
       openModal('bookModal');
     }
 
@@ -2614,11 +3310,13 @@
       save();
     }
 
-    function updateBookStatus(id, status) {
+    function updateBookStatus(id, status, e) {
+      if (e) e.stopPropagation();
       const b = state.books.find(x => x.id === id);
       if (!b) return;
       b.status = status;
       if (status === 'done' && b.totalPages > 0) b.currentPage = b.totalPages;
+      closeAllCustomSelects();
       save();
     }
 
@@ -2671,6 +3369,12 @@
         done: '<span class="book-tag tag-done">✅ Прочитав</span>'
       };
 
+      const bookOpts = [
+        { val: 'reading', label: '📖 Читаю зараз' },
+        { val: 'want', label: '🔖 Хочу прочитати' },
+        { val: 'done', label: '✅ Прочитав' }
+      ];
+
       container.innerHTML = `<div class="books-grid">${list.map(b => {
         let progHtml = '';
         if (b.status === 'reading' && b.totalPages > 0) {
@@ -2688,6 +3392,9 @@
           `;
         }
 
+        const bSelId = `bSel-${String(b.id).replace('.', '_')}`;
+        const curLabel = BOOK_STATUS_LABELS[b.status] || BOOK_STATUS_LABELS.reading;
+
         return `
           <div class="book-item">
             <div>
@@ -2698,11 +3405,19 @@
               ${b.note ? `<div style="margin-top:10px; font-size:0.81rem; color:var(--text-soft); background:rgba(6,12,26,0.78); padding:8px 10px; border-radius:9px; border-left:2px solid var(--cyan); white-space:pre-line;">${esc(b.note)}</div>` : ''}
             </div>
             <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(148,197,255,0.09);">
-              <select style="padding:6px 10px; font-size:0.78rem; border-radius:9px;" onchange="updateBookStatus(${b.id}, this.value)">
-                <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>📖 Читаю зараз</option>
-                <option value="want" ${b.status === 'want' ? 'selected' : ''}>🔖 Хочу прочитати</option>
-                <option value="done" ${b.status === 'done' ? 'selected' : ''}>✅ Прочитав</option>
-              </select>
+              <div class="c-select" id="${bSelId}">
+                <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('${bSelId}', event)">
+                  <span>${curLabel}</span>
+                  <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="c-select-menu">
+                  ${bookOpts.map(opt => `
+                    <button type="button" class="c-select-opt ${opt.val === b.status ? 'active' : ''}" onclick="updateBookStatus(${b.id}, '${opt.val}', event)">
+                      ${opt.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
               <button class="icon-action" onclick="openBookModal(${b.id})" title="Редагувати">✎</button>
               <button class="icon-action del" onclick="deleteBook(${b.id})" title="Видалити">✕</button>
             </div>
@@ -2994,7 +3709,7 @@
         try {
           const p = JSON.parse(evt.target.result);
           state = {
-            transformations: Array.isArray(p.transformations) ? p.transformations : [],
+            transformations: normalizeTransformations(p.transformations),
             tasks: Array.isArray(p.tasks) ? p.tasks : [],
             events: Array.isArray(p.events) ? p.events : [],
             habits: Array.isArray(p.habits) ? p.habits : [],
@@ -3039,7 +3754,7 @@
       const lens = document.getElementById('cursorLens');
       if (!lens || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
-      const interactiveSelector = 'button, a, input, select, textarea, label, .task-click, .pulse-card, .cal-cell, .vibe-chip, .chip, .date-pill-btn, .nav-tab';
+      const interactiveSelector = 'button, a, input, textarea, label, .task-click, .pulse-card, .cal-cell, .vibe-chip, .chip, .date-pill-btn, .nav-tab, .t-step-click, .c-select-trigger, .c-select-opt';
 
       window.addEventListener('mousemove', (e) => {
         pointer.x = e.clientX;
