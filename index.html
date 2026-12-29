@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#01040c" />
+  <meta name="theme-color" content="#02050e" />
   <title>COSMOS // Особистий простір</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #01040c;
-      --bg-abyss: #03091a;
-      --bg-midnight: #06122e;
-      --glass: rgba(6, 14, 36, 0.56);
-      --glass-deep: rgba(3, 8, 22, 0.78);
-      --glass-hover: rgba(11, 24, 58, 0.72);
-      --border: rgba(96, 165, 250, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.38);
-      --text: #f0f6ff;
-      --text-soft: #93add6;
-      --text-muted: #4f6791;
+      --bg-void: #02050e;
+      --bg-navy: #040b1d;
+      --bg-deep: #071330;
+      --glass: rgba(6, 14, 34, 0.62);
+      --glass-strong: rgba(3, 8, 22, 0.84);
+      --border: rgba(125, 179, 255, 0.13);
+      --border-hover: rgba(96, 165, 250, 0.34);
+      --text: #f3f7ff;
+      --text-soft: #97b0d8;
+      --text-muted: #526a94;
       --blue-core: #1d4ed8;
       --blue-bright: #3b82f6;
       --cyan: #38bdf8;
@@ -35,8 +34,6 @@
       --prio-low: #38bdf8;
       --prio-low-bg: rgba(56, 189, 248, 0.13);
       --prio-low-border: rgba(56, 189, 248, 0.34);
-      --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.15);
       --radius-2xl: 26px;
       --radius-xl: 20px;
       --radius-lg: 14px;
@@ -59,8 +56,8 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.52;
-      padding-bottom: 135px;
+      line-height: 1.54;
+      padding-bottom: 148px;
     }
 
     ::selection {
@@ -68,104 +65,63 @@
       color: #fff;
     }
 
-    /* Deep Volumetric Space Background */
-    .space-backdrop {
+    /* Deep Midnight-Navy Observatory Sky */
+    .sky-base {
       position: fixed;
       inset: 0;
-      z-index: -4;
-      background:
-        radial-gradient(ellipse 85% 60% at 15% 8%, rgba(15, 42, 115, 0.45) 0%, transparent 62%),
-        radial-gradient(ellipse 75% 55% at 88% 18%, rgba(8, 30, 88, 0.5) 0%, transparent 60%),
-        radial-gradient(ellipse 95% 65% at 50% 100%, rgba(12, 46, 130, 0.42) 0%, transparent 68%),
-        linear-gradient(180deg, #01030a 0%, #03091c 45%, #010512 100%);
-    }
-
-    .nebula-cloud {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      pointer-events: none;
       z-index: -3;
-      opacity: 0.45;
-      animation: cloudFloat 28s ease-in-out infinite alternate;
+      background:
+        radial-gradient(ellipse 90% 65% at 18% 12%, rgba(13, 36, 98, 0.42) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 55% at 84% 22%, rgba(9, 27, 78, 0.46) 0%, transparent 58%),
+        radial-gradient(ellipse 100% 70% at 50% 100%, rgba(11, 41, 115, 0.38) 0%, transparent 66%),
+        linear-gradient(180deg, #01030a 0%, #03091b 50%, #010511 100%);
     }
 
-    .cloud-1 {
-      width: 620px;
-      height: 620px;
-      background: radial-gradient(circle, #1e3a8a, transparent 70%);
-      top: -180px;
-      left: -140px;
-    }
-
-    .cloud-2 {
-      width: 540px;
-      height: 540px;
-      background: radial-gradient(circle, #0369a1, transparent 70%);
-      bottom: 4%;
-      right: -150px;
-      animation-delay: -10s;
-      animation-duration: 34s;
-    }
-
-    .cloud-3 {
-      width: 460px;
-      height: 460px;
-      background: radial-gradient(circle, #172554, transparent 70%);
-      top: 38%;
-      left: 34%;
-      animation-delay: -18s;
-    }
-
-    @keyframes cloudFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(40px, -30px) scale(1.07); }
-      100% { transform: translate(-30px, 35px) scale(0.95); }
-    }
-
-    /* Subtle Giant Background Orbit Rings */
-    .bg-orbit {
+    /* Subtle Milky Way Dust Glow */
+    .milky-way-glow {
       position: fixed;
-      border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.045);
-      pointer-events: none;
+      inset: -20%;
       z-index: -2;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 75% 18% at 50% 50%,
+        rgba(56, 118, 224, 0.085) 0%,
+        rgba(29, 78, 216, 0.04) 45%,
+        transparent 75%
+      );
+      transform: rotate(-28deg);
     }
 
-    .bg-orbit-1 { width: 780px; height: 780px; }
-    .bg-orbit-2 { width: 1220px; height: 1220px; border-style: dashed; border-color: rgba(96, 165, 250, 0.035); }
-
-    #cosmosCanvas {
+    #starfieldCanvas {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
     }
 
-    /* Main Layout */
+    /* Main Container */
     .shell {
       max-width: 1180px;
       margin: 0 auto;
       padding: 20px 18px 0;
     }
 
-    /* Top Bar */
+    /* Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 12px 20px;
+      padding: 13px 22px;
       margin-bottom: 24px;
-      background: rgba(4, 10, 26, 0.62);
-      backdrop-filter: blur(24px) saturate(145%);
-      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      background: rgba(4, 10, 26, 0.66);
+      backdrop-filter: blur(26px) saturate(145%);
+      -webkit-backdrop-filter: blur(26px) saturate(145%);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px rgba(0, 0, 0, 0.5);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     .brand {
@@ -174,34 +130,25 @@
       gap: 13px;
     }
 
-    .brand-sphere {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #7dd3fc 0%, #2563eb 48%, #091536 95%);
-      box-shadow:
-        0 0 22px rgba(56, 189, 248, 0.45),
-        inset -4px -4px 10px rgba(0, 0, 0, 0.65),
-        inset 2px 2px 6px rgba(255, 255, 255, 0.45);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .brand-sphere::after {
-      content: '';
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      transform: rotateX(68deg) rotateY(-18deg);
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.35), rgba(14, 165, 233, 0.15));
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ice);
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
     }
 
     .brand-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       letter-spacing: -0.02em;
-      background: linear-gradient(95deg, #ffffff 10%, #bae6fd 65%, #60a5fa 100%);
+      background: linear-gradient(95deg, #ffffff 15%, #bae6fd 70%, #60a5fa 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -215,17 +162,17 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .live-clock {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--ice);
-      background: rgba(8, 18, 46, 0.7);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      padding: 6px 12px;
+      background: rgba(6, 15, 38, 0.75);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      padding: 6px 13px;
       border-radius: 999px;
       letter-spacing: 0.04em;
     }
@@ -233,15 +180,15 @@
     /* Glass Cards */
     .card {
       position: relative;
-      background: linear-gradient(160deg, rgba(7, 16, 40, 0.68) 0%, rgba(2, 7, 20, 0.85) 100%);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      background: linear-gradient(165deg, rgba(7, 16, 39, 0.68) 0%, rgba(2, 7, 19, 0.86) 100%);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
       border: 1px solid var(--border);
       border-radius: var(--radius-2xl);
       padding: 22px;
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-        0 22px 52px rgba(0, 0, 0, 0.58);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.075),
+        0 22px 54px rgba(0, 0, 0, 0.6);
       overflow: hidden;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
@@ -251,9 +198,9 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        460px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(56, 189, 248, 0.08),
-        transparent 46%
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(96, 165, 250, 0.065),
+        transparent 48%
       );
       opacity: 0;
       transition: opacity 0.3s ease;
@@ -261,18 +208,18 @@
     }
 
     .card:hover::before { opacity: 1; }
-    .card:hover { border-color: rgba(96, 165, 250, 0.28); }
+    .card:hover { border-color: var(--border-hover); }
 
     /* Views */
     .view {
       display: none;
-      animation: planetArrive 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: viewEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .view.active { display: block; }
 
-    @keyframes planetArrive {
-      from { opacity: 0; transform: translateY(14px) scale(0.988); }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -319,8 +266,8 @@
     select,
     textarea {
       width: 100%;
-      background: rgba(2, 6, 18, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.16);
+      background: rgba(2, 6, 18, 0.82);
+      border: 1px solid rgba(110, 168, 254, 0.15);
       color: var(--text);
       padding: 11px 14px;
       border-radius: var(--radius-lg);
@@ -339,15 +286,15 @@
     select:focus,
     textarea:focus {
       border-color: var(--cyan);
-      background: rgba(4, 10, 28, 0.94);
+      background: rgba(4, 10, 28, 0.95);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
     }
 
     .btn {
       background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
       color: #fff;
-      border: 1px solid rgba(186, 230, 253, 0.26);
-      padding: 10px 17px;
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      padding: 10px 18px;
       border-radius: var(--radius-lg);
       font-family: inherit;
       font-size: 0.88rem;
@@ -358,7 +305,7 @@
       justify-content: center;
       gap: 7px;
       white-space: nowrap;
-      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 22px rgba(29, 78, 216, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
@@ -370,7 +317,7 @@
     .btn:active { transform: scale(0.97); }
 
     .btn-ghost {
-      background: rgba(9, 19, 48, 0.58);
+      background: rgba(9, 19, 46, 0.6);
       border: 1px solid var(--border);
       color: var(--text-soft);
       box-shadow: none;
@@ -378,8 +325,8 @@
 
     .btn-ghost:hover {
       color: #fff;
-      background: rgba(16, 34, 80, 0.74);
-      border-color: var(--border-glow);
+      background: rgba(16, 34, 78, 0.75);
+      border-color: var(--border-hover);
       box-shadow: none;
     }
 
@@ -393,7 +340,7 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: rgba(8, 18, 44, 0.65);
+      background: rgba(8, 18, 44, 0.68);
       border: 1px solid var(--border);
       color: var(--text-soft);
       cursor: pointer;
@@ -423,10 +370,10 @@
       background: rgba(251, 191, 36, 0.14);
     }
 
-    /* ==================== 1. TRANSFORMATION PLANET ==================== */
+    /* ==================== 1. ЩО ХОЧУ ЗМІНИТИ ==================== */
     .transform-hero {
-      background: linear-gradient(135deg, rgba(10, 26, 70, 0.76) 0%, rgba(3, 8, 22, 0.9) 100%);
-      border-color: rgba(56, 189, 248, 0.25);
+      background: linear-gradient(135deg, rgba(10, 26, 70, 0.78) 0%, rgba(3, 8, 22, 0.9) 100%);
+      border-color: rgba(56, 189, 248, 0.24);
       margin-bottom: 20px;
     }
 
@@ -448,8 +395,8 @@
     }
 
     .transform-card {
-      background: rgba(3, 8, 22, 0.76);
-      border: 1px solid rgba(96, 165, 250, 0.14);
+      background: rgba(3, 8, 22, 0.78);
+      border: 1px solid rgba(110, 168, 254, 0.14);
       border-radius: var(--radius-xl);
       padding: 18px;
       display: flex;
@@ -485,21 +432,21 @@
       margin-top: 8px;
       padding: 9px 12px;
       border-radius: var(--radius-md);
-      background: rgba(8, 18, 46, 0.75);
+      background: rgba(8, 18, 46, 0.78);
       border-left: 2.5px solid var(--cyan);
       font-size: 0.84rem;
       color: var(--ice);
     }
 
-    /* ==================== 2. HOME PLANET ==================== */
+    /* ==================== 2. ГОЛОВНА ==================== */
     .hero-banner {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 24px;
       align-items: center;
-      margin-bottom: 20px;
-      background: linear-gradient(135deg, rgba(12, 29, 76, 0.78) 0%, rgba(4, 10, 26, 0.9) 100%);
-      border-color: rgba(56, 189, 248, 0.25);
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(11, 28, 74, 0.78) 0%, rgba(4, 10, 26, 0.9) 100%);
+      border-color: rgba(56, 189, 248, 0.24);
     }
 
     @media (max-width: 740px) {
@@ -557,7 +504,7 @@
       gap: 11px;
       height: 86px;
       padding: 12px 16px;
-      background: rgba(2, 6, 18, 0.65);
+      background: rgba(2, 6, 18, 0.68);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
     }
@@ -596,12 +543,11 @@
 
     .w-col.today .w-day { color: var(--cyan); }
 
-    /* Home Pulse Strip (3 live widgets) */
     .pulse-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 860px) {
@@ -613,9 +559,7 @@
       cursor: pointer;
     }
 
-    .pulse-card:hover {
-      transform: translateY(-2px);
-    }
+    .pulse-card:hover { transform: translateY(-2px); }
 
     .pulse-kicker {
       font-size: 0.73rem;
@@ -676,15 +620,15 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 14px;
-      background: rgba(3, 8, 22, 0.65);
-      border: 1px solid rgba(96, 165, 250, 0.1);
+      background: rgba(3, 8, 22, 0.68);
+      border: 1px solid rgba(110, 168, 254, 0.1);
       border-radius: var(--radius-lg);
       transition: all 0.2s ease;
     }
 
     .task-item:hover {
       border-color: rgba(56, 189, 248, 0.28);
-      background: rgba(8, 18, 44, 0.82);
+      background: rgba(8, 18, 44, 0.85);
     }
 
     .task-item.done { opacity: 0.52; }
@@ -703,7 +647,7 @@
       height: 22px;
       border-radius: 7px;
       border: 1.8px solid rgba(96, 165, 250, 0.6);
-      background: rgba(2, 6, 18, 0.85);
+      background: rgba(2, 6, 18, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -729,7 +673,7 @@
       color: var(--text-muted);
     }
 
-    /* ==================== 3. CALENDAR PLANET ==================== */
+    /* ==================== 3. КАЛЕНДАР ==================== */
     .cal-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -777,8 +721,8 @@
     .cal-cell {
       aspect-ratio: 1 / 0.92;
       min-height: 52px;
-      background: rgba(3, 8, 22, 0.62);
-      border: 1px solid rgba(96, 165, 250, 0.09);
+      background: rgba(3, 8, 22, 0.65);
+      border: 1px solid rgba(110, 168, 254, 0.09);
       border-radius: var(--radius-lg);
       padding: 7px 6px;
       display: flex;
@@ -792,7 +736,7 @@
 
     .cal-cell:hover {
       border-color: rgba(56, 189, 248, 0.35);
-      background: rgba(10, 22, 54, 0.82);
+      background: rgba(10, 22, 54, 0.85);
       transform: translateY(-1px);
     }
 
@@ -804,7 +748,7 @@
     }
 
     .cal-cell.selected {
-      background: linear-gradient(145deg, rgba(29, 78, 216, 0.55), rgba(3, 105, 161, 0.45));
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.58), rgba(3, 105, 161, 0.48));
       border-color: var(--cyan);
       box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
     }
@@ -833,10 +777,9 @@
     .cal-dot.medium { background: var(--prio-med); box-shadow: 0 0 6px var(--prio-med); }
     .cal-dot.low { background: var(--prio-low); box-shadow: 0 0 6px var(--prio-low); }
 
-    /* Custom Space Time Picker (Zero native browser popups) */
     .time-picker-box {
-      background: rgba(2, 6, 18, 0.72);
-      border: 1px solid rgba(96, 165, 250, 0.16);
+      background: rgba(2, 6, 18, 0.76);
+      border: 1px solid rgba(110, 168, 254, 0.15);
       border-radius: var(--radius-lg);
       padding: 10px 12px;
       margin-bottom: 11px;
@@ -875,7 +818,7 @@
     }
 
     .q-time-btn {
-      background: rgba(8, 18, 46, 0.75);
+      background: rgba(8, 18, 46, 0.78);
       border: 1px solid var(--border);
       color: var(--text-soft);
       font-family: 'JetBrains Mono', monospace;
@@ -903,7 +846,7 @@
     .prio-opt {
       padding: 9px 6px;
       border-radius: var(--radius-md);
-      background: rgba(3, 8, 22, 0.72);
+      background: rgba(3, 8, 22, 0.76);
       border: 1px solid var(--border);
       color: var(--text-soft);
       font-size: 0.77rem;
@@ -916,7 +859,7 @@
       transition: all 0.18s ease;
     }
 
-    .prio-opt:hover { border-color: var(--border-glow); color: #fff; }
+    .prio-opt:hover { border-color: var(--border-hover); color: #fff; }
 
     .prio-opt.active[data-prio="high"] {
       background: var(--prio-high-bg);
@@ -942,8 +885,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      background: rgba(3, 8, 22, 0.72);
-      border: 1px solid rgba(96, 165, 250, 0.12);
+      background: rgba(3, 8, 22, 0.75);
+      border: 1px solid rgba(110, 168, 254, 0.12);
       border-left-width: 3.5px;
       border-radius: var(--radius-lg);
       margin-bottom: 9px;
@@ -967,15 +910,15 @@
     .event-badge.medium { background: var(--prio-med-bg); color: #fcd34d; }
     .event-badge.low { background: var(--prio-low-bg); color: #7dd3fc; }
 
-    /* ==================== 4. HABITS PLANET ==================== */
+    /* ==================== 4. ЗВИЧКИ ==================== */
     .habit-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 16px 18px;
-      background: rgba(3, 8, 22, 0.7);
-      border: 1px solid rgba(96, 165, 250, 0.12);
+      background: rgba(3, 8, 22, 0.72);
+      border: 1px solid rgba(110, 168, 254, 0.12);
       border-radius: var(--radius-xl);
       margin-bottom: 12px;
       flex-wrap: wrap;
@@ -1000,7 +943,7 @@
       height: 38px;
       border-radius: 12px;
       border: 2px solid rgba(96, 165, 250, 0.55);
-      background: rgba(2, 6, 18, 0.88);
+      background: rgba(2, 6, 18, 0.9);
       color: #fff;
       font-size: 16px;
       font-weight: 700;
@@ -1028,8 +971,8 @@
       width: 30px;
       height: 38px;
       border-radius: 9px;
-      background: rgba(7, 15, 38, 0.82);
-      border: 1px solid rgba(96, 165, 250, 0.1);
+      background: rgba(7, 15, 38, 0.85);
+      border: 1px solid rgba(110, 168, 254, 0.1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1048,7 +991,7 @@
 
     .strip-day.today { border-color: var(--cyan); }
 
-    /* ==================== 5. BOOKS PLANET ==================== */
+    /* ==================== 5. КНИГИ ==================== */
     .chip-bar {
       display: flex;
       gap: 8px;
@@ -1057,7 +1000,7 @@
     }
 
     .chip {
-      background: rgba(5, 11, 29, 0.78);
+      background: rgba(5, 11, 29, 0.8);
       border: 1px solid var(--border);
       color: var(--text-soft);
       padding: 7px 13px;
@@ -1071,13 +1014,13 @@
       transition: all 0.18s ease;
     }
 
-    .chip:hover { border-color: var(--border-glow); color: #fff; }
+    .chip:hover { border-color: var(--border-hover); color: #fff; }
 
     .chip.active {
-      background: linear-gradient(135deg, rgba(29, 78, 216, 0.85), rgba(2, 132, 199, 0.85));
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.88), rgba(2, 132, 199, 0.88));
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.32);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.34);
     }
 
     .books-grid {
@@ -1087,8 +1030,8 @@
     }
 
     .book-item {
-      background: rgba(3, 8, 22, 0.74);
-      border: 1px solid rgba(96, 165, 250, 0.12);
+      background: rgba(3, 8, 22, 0.76);
+      border: 1px solid rgba(110, 168, 254, 0.12);
       border-radius: var(--radius-xl);
       padding: 18px;
       display: flex;
@@ -1115,7 +1058,7 @@
     .tag-want { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28); }
     .tag-done { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
 
-    /* ==================== 6. JOURNAL PLANET ==================== */
+    /* ==================== 6. ЩОДЕННИК ==================== */
     .journal-grid {
       display: grid;
       grid-template-columns: 1fr 1.18fr;
@@ -1137,7 +1080,7 @@
     .vibe-chip {
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(3, 8, 22, 0.78);
+      background: rgba(3, 8, 22, 0.8);
       border: 1px solid var(--border);
       color: var(--text-soft);
       font-size: 0.78rem;
@@ -1149,9 +1092,9 @@
       transition: all 0.16s ease;
     }
 
-    .vibe-chip:hover { border-color: var(--border-glow); color: #fff; }
+    .vibe-chip:hover { border-color: var(--border-hover); color: #fff; }
     .vibe-chip.active {
-      background: rgba(37, 99, 235, 0.26);
+      background: rgba(37, 99, 235, 0.28);
       border-color: var(--cyan);
       color: #bae6fd;
     }
@@ -1168,9 +1111,8 @@
       color: #fda4af;
     }
 
-    /* Date History Archive Box in Journal */
     .archive-box {
-      background: rgba(2, 6, 18, 0.74);
+      background: rgba(2, 6, 18, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: var(--radius-xl);
       padding: 14px 16px;
@@ -1203,7 +1145,7 @@
     }
 
     .date-pill-btn {
-      background: rgba(8, 18, 46, 0.82);
+      background: rgba(8, 18, 46, 0.85);
       border: 1px solid var(--border);
       color: var(--text-soft);
       padding: 6px 12px;
@@ -1225,8 +1167,8 @@
     }
 
     .entry-card {
-      background: rgba(3, 8, 22, 0.74);
-      border: 1px solid rgba(96, 165, 250, 0.12);
+      background: rgba(3, 8, 22, 0.76);
+      border: 1px solid rgba(110, 168, 254, 0.12);
       border-radius: var(--radius-xl);
       padding: 16px 18px;
       margin-bottom: 12px;
@@ -1235,7 +1177,7 @@
 
     .entry-card.is-pinned {
       border-color: rgba(251, 191, 36, 0.35);
-      background: linear-gradient(155deg, rgba(22, 22, 46, 0.8), rgba(3, 8, 22, 0.86));
+      background: linear-gradient(155deg, rgba(22, 22, 46, 0.82), rgba(3, 8, 22, 0.88));
     }
 
     .entry-top {
@@ -1270,7 +1212,7 @@
       border-radius: 999px;
     }
 
-    /* ==================== PLANETARY ORBIT NAVIGATION DOCK ==================== */
+    /* ==================== 3D PLANETARY NAVIGATION DOCK ==================== */
     .solar-dock-wrap {
       position: fixed;
       bottom: 14px;
@@ -1287,17 +1229,17 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      background: rgba(3, 8, 22, 0.78);
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(3, 8, 20, 0.82);
       backdrop-filter: blur(28px) saturate(165%);
       -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      border-radius: 32px;
+      border: 1px solid rgba(110, 168, 254, 0.2);
+      border-radius: 30px;
       box-shadow:
-        0 22px 55px rgba(0, 0, 0, 0.85),
-        0 0 36px rgba(29, 78, 216, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        0 24px 56px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(29, 78, 216, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow-x: auto;
       max-width: 100%;
       scrollbar-width: none;
@@ -1309,17 +1251,17 @@
       background: transparent;
       border: 1px solid transparent;
       border-radius: 20px;
-      padding: 7px 11px;
+      padding: 6px 10px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 3px;
       color: var(--text-soft);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       font-weight: 700;
-      min-width: 82px;
+      min-width: 90px;
       position: relative;
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1332,101 +1274,49 @@
 
     .planet-nav.active {
       color: #fff;
-      background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.28), rgba(6, 16, 42, 0.6));
+      background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.26), rgba(5, 13, 34, 0.65));
       border-color: rgba(56, 189, 248, 0.38);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
     }
 
-    /* 3D Animated Planet Orbs */
-    .planet-orb {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      position: relative;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      animation: planetBob 4.2s ease-in-out infinite;
-    }
-
-    .planet-nav:nth-child(2) .planet-orb { animation-delay: -0.7s; }
-    .planet-nav:nth-child(3) .planet-orb { animation-delay: -1.4s; }
-    .planet-nav:nth-child(4) .planet-orb { animation-delay: -2.1s; }
-    .planet-nav:nth-child(5) .planet-orb { animation-delay: -2.8s; }
-    .planet-nav:nth-child(6) .planet-orb { animation-delay: -3.5s; }
-
-    @keyframes planetBob {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(4deg); }
-    }
-
-    .planet-nav:hover .planet-orb,
-    .planet-nav.active .planet-orb {
-      transform: scale(1.16) translateY(-2px);
-    }
-
-    /* Orbital Ring around planets */
-    .planet-ring {
+    .planet-nav.active::after {
+      content: '';
       position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(125, 211, 252, 0.45);
-      transform: rotateX(70deg) rotateY(-18deg);
-      pointer-events: none;
-      transition: border-color 0.3s ease, transform 0.5s ease;
+      bottom: 3px;
+      width: 18px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
     }
 
-    .planet-nav.active .planet-ring {
-      border-color: #7dd3fc;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
-      transform: rotateX(66deg) rotateY(18deg) scale(1.08);
+    .planet-canvas {
+      width: 52px;
+      height: 52px;
+      display: block;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Individual Planet Shaders */
-    /* 1. Трансформація (Pulsar Cyan-Sapphire) */
-    .p-transform {
-      background: radial-gradient(circle at 30% 28%, #e0f2fe 0%, #38bdf8 32%, #1d4ed8 72%, #050c24 100%);
-      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.7), 0 0 14px rgba(56, 189, 248, 0.45);
-    }
-    /* 2. Головна (Deep Royal Terra) */
-    .p-home {
-      background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 45%, #1e3a8a 78%, #04091c 100%);
-      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(37, 99, 235, 0.45);
-    }
-    /* 3. Календар (Ringed Azure Giant) */
-    .p-calendar {
-      background: radial-gradient(circle at 30% 30%, #bae6fd 0%, #0284c7 42%, #172554 80%, #030716 100%);
-      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(2, 132, 199, 0.42);
-    }
-    /* 4. Звички (Electric Storm Cobalt) */
-    .p-habits {
-      background: radial-gradient(circle at 28% 26%, #67e8f9 0%, #0ea5e9 38%, #1e40af 76%, #04081a 100%);
-      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(14, 165, 233, 0.45);
-    }
-    /* 5. Книги (Astral Indigo-Blue Moon) */
-    .p-books {
-      background: radial-gradient(circle at 32% 28%, #c7d2fe 0%, #4f46e5 44%, #1e1b4b 80%, #030617 100%);
-      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(99, 102, 241, 0.42);
-    }
-    /* 6. Щоденник (Silver-Blue Lunar Archive) */
-    .p-journal {
-      background: radial-gradient(circle at 30% 28%, #f0f9ff 0%, #7dd3fc 38%, #1e3a8a 78%, #03081a 100%);
-      box-shadow: inset -5px -5px 9px rgba(0, 0, 0, 0.72), 0 0 14px rgba(125, 211, 252, 0.4);
+    .planet-nav:hover .planet-canvas,
+    .planet-nav.active .planet-canvas {
+      transform: scale(1.12);
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .solar-dock {
-        padding: 7px 8px;
-        gap: 3px;
-        border-radius: 26px;
+        padding: 6px 8px;
+        gap: 2px;
+        border-radius: 24px;
       }
       .planet-nav {
-        min-width: 62px;
-        padding: 6px 4px;
-        font-size: 0.64rem;
-        gap: 5px;
+        min-width: 64px;
+        padding: 5px 3px 7px;
+        font-size: 0.62rem;
+        gap: 2px;
       }
-      .planet-orb {
-        width: 24px;
-        height: 24px;
+      .planet-canvas {
+        width: 40px;
+        height: 40px;
       }
     }
 
@@ -1434,7 +1324,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(1, 4, 12, 0.82);
+      background: rgba(1, 4, 12, 0.84);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -1453,7 +1343,7 @@
       border-radius: var(--radius-2xl);
       padding: 24px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
-      animation: planetArrive 0.22s ease;
+      animation: viewEnter 0.22s ease;
     }
 
     .f-group { margin-bottom: 13px; }
@@ -1500,26 +1390,27 @@
       font-size: 0.84rem;
       font-weight: 600;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-      animation: planetArrive 0.2s ease;
+      animation: viewEnter 0.2s ease;
     }
   </style>
 </head>
 <body>
 
-  <!-- Living Deep Space Background -->
-  <div class="space-backdrop"></div>
-  <div class="nebula-cloud cloud-1"></div>
-  <div class="nebula-cloud cloud-2"></div>
-  <div class="nebula-cloud cloud-3"></div>
-  <div class="bg-orbit bg-orbit-1"></div>
-  <div class="bg-orbit bg-orbit-2"></div>
-  <canvas id="cosmosCanvas"></canvas>
+  <!-- Realistic Deep Midnight Starry Sky -->
+  <div class="sky-base"></div>
+  <div class="milky-way-glow"></div>
+  <canvas id="starfieldCanvas"></canvas>
 
   <div class="shell">
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-sphere"></div>
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </div>
         <div>
           <div class="brand-name">COSMOS // PERSONAL OS</div>
           <div class="brand-sub" id="todayHeaderLabel">Сьогодні</div>
@@ -1532,20 +1423,20 @@
       </div>
     </header>
 
-    <!-- 1. ПЛАНЕТА: ТРАНСФОРМАЦІЯ (ПЕРЕД ГОЛОВНОЮ) -->
+    <!-- 1. ПЛАНЕТА: ЩО ХОЧУ ЗМІНИТИ (ПЕРЕД ГОЛОВНОЮ) -->
     <section id="view-transform" class="view">
       <div class="card transform-hero">
         <div class="card-head">
           <div class="card-title">
-            <span>💠 Трансформація — що я хочу змінити в собі</span>
+            <span>💠 Що я хочу собі змінити</span>
             <span class="pill-badge" id="transformCountPill">0</span>
           </div>
         </div>
 
         <form class="transform-form-grid" onsubmit="addTransformation(event)">
-          <input type="text" id="transformWhatInput" placeholder="Що саме хочу змінити в собі? (напр. Перестати відкладати справи)" required />
+          <input type="text" id="transformWhatInput" placeholder="Що саме хочу змінити в собі?" required />
           <input type="text" id="transformHowInput" placeholder="На що замінити / як діяти (необов'язково)..." />
-          <button type="submit" class="btn">+ Додати вектор</button>
+          <button type="submit" class="btn">+ Додати</button>
         </form>
       </div>
 
@@ -1566,15 +1457,15 @@
         <div class="week-chart" id="weekChartBars"></div>
       </div>
 
-      <!-- 3 Live Summary Cards from other Planets -->
+      <!-- 3 Live Summary Cards -->
       <div class="pulse-grid">
         <div class="card pulse-card" onclick="goPlanet('transform')">
           <div class="pulse-kicker">
-            <span>💠 Фокус трансформації</span>
+            <span>💠 Що хочу змінити</span>
             <span>→</span>
           </div>
-          <div class="pulse-main" id="pulseTransformTitle">Немає активних цілей змін</div>
-          <div class="pulse-sub" id="pulseTransformSub">Натисни, щоб задати те, що хочеш змінити</div>
+          <div class="pulse-main" id="pulseTransformTitle">Немає доданих пунктів</div>
+          <div class="pulse-sub" id="pulseTransformSub">Натисни, щоб записати те, що хочеш змінити</div>
         </div>
 
         <div class="card pulse-card" onclick="goPlanet('habits')">
@@ -1666,7 +1557,6 @@
                 <input type="text" id="eventTitleInput" placeholder="Що заплановано на цей день?" required />
               </div>
 
-              <!-- Custom Cosmic Time Selector (No native popup) -->
               <div class="time-picker-box">
                 <div class="time-picker-top">
                   <span>🕒 Час події (необов'язково)</span>
@@ -1752,7 +1642,6 @@
     <!-- 6. ПЛАНЕТА: ЩОДЕННИК -->
     <section id="view-journal" class="view">
       <div class="journal-grid">
-        <!-- Write / Edit Entry -->
         <div class="card">
           <div class="card-head">
             <div class="card-title" id="journalFormHeading">✍️ Новий запис</div>
@@ -1798,7 +1687,6 @@
           </form>
         </div>
 
-        <!-- History & Archive Feed -->
         <div class="card">
           <div class="card-head">
             <div class="card-title">
@@ -1807,7 +1695,6 @@
             </div>
           </div>
 
-          <!-- Dedicated Date Archive Browser -->
           <div class="archive-box">
             <div class="archive-head">
               <span>🕰️ Перегляд за датами (архів днів)</span>
@@ -1828,36 +1715,36 @@
     </section>
   </div>
 
-  <!-- ORBITAL PLANETARY NAVIGATION DOCK -->
+  <!-- 3D ROTATING PLANETS NAVIGATION DOCK -->
   <nav class="solar-dock-wrap" aria-label="Планетарна навігація">
     <div class="solar-dock">
       <button class="planet-nav" data-view="transform" onclick="switchView('transform', this)">
-        <div class="planet-orb p-transform"><span class="planet-ring"></span></div>
-        <span>Трансформація</span>
+        <canvas class="planet-canvas" data-planet="exoplanet" width="104" height="104"></canvas>
+        <span>Що хочу змінити</span>
       </button>
 
       <button class="planet-nav active" data-view="home" onclick="switchView('home', this)">
-        <div class="planet-orb p-home"><span class="planet-ring"></span></div>
+        <canvas class="planet-canvas" data-planet="terra" width="104" height="104"></canvas>
         <span>Головна</span>
       </button>
 
       <button class="planet-nav" data-view="calendar" onclick="switchView('calendar', this)">
-        <div class="planet-orb p-calendar"><span class="planet-ring"></span></div>
+        <canvas class="planet-canvas" data-planet="saturn" width="104" height="104"></canvas>
         <span>Календар</span>
       </button>
 
       <button class="planet-nav" data-view="habits" onclick="switchView('habits', this)">
-        <div class="planet-orb p-habits"><span class="planet-ring"></span></div>
+        <canvas class="planet-canvas" data-planet="magma" width="104" height="104"></canvas>
         <span>Звички</span>
       </button>
 
       <button class="planet-nav" data-view="books" onclick="switchView('books', this)">
-        <div class="planet-orb p-books"><span class="planet-ring"></span></div>
+        <canvas class="planet-canvas" data-planet="neptune" width="104" height="104"></canvas>
         <span>Книги</span>
       </button>
 
       <button class="planet-nav" data-view="journal" onclick="switchView('journal', this)">
-        <div class="planet-orb p-journal"><span class="planet-ring"></span></div>
+        <canvas class="planet-canvas" data-planet="lunar" width="104" height="104"></canvas>
         <span>Щоденник</span>
       </button>
     </div>
@@ -1933,8 +1820,8 @@
   <div class="toasts" id="toastBox"></div>
 
   <script>
-    const STORAGE_KEY = 'cosmos_os_v4';
-    const LEGACY_KEYS = ['astral_tracker_v3', 'abyss_self_tracker_v2'];
+    const STORAGE_KEY = 'cosmos_os_v5';
+    const LEGACY_KEYS = ['cosmos_os_v4', 'astral_tracker_v3', 'abyss_self_tracker_v2'];
     const DEFAULT_TAGS = ['#думки', '#навчання', '#тренування', '#ідеї', '#особисте'];
 
     function formatDateStr(d) {
@@ -2070,7 +1957,6 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Live Clock & Day Progress
     function updateClock() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
@@ -2080,7 +1966,7 @@
     setInterval(updateClock, 10000);
     updateClock();
 
-    // ==================== 1. TRANSFORMATION PLANET ====================
+    // ==================== 1. ЩО ХОЧУ ЗМІНИТИ ====================
     function addTransformation(e) {
       e.preventDefault();
       const whatInput = document.getElementById('transformWhatInput');
@@ -2100,7 +1986,7 @@
       whatInput.value = '';
       howInput.value = '';
       save();
-      notify('Додано у вектор змін');
+      notify('Додано у список змін');
     }
 
     function updateTransformStatus(id, status) {
@@ -2123,8 +2009,8 @@
         container.innerHTML = `
           <div class="card">
             <div class="empty-state">
-              <strong>Тут поки чисто — простір для твоїх правил</strong>
-              Впиши вище те, що ти хочеш змінити в собі, у звичках чи в підході до життя. Записи залишатимуться тут статично.
+              <strong>Тут поки чисто — запиши сюди те, що хочеш змінити</strong>
+              Додай вище те, що ти хочеш змінити в собі, у звичках чи підході до життя. Записи залишатимуться тут статично.
             </div>
           </div>
         `;
@@ -2146,7 +2032,7 @@
             </div>
             ${t.how ? `<div class="t-vector-box">→ ${esc(t.how)}</div>` : ''}
           </div>
-          <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(96,165,250,0.09);">
+          <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(110,168,254,0.09);">
             <select style="padding:6px 10px; font-size:0.78rem; border-radius:9px;" onchange="updateTransformStatus(${t.id}, this.value)">
               <option value="active" ${t.status === 'active' ? 'selected' : ''}>💠 В процесі змін</option>
               <option value="habit" ${t.status === 'habit' ? 'selected' : ''}>⚡ Закріплюю</option>
@@ -2158,7 +2044,7 @@
       `).join('')}</div>`;
     }
 
-    // ==================== 2. HOME PLANET ====================
+    // ==================== 2. ГОЛОВНА ====================
     function addTask(e, scope) {
       e.preventDefault();
       const input = document.getElementById(scope === 'daily' ? 'dailyInput' : 'generalInput');
@@ -2219,19 +2105,17 @@
         `;
       }).join('');
 
-      // Pulse Widget 1: Transformation
       const activeTransform = state.transformations.find(t => t.status !== 'done') || state.transformations[0];
       if (activeTransform) {
         document.getElementById('pulseTransformTitle').textContent = activeTransform.what;
         document.getElementById('pulseTransformSub').textContent = activeTransform.how
           ? `→ ${activeTransform.how}`
-          : `Усього векторів змін: ${state.transformations.length}`;
+          : `Усього пунктів: ${state.transformations.length}`;
       } else {
-        document.getElementById('pulseTransformTitle').textContent = 'Немає активних цілей змін';
-        document.getElementById('pulseTransformSub').textContent = 'Натисни, щоб додати те, що хочеш змінити';
+        document.getElementById('pulseTransformTitle').textContent = 'Немає доданих пунктів';
+        document.getElementById('pulseTransformSub').textContent = 'Натисни, щоб записати те, що хочеш змінити';
       }
 
-      // Pulse Widget 2: Habits
       const habitsDoneToday = state.habits.filter(h => h.completedDates.includes(today)).length;
       document.getElementById('pulseHabitsRatio').textContent = `${habitsDoneToday}/${state.habits.length}`;
       if (state.habits.length) {
@@ -2245,7 +2129,6 @@
         document.getElementById('pulseHabitsSub').textContent = 'Натисни, щоб налаштувати звички';
       }
 
-      // Pulse Widget 3: Next Calendar Event
       const nextEv = state.events
         .filter(ev => ev.date >= today && !ev.done)
         .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '99:99').localeCompare(b.time || '99:99'))[0];
@@ -2257,7 +2140,6 @@
         document.getElementById('pulseCalSub').textContent = 'Натисни, щоб відкрити календар';
       }
 
-      // Daily & General Task Lists
       const dailyVisible = state.tasks.filter(t => t.scope === 'daily' && (!t.done || t.completedAt === today));
       document.getElementById('dailyPill').textContent = `${dailyVisible.filter(t => t.done).length}/${dailyVisible.length}`;
       document.getElementById('dailyList').innerHTML = dailyVisible.length
@@ -2283,7 +2165,7 @@
       `;
     }
 
-    // ==================== 3. CALENDAR PLANET ====================
+    // ==================== 3. КАЛЕНДАР ====================
     function initCustomTimeSelectors() {
       const hSel = document.getElementById('eventHourSel');
       const mSel = document.getElementById('eventMinSel');
@@ -2510,7 +2392,7 @@
       }
     }
 
-    // ==================== 4. HABITS PLANET ====================
+    // ==================== 4. ЗВИЧКИ ====================
     function addHabit(e) {
       e.preventDefault();
       const input = document.getElementById('habitInput');
@@ -2605,7 +2487,7 @@
       }).join('');
     }
 
-    // ==================== 5. BOOKS PLANET ====================
+    // ==================== 5. КНИГИ ====================
     function openBookModal(id = null) {
       const heading = document.getElementById('bookModalHeading');
       if (id) {
@@ -2744,7 +2626,7 @@
               ${progHtml}
               ${b.note ? `<div style="margin-top:10px; font-size:0.81rem; color:var(--text-soft); background:rgba(7,15,38,0.7); padding:8px 10px; border-radius:9px; border-left:2px solid var(--cyan); white-space:pre-line;">${esc(b.note)}</div>` : ''}
             </div>
-            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(96,165,250,0.09);">
+            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(110,168,254,0.09);">
               <select style="padding:6px 10px; font-size:0.78rem; border-radius:9px;" onchange="updateBookStatus(${b.id}, this.value)">
                 <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>📖 Читаю зараз</option>
                 <option value="want" ${b.status === 'want' ? 'selected' : ''}>🔖 Хочу прочитати</option>
@@ -2758,7 +2640,7 @@
       }).join('')}</div>`;
     }
 
-    // ==================== 6. JOURNAL PLANET ====================
+    // ==================== 6. ЩОДЕННИК ====================
     function selectVibe(btn) {
       document.querySelectorAll('#vibeSelector .vibe-chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
@@ -2922,7 +2804,6 @@
 
     function getEntryDateKey(entry) {
       if (entry.dateKey) return entry.dateKey;
-      // Fallback for older entries
       if (typeof entry.id === 'number' && entry.id > 1000000000000) {
         return formatDateStr(new Date(Math.floor(entry.id)));
       }
@@ -2942,7 +2823,6 @@
       document.getElementById('journalTotalPill').textContent = state.journal.length;
       renderJournalTagsUI();
 
-      // Build unique dates archive strip
       const dateCounts = {};
       state.journal.forEach(entry => {
         const dk = getEntryDateKey(entry);
@@ -3075,43 +2955,21 @@
       renderJournal();
     }
 
-    // ==================== LIVING DEEP SPACE + COMET CURSOR TRAIL ====================
-    (function initCosmosEngine() {
-      const canvas = document.getElementById('cosmosCanvas');
+    // ==================== 1. REALISTIC STARRY NIGHT SKY (NO BUBBLES, NO CURSOR WORM) ====================
+    (function initObservatorySky() {
+      const canvas = document.getElementById('starfieldCanvas');
       const ctx = canvas.getContext('2d');
       let w = canvas.width = window.innerWidth;
       let h = canvas.height = window.innerHeight;
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      });
-
-      let mouse = { x: w / 2, y: h / 2, active: false };
-      const trail = [];
-      const stardust = [];
+      let mx = w / 2;
+      let my = h / 2;
+      let targetMx = mx;
+      let targetMy = my;
 
       window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-        mouse.active = true;
-
-        trail.push({ x: e.clientX, y: e.clientY, life: 1 });
-        if (trail.length > 26) trail.shift();
-
-        // Spawn tiny sparkling stardust particles on movement
-        if (Math.random() < 0.65) {
-          stardust.push({
-            x: e.clientX + (Math.random() - 0.5) * 8,
-            y: e.clientY + (Math.random() - 0.5) * 8,
-            vx: (Math.random() - 0.5) * 0.9,
-            vy: (Math.random() - 0.5) * 0.9 - 0.25,
-            size: Math.random() * 1.8 + 0.6,
-            life: 1
-          });
-        }
-
-        // Update glass card spotlight
+        targetMx = e.clientX;
+        targetMy = e.clientY;
         document.querySelectorAll('.card').forEach(card => {
           const r = card.getBoundingClientRect();
           card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -3119,139 +2977,522 @@
         });
       });
 
-      // Multi-depth drifting stars
-      const palette = ['255,255,255', '186,230,253', '147,197,253', '125,211,252'];
-      const stars = Array.from({ length: 195 }, () => {
-        const z = Math.random();
+      // Deterministic pseudo-random for crisp star distribution
+      function fract(x) { return x - Math.floor(x); }
+      function hash(n) { return fract(Math.sin(n) * 43758.5453123); }
+
+      let stars = [];
+      let milkyWayStars = [];
+      let brightCrossStars = [];
+
+      function buildStarfield() {
+        stars = [];
+        milkyWayStars = [];
+        brightCrossStars = [];
+
+        const starColors = ['#ffffff', '#dbeafe', '#bae6fd', '#e0f2fe', '#fef3c7'];
+
+        // 1. Crisp fixed background stars
+        const count = Math.min(340, Math.floor((w * h) / 4800));
+        for (let i = 0; i < count; i++) {
+          const r1 = hash(i * 1.13 + 0.7);
+          const r2 = hash(i * 2.71 + 1.9);
+          const r3 = hash(i * 4.19 + 3.1);
+          stars.push({
+            nx: r1,
+            ny: r2,
+            size: r3 < 0.75 ? 0.55 + r3 * 0.5 : 1.05 + (r3 - 0.75) * 2.2,
+            alpha: 0.35 + r3 * 0.6,
+            twinkleRate: 0.012 + hash(i * 5.3) * 0.025,
+            phase: hash(i * 7.7) * Math.PI * 2,
+            depth: 0.2 + r3 * 0.8,
+            color: starColors[Math.floor(hash(i * 9.1) * starColors.length)]
+          });
+        }
+
+        // 2. Diagonal Milky Way Galactic Band (dense pinpoint star dust)
+        const mwCount = Math.min(480, Math.floor((w * h) / 3600));
+        for (let i = 0; i < mwCount; i++) {
+          const t = hash(i * 3.17 + 11.3); // position along diagonal
+          // Gaussian-like spread around the diagonal line from bottom-left (0,1) to top-right (1,0)
+          const g = (hash(i * 6.13 + 2.1) + hash(i * 8.41 + 4.7) + hash(i * 2.93 + 8.3) - 1.5) * 0.26;
+          const nx = t + g * 0.55;
+          const ny = (1 - t) + g * 0.75;
+          const bright = hash(i * 12.7);
+          milkyWayStars.push({
+            nx,
+            ny,
+            size: 0.4 + bright * 0.55,
+            alpha: 0.14 + bright * 0.36,
+            color: bright > 0.7 ? '#bae6fd' : '#e2e8f0'
+          });
+        }
+
+        // 3. 7 Prominent Anchor Stars with razor-thin telescope diffraction spikes
+        for (let i = 0; i < 7; i++) {
+          brightCrossStars.push({
+            nx: 0.08 + hash(i * 19.3 + 5.1) * 0.84,
+            ny: 0.08 + hash(i * 23.7 + 2.4) * 0.72,
+            spikeLen: 11 + hash(i * 14.1) * 8,
+            phase: hash(i * 3.9) * Math.PI * 2,
+            color: i % 2 === 0 ? '#e0f2fe' : '#ffffff'
+          });
+        }
+      }
+
+      buildStarfield();
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        buildStarfield();
+      });
+
+      function drawSky() {
+        mx += (targetMx - mx) * 0.06;
+        my += (targetMy - my) * 0.06;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const px = (mx - w / 2) * 0.012;
+        const py = (my - h / 2) * 0.012;
+
+        // Draw Milky Way fine dust stars
+        for (let i = 0; i < milkyWayStars.length; i++) {
+          const s = milkyWayStars[i];
+          const x = s.nx * w - px * 0.35;
+          const y = s.ny * h - py * 0.35;
+          if (x < -10 || x > w + 10 || y < -10 || y > h + 10) continue;
+
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, y, s.size * 1.4, s.size * 1.4);
+        }
+
+        // Draw crisp field stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.twinkleRate;
+          const shimmer = 0.76 + 0.24 * Math.sin(s.phase);
+
+          const x = ((s.nx * w - px * s.depth) % w + w) % w;
+          const y = ((s.ny * h - py * s.depth) % h + h) % h;
+
+          // Gentle ambient illumination when pointer passes near a star
+          const dist = Math.hypot(mx - x, my - y);
+          const proximity = dist < 150 ? (1 - dist / 150) * 0.45 : 0;
+
+          ctx.globalAlpha = Math.min(1, s.alpha * shimmer + proximity);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(x, y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw anchor diffraction stars
+        for (let i = 0; i < brightCrossStars.length; i++) {
+          const bs = brightCrossStars[i];
+          bs.phase += 0.018;
+          const pulse = 0.75 + 0.25 * Math.sin(bs.phase);
+          const x = bs.nx * w - px * 0.9;
+          const y = bs.ny * h - py * 0.9;
+
+          ctx.globalAlpha = pulse * 0.95;
+          ctx.fillStyle = bs.color;
+          ctx.beginPath();
+          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Razor-thin diffraction crosshairs
+          const len = bs.spikeLen * pulse;
+          const gradH = ctx.createLinearGradient(x - len, y, x + len, y);
+          gradH.addColorStop(0, 'rgba(186,230,253,0)');
+          gradH.addColorStop(0.5, 'rgba(224,242,254,0.65)');
+          gradH.addColorStop(1, 'rgba(186,230,253,0)');
+          ctx.strokeStyle = gradH;
+          ctx.lineWidth = 0.75;
+          ctx.beginPath();
+          ctx.moveTo(x - len, y);
+          ctx.lineTo(x + len, y);
+          ctx.stroke();
+
+          const gradV = ctx.createLinearGradient(x, y - len, x, y + len);
+          gradV.addColorStop(0, 'rgba(186,230,253,0)');
+          gradV.addColorStop(0.5, 'rgba(224,242,254,0.65)');
+          gradV.addColorStop(1, 'rgba(186,230,253,0)');
+          ctx.strokeStyle = gradV;
+          ctx.beginPath();
+          ctx.moveTo(x, y - len);
+          ctx.lineTo(x, y + len);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(drawSky);
+      }
+
+      drawSky();
+    })();
+
+    // ==================== 2. 3D SPHERICAL PROCEDURAL PLANET RENDERER ====================
+    (function init3DPlanets() {
+      const canvases = Array.from(document.querySelectorAll('.planet-canvas'));
+      if (!canvases.length) return;
+
+      const SIZE = 104; // High-DPI 2x canvas buffer
+      const RADIUS = 32; // Sphere radius inside 104x104 (leaves room for rings & corona)
+      const HALF = SIZE / 2;
+
+      // Smooth 2D value noise for realistic planetary terrain & clouds
+      function hash2(ix, iy, seed) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7 + seed * 74.7) * 43758.5453;
+        return n - Math.floor(n);
+      }
+
+      function noise2(x, y, periodX, seed) {
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = x - ix;
+        const fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+
+        const x0 = ((ix % periodX) + periodX) % periodX;
+        const x1 = (x0 + 1) % periodX;
+
+        const a = hash2(x0, iy, seed);
+        const b = hash2(x1, iy, seed);
+        const c = hash2(x0, iy + 1, seed);
+        const d = hash2(x1, iy + 1, seed);
+
+        return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy;
+      }
+
+      function fbm(u, v, baseFreqX, baseFreqY, seed) {
+        let val = 0;
+        let amp = 0.52;
+        let fx = baseFreqX;
+        let fy = baseFreqY;
+        for (let o = 0; o < 4; o++) {
+          val += amp * noise2(u * fx, v * fy, fx, seed + o * 13);
+          fx *= 2;
+          fy *= 2;
+          amp *= 0.5;
+        }
+        return val;
+      }
+
+      // Generate seamless equirectangular textures (256 x 128) for each planet type
+      const TEX_W = 256;
+      const TEX_H = 128;
+
+      function buildTexture(type) {
+        const data = new Uint8ClampedArray(TEX_W * TEX_H * 4);
+        for (let y = 0; y < TEX_H; y++) {
+          const v = y / TEX_H;
+          for (let x = 0; x < TEX_W; x++) {
+            const u = x / TEX_W;
+            const idx = (y * TEX_W + x) * 4;
+            let r = 0, g = 0, b = 0, nightGlow = 0;
+
+            if (type === 'exoplanet') {
+              // Deep sapphire ocean + swirling cyan cloud bands
+              const swirl = fbm(u, v, 6, 4, 11);
+              const bands = Math.sin(v * Math.PI * 7 + swirl * 4.5) * 0.5 + 0.5;
+              const cloud = fbm(u, v, 8, 5, 29);
+              r = 12 + bands * 24 + (cloud > 0.58 ? (cloud - 0.58) * 280 : 0);
+              g = 68 + bands * 85 + (cloud > 0.58 ? (cloud - 0.58) * 320 : 0);
+              b = 175 + bands * 70 + (cloud > 0.58 ? (cloud - 0.58) * 190 : 0);
+            } else if (type === 'terra') {
+              // Earth: deep blue ocean, continents, clouds, and golden city lights on dark side
+              const land = fbm(u, v, 5, 3, 42);
+              const clouds = fbm(u, v, 7, 4, 88);
+              const iceCap = Math.abs(v - 0.5) > 0.43;
+
+              if (iceCap) {
+                r = 225; g = 240; b = 255;
+              } else if (land > 0.53) {
+                // Continent
+                const elev = Math.min(1, (land - 0.53) * 4.5);
+                r = 26 + elev * 45;
+                g = 95 + elev * 55;
+                b = 75 + elev * 25;
+                // City lights near coastlines
+                if (land > 0.54 && land < 0.61 && hash2(x, y, 99) > 0.78) {
+                  nightGlow = 1;
+                }
+              } else {
+                // Deep ocean
+                const depth = land / 0.53;
+                r = 8 + depth * 16;
+                g = 42 + depth * 56;
+                b = 135 + depth * 85;
+              }
+
+              if (clouds > 0.57) {
+                const ca = Math.min(0.85, (clouds - 0.57) * 2.6);
+                r = r * (1 - ca) + 240 * ca;
+                g = g * (1 - ca) + 248 * ca;
+                b = b * (1 - ca) + 255 * ca;
+              }
+            } else if (type === 'saturn') {
+              // Golden-amber & slate-bronze gas giant bands
+              const turb = fbm(u, v, 4, 6, 17);
+              const lat = v * 16 + turb * 1.4;
+              const stripe = Math.sin(lat * Math.PI) * 0.5 + 0.5;
+              const fine = Math.cos(lat * Math.PI * 2.5) * 0.5 + 0.5;
+              r = 148 + stripe * 76 + fine * 18;
+              g = 118 + stripe * 68 + fine * 15;
+              b = 88 + stripe * 54 + fine * 22;
+            } else if (type === 'magma') {
+              // Dark obsidian crust with glowing molten lava fissures
+              const crust = fbm(u, v, 6, 4, 63);
+              const crack = Math.abs(fbm(u, v, 8, 5, 77) - 0.5);
+              if (crack < 0.042) {
+                const heat = 1 - crack / 0.042;
+                r = 220 + heat * 35;
+                g = 75 + heat * 145;
+                b = 15 + heat * 65;
+                nightGlow = 1;
+              } else {
+                r = 16 + crust * 28;
+                g = 22 + crust * 34;
+                b = 46 + crust * 52;
+              }
+            } else if (type === 'neptune') {
+              // Deep indigo-amethyst & sapphire ice giant
+              const wave = fbm(u, v, 5, 4, 33);
+              const band = Math.sin(v * Math.PI * 9 + wave * 3.2) * 0.5 + 0.5;
+              r = 48 + band * 68;
+              g = 56 + band * 76;
+              b = 168 + band * 82;
+            } else if (type === 'lunar') {
+              // Silver-blue cratered Moon
+              const mare = fbm(u, v, 4, 3, 51);
+              const detail = fbm(u, v, 12, 8, 19);
+              const base = mare > 0.52 ? 115 + detail * 42 : 168 + detail * 55;
+              r = base * 0.88;
+              g = base * 0.94;
+              b = Math.min(255, base * 1.08);
+            }
+
+            data[idx] = Math.min(255, Math.max(0, r));
+            data[idx + 1] = Math.min(255, Math.max(0, g));
+            data[idx + 2] = Math.min(255, Math.max(0, b));
+            data[idx + 3] = nightGlow ? 254 : 255; // 254 flags emissive night-side pixels
+          }
+        }
+        return data;
+      }
+
+      // Precompute 3D sphere projection map once (for 60fps zero-lag rotation)
+      function buildSphereLookup(tiltRad) {
+        const map = [];
+        const cosT = Math.cos(tiltRad);
+        const sinT = Math.sin(tiltRad);
+        // Directional sunlight from upper-left-front
+        const lx = -0.58, ly = -0.44, lz = 0.68;
+
+        for (let py = 0; py < SIZE; py++) {
+          for (let px = 0; px < SIZE; px++) {
+            const nx = (px - HALF + 0.5) / RADIUS;
+            const ny = (py - HALF + 0.5) / RADIUS;
+            const r2 = nx * nx + ny * ny;
+            if (r2 <= 1.0) {
+              const nz = Math.sqrt(1.0 - r2);
+              // Apply axial tilt
+              const ty = ny * cosT - nz * sinT;
+              const tz = ny * sinT + nz * cosT;
+
+              const lat = Math.asin(Math.max(-1, Math.min(1, ty)));
+              const lon = Math.atan2(nx, tz); // -PI..PI
+
+              const uBase = (lon / (Math.PI * 2)) + 0.5;
+              const vIdx = Math.min(TEX_H - 1, Math.max(0, Math.floor(((lat / Math.PI) + 0.5) * TEX_H)));
+
+              const dot = nx * lx + ny * ly + nz * lz;
+              const shade = Math.max(0.06, Math.min(1.18, dot * 1.08 + 0.14));
+              const darkFactor = dot < 0 ? Math.min(1, -dot * 2.2) : 0;
+              const rim = Math.pow(1.0 - nz, 2.8);
+
+              map.push({
+                pIdx: (py * SIZE + px) * 4,
+                uBase,
+                vIdx,
+                shade,
+                darkFactor,
+                rim
+              });
+            }
+          }
+        }
+        return map;
+      }
+
+      const planetConfigs = {
+        exoplanet: {
+          tex: buildTexture('exoplanet'),
+          map: buildSphereLookup(0.18),
+          speed: 0.0022,
+          rimRgb: [56, 189, 248],
+          haloColor: 'rgba(56, 189, 248, 0.32)',
+          hasRing: false
+        },
+        terra: {
+          tex: buildTexture('terra'),
+          map: buildSphereLookup(0.24),
+          speed: 0.0018,
+          rimRgb: [96, 165, 250],
+          haloColor: 'rgba(59, 130, 246, 0.34)',
+          hasRing: false
+        },
+        saturn: {
+          tex: buildTexture('saturn'),
+          map: buildSphereLookup(0.28),
+          speed: 0.0025,
+          rimRgb: [251, 191, 36],
+          haloColor: 'rgba(245, 158, 11, 0.24)',
+          hasRing: true,
+          ringColors: ['rgba(253, 230, 138, 0.65)', 'rgba(217, 179, 112, 0.42)', 'rgba(147, 197, 253, 0.32)']
+        },
+        magma: {
+          tex: buildTexture('magma'),
+          map: buildSphereLookup(-0.16),
+          speed: 0.0020,
+          rimRgb: [251, 146, 60],
+          haloColor: 'rgba(249, 115, 22, 0.28)',
+          hasRing: false
+        },
+        neptune: {
+          tex: buildTexture('neptune'),
+          map: buildSphereLookup(-0.26),
+          speed: 0.0021,
+          rimRgb: [129, 140, 248],
+          haloColor: 'rgba(99, 102, 241, 0.30)',
+          hasRing: true,
+          ringColors: ['rgba(165, 180, 252, 0.48)', 'rgba(56, 189, 248, 0.28)']
+        },
+        lunar: {
+          tex: buildTexture('lunar'),
+          map: buildSphereLookup(0.12),
+          speed: 0.0013,
+          rimRgb: [186, 230, 253],
+          haloColor: 'rgba(186, 230, 253, 0.26)',
+          hasRing: false
+        }
+      };
+
+      const instances = canvases.map((canvas, idx) => {
+        const type = canvas.dataset.planet;
+        const cfg = planetConfigs[type];
+        const ctx = canvas.getContext('2d');
+        const sprite = document.createElement('canvas');
+        sprite.width = SIZE;
+        sprite.height = SIZE;
+        const sCtx = sprite.getContext('2d');
+        const imgData = sCtx.createImageData(SIZE, SIZE);
+
         return {
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (z * 0.16 + 0.03) * (Math.random() < 0.5 ? 1 : -0.4),
-          vy: -(z * 0.12 + 0.02),
-          r: z < 0.72 ? Math.random() * 1.1 + 0.35 : Math.random() * 2 + 0.9,
-          baseAlpha: Math.random() * 0.6 + 0.25,
-          phase: Math.random() * Math.PI * 2,
-          twinkle: Math.random() * 0.025 + 0.006,
-          z,
-          rgb: palette[Math.floor(Math.random() * palette.length)],
-          halo: z > 0.9
+          canvas,
+          ctx,
+          sprite,
+          sCtx,
+          imgData,
+          cfg,
+          rot: idx * 0.17
         };
       });
 
-      // Shooting comets
-      let comet = null;
-      function launchComet() {
-        comet = {
-          x: Math.random() * w * 0.8,
-          y: Math.random() * h * 0.3,
-          len: Math.random() * 130 + 80,
-          speed: Math.random() * 10 + 11,
-          alpha: 1
-        };
-      }
-      setInterval(() => {
-        if (!comet && Math.random() < 0.7) launchComet();
-      }, 4200);
+      function drawRingHalf(ctx, colors, isFront) {
+        ctx.save();
+        ctx.translate(HALF, HALF);
+        ctx.rotate(-0.34);
+        const startA = isFront ? 0 : Math.PI;
+        const endA = isFront ? Math.PI : Math.PI * 2;
 
-      function renderFrame() {
-        ctx.clearRect(0, 0, w, h);
-
-        // 1. Drifting & Twinkling Stars
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          s.x = (s.x + s.vx + w) % w;
-          s.y = (s.y + s.vy + h) % h;
-          s.phase += s.twinkle;
-
-          const pulse = 0.65 + 0.35 * Math.sin(s.phase);
-          const dist = mouse.active ? Math.hypot(mouse.x - s.x, mouse.y - s.y) : 9999;
-          const nearBoost = dist < 160 ? (1 - dist / 160) * 0.55 : 0;
-          const alpha = Math.min(1, s.baseAlpha * pulse + nearBoost);
-
+        colors.forEach((col, i) => {
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
-          ctx.fill();
-
-          if (s.halo) {
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r * 3.4, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(56, 189, 248, ${alpha * 0.2})`;
-            ctx.fill();
-          }
-
-          // Subtle constellation thread to close stars
-          if (dist < 115) {
-            ctx.beginPath();
-            ctx.moveTo(s.x, s.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.22})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-
-        // 2. Shooting Comet
-        if (comet) {
-          const g = ctx.createLinearGradient(comet.x, comet.y, comet.x - comet.len, comet.y - comet.len * 0.52);
-          g.addColorStop(0, `rgba(224, 242, 254, ${comet.alpha})`);
-          g.addColorStop(0.4, `rgba(56, 189, 248, ${comet.alpha * 0.5})`);
-          g.addColorStop(1, 'rgba(37, 99, 235, 0)');
-
-          ctx.beginPath();
-          ctx.moveTo(comet.x, comet.y);
-          ctx.lineTo(comet.x - comet.len, comet.y - comet.len * 0.52);
-          ctx.strokeStyle = g;
-          ctx.lineWidth = 1.8;
+          ctx.ellipse(0, 0, 46 - i * 4.2, 13.5 - i * 1.4, 0, startA, endA);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.6 - i * 0.4;
           ctx.stroke();
-
-          comet.x += comet.speed;
-          comet.y += comet.speed * 0.52;
-          comet.alpha -= 0.016;
-          if (comet.alpha <= 0 || comet.x > w + 160 || comet.y > h + 160) comet = null;
-        }
-
-        // 3. Fluid Comet Ribbon behind Cursor
-        if (trail.length > 1) {
-          for (let i = 1; i < trail.length; i++) {
-            const p0 = trail[i - 1];
-            const p1 = trail[i];
-            const ratio = i / trail.length;
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${ratio * p1.life * 0.45})`;
-            ctx.lineWidth = ratio * 3.2;
-            ctx.lineCap = 'round';
-            ctx.stroke();
-          }
-        }
-
-        for (let i = trail.length - 1; i >= 0; i--) {
-          trail[i].life -= 0.045;
-          if (trail[i].life <= 0) trail.splice(i, 1);
-        }
-
-        // 4. Sparkling Stardust Particles
-        for (let i = stardust.length - 1; i >= 0; i--) {
-          const sp = stardust[i];
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.life -= 0.03;
-          if (sp.life <= 0) {
-            stardust.splice(i, 1);
-            continue;
-          }
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(186, 230, 253, ${sp.life * 0.8})`;
-          ctx.fill();
-        }
-
-        requestAnimationFrame(renderFrame);
+        });
+        ctx.restore();
       }
 
-      renderFrame();
+      function animatePlanets() {
+        for (let k = 0; k < instances.length; k++) {
+          const inst = instances[k];
+          const { ctx, sprite, sCtx, imgData, cfg } = inst;
+          inst.rot = (inst.rot + cfg.speed) % 1;
+
+          const out = imgData.data;
+          const tex = cfg.tex;
+          const map = cfg.map;
+          const [rr, rg, rb] = cfg.rimRgb;
+
+          for (let i = 0; i < map.length; i++) {
+            const cell = map[i];
+            let u = cell.uBase + inst.rot;
+            if (u >= 1) u -= 1;
+            const uIdx = Math.floor(u * TEX_W);
+            const tIdx = (cell.vIdx * TEX_W + uIdx) * 4;
+
+            let r = tex[tIdx] * cell.shade;
+            let g = tex[tIdx + 1] * cell.shade;
+            let b = tex[tIdx + 2] * cell.shade;
+
+            // Emissive city lights / lava on night side
+            if (tex[tIdx + 3] === 254 && cell.darkFactor > 0.15) {
+              r += 255 * cell.darkFactor * 0.85;
+              g += 165 * cell.darkFactor * 0.75;
+              b += 55 * cell.darkFactor * 0.45;
+            }
+
+            // Atmospheric Fresnel rim glow
+            const rimAmt = cell.rim * 0.68;
+            r += rr * rimAmt;
+            g += rg * rimAmt;
+            b += rb * rimAmt;
+
+            const p = cell.pIdx;
+            out[p] = r > 255 ? 255 : r;
+            out[p + 1] = g > 255 ? 255 : g;
+            out[p + 2] = b > 255 ? 255 : b;
+            out[p + 3] = 255;
+          }
+
+          sCtx.putImageData(imgData, 0, 0);
+
+          ctx.clearRect(0, 0, SIZE, SIZE);
+
+          // 1. Soft atmospheric outer glow
+          const halo = ctx.createRadialGradient(HALF, HALF, RADIUS * 0.85, HALF, HALF, RADIUS * 1.42);
+          halo.addColorStop(0, cfg.haloColor);
+          halo.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(HALF, HALF, RADIUS * 1.42, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 2. Back ring arc (behind planet)
+          if (cfg.hasRing) {
+            drawRingHalf(ctx, cfg.ringColors, false);
+          }
+
+          // 3. 3D Planet Sphere
+          ctx.drawImage(sprite, 0, 0);
+
+          // 4. Front ring arc (in front of planet)
+          if (cfg.hasRing) {
+            drawRingHalf(ctx, cfg.ringColors, true);
+          }
+        }
+
+        requestAnimationFrame(animatePlanets);
+      }
+
+      animatePlanets();
     })();
 
     initCustomTimeSelectors();
