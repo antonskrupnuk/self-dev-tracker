@@ -71,6 +71,104 @@
       background: #010204;
     }
 
+    /* ==================== TRANSPARENT OPTICAL LENS CURSOR ==================== */
+    .cursor-lens {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      margin-top: -20px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition:
+        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+      will-change: transform, width, height;
+    }
+
+    .cursor-lens.visible {
+      opacity: 1;
+    }
+
+    .cursor-lens-glass {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 32% 30%,
+        rgba(224, 242, 254, 0.11) 0%,
+        rgba(56, 189, 248, 0.04) 55%,
+        rgba(29, 78, 216, 0.015) 100%
+      );
+      backdrop-filter: brightness(1.24) contrast(1.06);
+      -webkit-backdrop-filter: brightness(1.24) contrast(1.06);
+      border: 1px solid rgba(186, 230, 253, 0.26);
+      box-shadow:
+        0 0 22px rgba(56, 189, 248, 0.14),
+        inset 0 0 11px rgba(186, 230, 253, 0.09);
+      transition:
+        border-color 0.24s ease,
+        box-shadow 0.24s ease,
+        background 0.24s ease,
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cursor-lens-svg {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      animation: reticleSpin 26s linear infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    @keyframes reticleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Interactive Hover Morph */
+    .cursor-lens.is-hover {
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      margin-top: -27px;
+    }
+
+    .cursor-lens.is-hover .cursor-lens-glass {
+      border-color: rgba(56, 189, 248, 0.56);
+      background: radial-gradient(
+        circle at 35% 35%,
+        rgba(186, 230, 253, 0.14) 0%,
+        rgba(56, 189, 248, 0.05) 60%,
+        transparent 100%
+      );
+      box-shadow:
+        0 0 28px rgba(56, 189, 248, 0.26),
+        inset 0 0 14px rgba(56, 189, 248, 0.14);
+    }
+
+    .cursor-lens.is-hover .cursor-lens-svg {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Click Pulse */
+    .cursor-lens.is-down .cursor-lens-glass {
+      transform: scale(0.84);
+      border-color: rgba(224, 242, 254, 0.78);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-lens {
+        display: none !important;
+      }
+    }
+
     /* Main Container */
     .shell {
       max-width: 1180px;
@@ -162,6 +260,24 @@
         0 20px 50px rgba(0, 0, 0, 0.72);
       overflow: hidden;
       transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(125, 211, 252, 0.06),
+        transparent 52%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
     }
 
     .card:hover {
@@ -1344,6 +1460,20 @@
   </style>
 </head>
 <body>
+
+  <!-- Transparent Astronomical Glass Lens Cursor -->
+  <div class="cursor-lens" id="cursorLens" aria-hidden="true">
+    <div class="cursor-lens-glass"></div>
+    <svg class="cursor-lens-svg" viewBox="0 0 64 64" fill="none">
+      <!-- Segmented orbital arcs -->
+      <circle cx="32" cy="32" r="27" stroke="rgba(186, 230, 253, 0.34)" stroke-width="0.9" stroke-dasharray="14 8 4 8" />
+      <!-- 4 Precision telescope hairlines -->
+      <line x1="32" y1="1.5" x2="32" y2="5.5" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
+      <line x1="32" y1="58.5" x2="32" y2="62.5" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
+      <line x1="1.5" y1="32" x2="5.5" y2="32" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
+      <line x1="58.5" y1="32" x2="62.5" y2="32" stroke="rgba(56, 189, 248, 0.75)" stroke-width="1.1" stroke-linecap="round" />
+    </svg>
+  </div>
 
   <!-- Photorealistic Astrophotography Starry Sky -->
   <canvas id="starfieldCanvas"></canvas>
@@ -2916,6 +3046,67 @@
       renderJournal();
     }
 
+    // ==================== SHARED POINTER STATE ====================
+    const pointer = {
+      x: -500,
+      y: -500,
+      lensX: -500,
+      lensY: -500,
+      active: false
+    };
+
+    (function initOpticalLensCursor() {
+      const lens = document.getElementById('cursorLens');
+      if (!lens || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+      const interactiveSelector = 'button, a, input, select, textarea, label, .task-click, .pulse-card, .cal-cell, .vibe-chip, .chip, .date-pill-btn';
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        if (!pointer.active) {
+          pointer.lensX = e.clientX;
+          pointer.lensY = e.clientY;
+          pointer.active = true;
+          lens.classList.add('visible');
+        }
+
+        // Subtle glass specular reflection on cards
+        document.querySelectorAll('.card').forEach(card => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      }, { passive: true });
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest(interactiveSelector)) {
+          lens.classList.add('is-hover');
+        } else {
+          lens.classList.remove('is-hover');
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', () => lens.classList.add('is-down'), { passive: true });
+      window.addEventListener('mouseup', () => lens.classList.remove('is-down'), { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        pointer.active = false;
+        lens.classList.remove('visible');
+      });
+
+      function tickLens() {
+        if (pointer.active) {
+          pointer.lensX += (pointer.x - pointer.lensX) * 0.24;
+          pointer.lensY += (pointer.y - pointer.lensY) * 0.24;
+          lens.style.transform = `translate3d(${pointer.lensX.toFixed(1)}px, ${pointer.lensY.toFixed(1)}px, 0)`;
+        }
+        requestAnimationFrame(tickLens);
+      }
+
+      requestAnimationFrame(tickLens);
+    })();
+
     // ==================== REALISTIC ASTROPHOTOGRAPHY SKY RENDERER ====================
     (function initAstrophotographySky() {
       const canvas = document.getElementById('starfieldCanvas');
@@ -2924,7 +3115,6 @@
       let h = 0;
       let dpr = 1;
 
-      // Offscreen buffer holding the dense Milky Way & deep starfield (zero lag, photorealistic)
       const skyBuffer = document.createElement('canvas');
       const bCtx = skyBuffer.getContext('2d');
 
@@ -2935,7 +3125,6 @@
       function fract(x) { return x - Math.floor(x); }
       function hash(n) { return fract(Math.sin(n) * 43758.5453123); }
 
-      // Box-Muller Gaussian random for authentic Milky Way star clustering
       function gauss(seed) {
         const u1 = Math.max(1e-6, hash(seed));
         const u2 = hash(seed + 19.37);
@@ -2958,7 +3147,6 @@
         bCtx.save();
         bCtx.scale(dpr, dpr);
 
-        // 1. Pitch-black astrophotography night sky base
         const baseGrad = bCtx.createLinearGradient(0, 0, w, h);
         baseGrad.addColorStop(0, '#010204');
         baseGrad.addColorStop(0.5, '#02040a');
@@ -2966,7 +3154,6 @@
         bCtx.fillStyle = baseGrad;
         bCtx.fillRect(0, 0, w, h);
 
-        // 2. Organic Milky Way Nebula Dust Clouds along diagonal (bottom-left to top-right)
         const cloudClusters = [
           { t: 0.18, off: -0.02, rx: 0.28, ry: 0.12, c: 'rgba(18, 52, 98, 0.16)' },
           { t: 0.34, off: 0.03,  rx: 0.34, ry: 0.15, c: 'rgba(26, 76, 138, 0.18)' },
@@ -2996,7 +3183,6 @@
           bCtx.restore();
         });
 
-        // Dark interstellar dust rift (Great Rift inside Milky Way, like real astrophotography)
         for (let i = 0; i < 9; i++) {
           const t = 0.22 + (i / 8) * 0.56;
           const cx = w * (0.08 + t * 0.84) + (hash(i * 3.1) - 0.5) * 40;
@@ -3021,7 +3207,6 @@
           '#ffffff', '#f8fafc', '#e2e8f0', '#bae6fd', '#93c5fd', '#dbeafe', '#fef3c7'
         ];
 
-        // 3. Dense Milky Way pinpoint star dust (~2,400 ultra-fine astrophotography specks)
         const areaScale = Math.min(1.6, Math.max(0.65, (w * h) / (1440 * 900)));
         const mwCount = Math.floor(2400 * areaScale);
 
@@ -3052,7 +3237,6 @@
           }
         }
 
-        // 4. Deep-sky field stars across the entire pitch-black void (~950 crisp specks)
         const fieldCount = Math.floor(950 * areaScale);
         for (let i = 0; i < fieldCount; i++) {
           const x = hash(i * 2.91 + 41.2) * w;
@@ -3076,9 +3260,8 @@
 
         bCtx.restore();
 
-        // 5. Select ~130 foreground stars for subtle natural atmospheric scintillation
         twinkleStars = [];
-        const twCount = Math.floor(130 * areaScale);
+        const twCount = Math.floor(150 * areaScale);
         for (let i = 0; i < twCount; i++) {
           const inBand = i % 2 === 0;
           let x, y;
@@ -3111,21 +3294,30 @@
         ctx.drawImage(skyBuffer, 0, 0);
         ctx.scale(dpr, dpr);
 
-        // Subtle atmospheric star scintillation
         for (let i = 0; i < twinkleStars.length; i++) {
           const s = twinkleStars[i];
           s.phase += s.speed;
           const glow = 0.5 + 0.5 * Math.sin(s.phase);
-          if (glow > 0.35) {
-            ctx.globalAlpha = (glow - 0.35) * 0.85;
+
+          // Optical lens starlight boost near cursor
+          let lensBoost = 0;
+          if (pointer.active) {
+            const dist = Math.hypot(pointer.lensX - s.x, pointer.lensY - s.y);
+            if (dist < 90) {
+              lensBoost = (1 - dist / 90) * 0.55;
+            }
+          }
+
+          const finalAlpha = Math.min(1, Math.max(0, (glow - 0.35) * 0.85) + lensBoost);
+          if (finalAlpha > 0.04) {
+            ctx.globalAlpha = finalAlpha;
             ctx.fillStyle = s.color;
             ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.arc(s.x, s.y, s.r + lensBoost * 0.45, 0, Math.PI * 2);
             ctx.fill();
           }
         }
 
-        // Occasional subtle astrophotography meteor/satellite streak
         if (!meteor && now > nextMeteorTime) {
           meteor = {
             x: w * (0.2 + Math.random() * 0.55),
