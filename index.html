@@ -3,39 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#010204" />
-  <title>COSMOS // Особистий простір</title>
+  <meta name="theme-color" content="#04060a" />
+  <title>PERSONAL OS // Midnight Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #010204;
-      --glass: rgba(5, 9, 18, 0.64);
-      --glass-strong: rgba(3, 6, 14, 0.84);
-      --border: rgba(148, 197, 255, 0.12);
-      --border-hover: rgba(125, 211, 252, 0.32);
-      --text: #f8fafc;
-      --text-soft: #9fb3d1;
-      --text-muted: #586c8c;
-      --blue-core: #1d4ed8;
-      --blue-bright: #3b82f6;
-      --cyan: #38bdf8;
-      --ice: #bae6fd;
-      /* Priorities */
-      --prio-high: #f43f5e;
-      --prio-high-bg: rgba(244, 63, 94, 0.14);
-      --prio-high-border: rgba(244, 63, 94, 0.38);
+      --bg-canvas: #04060a;
+      --bg-sidebar: #060911;
+      --bg-surface: #080d17;
+      --bg-elevated: #0c1322;
+      --bg-hover: #111b2e;
+      --bg-active: #14223b;
+
+      --border-hairline: #131d30;
+      --border-strong: #1e2d4a;
+      --border-focus: #3b82f6;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #8b9ec2;
+      --text-muted: #4b5e80;
+
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-ice: #7dd3fc;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+
+      --prio-high: #ef4444;
+      --prio-high-bg: rgba(239, 68, 68, 0.1);
       --prio-med: #f59e0b;
-      --prio-med-bg: rgba(245, 158, 11, 0.14);
-      --prio-med-border: rgba(245, 158, 11, 0.38);
+      --prio-med-bg: rgba(245, 158, 11, 0.1);
       --prio-low: #38bdf8;
-      --prio-low-bg: rgba(56, 189, 248, 0.13);
-      --prio-low-border: rgba(56, 189, 248, 0.34);
-      --radius-2xl: 24px;
-      --radius-xl: 18px;
-      --radius-lg: 14px;
-      --radius-md: 11px;
+      --prio-low-bg: rgba(56, 189, 248, 0.1);
+
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+
+      --radius-lg: 10px;
+      --radius-md: 7px;
+      --radius-sm: 5px;
+      --sidebar-w: 248px;
     }
 
     * {
@@ -50,291 +58,336 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-void);
-      color: var(--text);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 65% -10%, rgba(29, 78, 216, 0.13), transparent 70%),
+        linear-gradient(to right, rgba(24, 38, 66, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 38, 66, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text-primary);
       min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.54;
-      padding-bottom: 115px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-      background: rgba(56, 189, 248, 0.35);
+      background: rgba(59, 130, 246, 0.35);
       color: #fff;
     }
 
-    #starfieldCanvas {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: #010204;
+    /* ==================== APP SHELL & SIDEBAR ==================== */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
     }
 
-    /* ==================== ULTRA-TRANSPARENT GLASS CURSOR ==================== */
-    .cursor-lens {
+    .sidebar {
+      width: var(--sidebar-w);
       position: fixed;
       top: 0;
       left: 0;
-      width: 34px;
-      height: 34px;
-      margin-left: -17px;
-      margin-top: -17px;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0;
-      transition:
-        width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.25s ease;
-      will-change: transform, width, height;
+      bottom: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      z-index: 100;
     }
 
-    .cursor-lens.visible {
-      opacity: 1;
+    .brand-block {
+      padding: 4px 10px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
     }
 
-    .cursor-lens-glass {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.03) 0%,
-        rgba(186, 230, 253, 0.01) 48%,
-        transparent 75%
-      );
-      backdrop-filter: brightness(1.12);
-      -webkit-backdrop-filter: brightness(1.12);
-      border: 1px solid rgba(255, 255, 255, 0);
-      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0);
-      transition:
-        border-color 0.28s ease,
-        box-shadow 0.28s ease,
-        background 0.28s ease,
-        backdrop-filter 0.28s ease,
-        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cursor-lens.is-hover {
-      width: 48px;
-      height: 48px;
-      margin-left: -24px;
-      margin-top: -24px;
-    }
-
-    .cursor-lens.is-hover .cursor-lens-glass {
-      background: radial-gradient(
-        circle at 35% 32%,
-        rgba(255, 255, 255, 0.075) 0%,
-        rgba(186, 230, 253, 0.025) 52%,
-        transparent 78%
-      );
-      backdrop-filter: brightness(1.22) contrast(1.04);
-      -webkit-backdrop-filter: brightness(1.22) contrast(1.04);
-      border-color: rgba(255, 255, 255, 0.11);
-      box-shadow:
-        inset 0 0 12px rgba(255, 255, 255, 0.08),
-        0 0 16px rgba(186, 230, 253, 0.05);
-    }
-
-    .cursor-lens.is-down .cursor-lens-glass {
-      transform: scale(0.86);
-      border-color: rgba(255, 255, 255, 0.18);
-      background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.11) 0%,
-        rgba(186, 230, 253, 0.03) 55%,
-        transparent 80%
-      );
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      .cursor-lens {
-        display: none !important;
-      }
-    }
-
-    /* Main Container */
-    .shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 18px 0;
-    }
-
-    /* Top Header */
-    .topbar {
+    .brand-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 13px 22px;
-      margin-bottom: 22px;
-      background: rgba(4, 7, 15, 0.66);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 14px 36px rgba(0, 0, 0, 0.7);
+      margin-bottom: 6px;
     }
 
-    .brand {
+    .brand-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 8px;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(14, 165, 233, 0.12));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ice);
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.04rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(95deg, #ffffff 20%, #bae6fd 75%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-ver {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
-    .brand-sub {
-      font-size: 0.77rem;
-      color: var(--text-soft);
+    .brand-date {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
       text-transform: capitalize;
     }
 
-    .topbar-right {
+    .nav-section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 0 10px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-tab {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-tab-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tab svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: color 0.14s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-tab:hover svg {
+      color: var(--text-secondary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-active);
+      border-color: var(--border-strong);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-tab.active svg {
+      color: var(--accent-ice);
+    }
+
+    .nav-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-tab.active .nav-code {
+      color: var(--accent-ice);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+    }
+
+    .clock-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .clock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .live-clock {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--ice);
-      background: rgba(5, 10, 22, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.18);
-      padding: 6px 13px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
+      color: var(--accent-ice);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Glass Cards */
-    .card {
-      position: relative;
-      background: linear-gradient(165deg, rgba(6, 11, 24, 0.64) 0%, rgba(2, 5, 12, 0.82) 100%);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-2xl);
-      padding: 22px;
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-        0 20px 50px rgba(0, 0, 0, 0.72);
-      transition: border-color 0.22s ease, transform 0.22s ease;
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 26px 32px 60px;
+      max-width: 1320px;
     }
 
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        300px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.032),
-        transparent 55%
-      );
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
+    .mobile-topbar {
+      display: none;
     }
 
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-    }
-
-    /* Views */
     .view {
       display: none;
-      animation: viewEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeSlide 0.2s ease;
     }
 
-    .view.active { display: block; }
+    .view.active {
+      display: block;
+    }
 
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Headers & Badges */
-    .card-head {
+    /* Page Header */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .page-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Architectural Panels */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding-bottom: 14px;
       margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
       flex-wrap: wrap;
     }
 
-    .card-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.06rem;
-      font-weight: 700;
+    .panel-title {
+      font-size: 0.92rem;
+      font-weight: 600;
       letter-spacing: -0.01em;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .pill-badge {
+    .panel-title svg {
+      color: var(--accent-ice);
+      width: 15px;
+      height: 15px;
+    }
+
+    .mono-badge {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.24);
-      color: #93c5fd;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-ice);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Form Controls */
+    /* Inputs & Buttons */
     .form-row {
       display: flex;
-      gap: 9px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     input[type="text"],
     input[type="number"],
     textarea {
       width: 100%;
-      background: rgba(2, 5, 12, 0.84);
-      border: 1px solid rgba(148, 197, 255, 0.14);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: var(--radius-lg);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     input::placeholder,
@@ -344,12 +397,87 @@
 
     input:focus,
     textarea:focus {
-      border-color: var(--cyan);
-      background: rgba(4, 8, 20, 0.95);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+      border-color: var(--border-focus);
+      background: #060a14;
     }
 
-    /* ==================== CUSTOM GLASS DROPDOWNS ==================== */
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.77rem;
+    }
+
+    .icon-action {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+
+    .icon-action:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .icon-action.del:hover {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .icon-action.pinned {
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    /* ==================== CUSTOM DROPDOWNS ==================== */
     .c-select {
       position: relative;
       display: inline-block;
@@ -358,7 +486,7 @@
 
     .c-select.compact {
       width: auto;
-      min-width: 62px;
+      min-width: 58px;
     }
 
     .c-select-trigger {
@@ -367,318 +495,461 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(4, 9, 22, 0.9);
-      border: 1px solid rgba(148, 197, 255, 0.18);
-      color: var(--text);
-      padding: 8px 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 10px;
       border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .c-select.compact .c-select-trigger {
-      padding: 5px 10px;
+      padding: 4px 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      border-radius: 9px;
-      background: rgba(6, 13, 32, 0.95);
-      border-color: rgba(56, 189, 248, 0.26);
-      color: var(--ice);
+      font-size: 0.8rem;
+      color: var(--accent-ice);
     }
 
     .c-select-trigger:hover,
     .c-select.open .c-select-trigger {
-      border-color: var(--cyan);
-      background: rgba(8, 18, 42, 0.96);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+      border-color: var(--border-focus);
+      background: var(--bg-elevated);
     }
 
     .c-select-arrow {
       flex-shrink: 0;
-      color: var(--text-soft);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      color: var(--text-muted);
+      transition: transform 0.16s ease, color 0.16s ease;
     }
 
     .c-select.open .c-select-arrow {
       transform: rotate(180deg);
-      color: var(--cyan);
+      color: var(--accent-ice);
     }
 
     .c-select-menu {
       position: absolute;
-      top: calc(100% + 6px);
+      top: calc(100% + 4px);
       left: 0;
       min-width: 100%;
-      max-height: 224px;
+      max-height: 210px;
       overflow-y: auto;
-      background: rgba(4, 9, 22, 0.96);
-      backdrop-filter: blur(26px) saturate(150%);
-      -webkit-backdrop-filter: blur(26px) saturate(150%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
-      padding: 5px;
-      box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.92),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: #0a101d;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
       z-index: 260;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-6px) scale(0.98);
-      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s;
+      transform: translateY(-4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
     }
 
     .c-select.compact .c-select-menu {
-      min-width: 74px;
+      min-width: 68px;
       left: 50%;
-      transform: translate(-50%, -6px) scale(0.98);
+      transform: translate(-50%, -4px);
     }
 
     .c-select.open .c-select-menu {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     .c-select.compact.open .c-select-menu {
-      transform: translate(-50%, 0) scale(1);
+      transform: translate(-50%, 0);
     }
 
-    .c-select-menu::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .c-select-menu::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
+    .c-select-menu::-webkit-scrollbar { width: 4px; }
     .c-select-menu::-webkit-scrollbar-thumb {
-      background: rgba(56, 189, 248, 0.32);
-      border-radius: 999px;
+      background: var(--border-strong);
+      border-radius: 4px;
     }
 
     .c-select-opt {
       width: 100%;
       border: none;
       background: transparent;
-      color: var(--text-soft);
-      padding: 7px 10px;
-      border-radius: 9px;
+      color: var(--text-secondary);
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.81rem;
-      font-weight: 600;
+      font-size: 0.79rem;
+      font-weight: 500;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      transition: background 0.14s ease, color 0.14s ease;
+      transition: background 0.12s ease, color 0.12s ease;
     }
 
     .c-select.compact .c-select-opt {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
       justify-content: center;
-      padding: 6px 8px;
+      padding: 5px 6px;
     }
 
     .c-select-opt:hover {
-      background: rgba(56, 189, 248, 0.14);
-      color: #fff;
+      background: var(--bg-hover);
+      color: var(--text-primary);
     }
 
     .c-select-opt.active {
-      background: linear-gradient(135deg, rgba(29, 78, 216, 0.65), rgba(2, 132, 199, 0.55));
-      color: #fff;
-      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.35);
-    }
-
-    .btn {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
-      color: #fff;
-      border: 1px solid rgba(186, 230, 253, 0.26);
-      padding: 10px 18px;
-      border-radius: var(--radius-lg);
-      font-family: inherit;
-      font-size: 0.88rem;
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .btn:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.38);
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn-ghost {
-      background: rgba(7, 13, 28, 0.68);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      box-shadow: none;
-    }
-
-    .btn-ghost:hover {
-      color: #fff;
-      background: rgba(14, 26, 54, 0.8);
-      border-color: var(--border-hover);
-      box-shadow: none;
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.79rem;
-      border-radius: var(--radius-md);
-    }
-
-    .icon-action {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(6, 12, 26, 0.72);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
-    }
-
-    .icon-action:hover {
-      color: #fff;
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .icon-action.del:hover {
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.45);
-      background: rgba(244, 63, 94, 0.14);
-    }
-
-    .icon-action.pinned {
-      color: #fbbf24;
-      border-color: rgba(251, 191, 36, 0.45);
-      background: rgba(251, 191, 36, 0.14);
-    }
-
-    /* ==================== JULY 1 COUNTDOWN BANNER ==================== */
-    .countdown-banner {
+    /* ==================== JULY 1 TELEMETRY STRIP ==================== */
+    .telemetry-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
       margin-bottom: 18px;
-      background: linear-gradient(135deg, rgba(6, 16, 40, 0.74) 0%, rgba(2, 5, 13, 0.88) 100%);
-      border-color: rgba(56, 189, 248, 0.24);
-      padding: 18px 22px;
+      overflow: hidden;
     }
 
-    .countdown-top {
+    .telemetry-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 11px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
       gap: 10px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .countdown-title {
-      display: inline-flex;
+    .telemetry-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
       align-items: center;
       gap: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--ice);
     }
 
-    .countdown-total-pill {
+    .telemetry-meta {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 4px 11px;
-      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--accent-ice);
     }
 
-    .countdown-grid {
+    .telemetry-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
     }
 
     @media (max-width: 780px) {
-      .countdown-grid {
+      .telemetry-grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .cd-box {
-      background: rgba(2, 5, 13, 0.78);
-      border: 1px solid rgba(148, 197, 255, 0.12);
-      border-radius: var(--radius-lg);
-      padding: 12px 8px;
+    .tel-cell {
+      padding: 16px 12px;
       text-align: center;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
     }
 
-    .cd-box:hover {
-      border-color: rgba(56, 189, 248, 0.34);
-      transform: translateY(-1px);
+    .tel-cell:nth-child(6n) {
+      border-right: none;
     }
 
-    .cd-box.sec-box {
-      border-color: rgba(56, 189, 248, 0.26);
-      background: linear-gradient(160deg, rgba(14, 34, 74, 0.45), rgba(2, 5, 13, 0.85));
+    @media (min-width: 781px) {
+      .tel-cell {
+        border-bottom: none;
+      }
     }
 
-    .cd-val {
+    @media (max-width: 780px) {
+      .tel-cell:nth-child(3n) {
+        border-right: none;
+      }
+      .tel-cell:nth-child(n+4) {
+        border-bottom: none;
+      }
+    }
+
+    .tel-val {
       font-family: 'JetBrains Mono', monospace;
       font-size: 1.65rem;
       font-weight: 700;
-      line-height: 1.1;
-      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 75%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
     }
 
-    .cd-box.sec-box .cd-val {
-      background: linear-gradient(180deg, #e0f2fe 15%, #38bdf8 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .tel-cell.is-sec .tel-val {
+      color: var(--accent-ice);
     }
 
-    .cd-lbl {
-      margin-top: 5px;
-      font-size: 0.72rem;
+    .tel-lbl {
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ==================== HOME: METRICS & LISTS ==================== */
+    .velocity-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .velocity-panel { grid-template-columns: 1fr; }
+    }
+
+    .vel-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
       font-weight: 600;
-      color: var(--text-soft);
-      text-transform: lowercase;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
-    /* ==================== 1. ЩО ХОЧУ В СОБІ ЗМІНИТИ ==================== */
-    .transform-hero {
-      background: linear-gradient(135deg, rgba(8, 18, 44, 0.72) 0%, rgba(2, 5, 12, 0.86) 100%);
-      border-color: rgba(56, 189, 248, 0.22);
-      margin-bottom: 20px;
+    .vel-main {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
+    .vel-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vel-desc {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .vel-sub {
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .week-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 82px;
+      padding: 12px 16px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .w-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 24px;
+    }
+
+    .w-track {
+      width: 12px;
+      height: 40px;
+      background: var(--bg-elevated);
+      border-radius: 3px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .w-fill {
+      width: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+    .w-day {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .w-col.today .w-day {
+      color: var(--accent-ice);
+      font-weight: 700;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .summary-strip { grid-template-columns: 1fr; }
+    }
+
+    .sum-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .sum-tile:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      border-left-color: var(--accent-ice);
+    }
+
+    .sum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sum-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .sum-sub {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .dual-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Hairline Checklist Rows (Zero nested card clutter) */
+    .scroll-list {
+      max-height: 430px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .scroll-list::-webkit-scrollbar { width: 4px; }
+    .scroll-list::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background 0.12s ease;
+    }
+
+    .task-row:hover {
+      background: var(--bg-elevated);
+    }
+
+    .task-row.done {
+      opacity: 0.48;
+    }
+
+    .task-click {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 11px;
+      transition: all 0.14s ease;
+    }
+
+    .task-row:hover .check-box {
+      border-color: var(--accent);
+    }
+
+    .task-row.done .check-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .task-label {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .task-row.done .task-label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* ==================== SELF TRANSFORMATION ==================== */
     .transform-form-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr auto;
-      gap: 10px;
+      gap: 9px;
       align-items: center;
     }
 
@@ -688,83 +959,75 @@
 
     .transform-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 16px;
+      margin-top: 18px;
     }
 
     .transform-card {
-      background: rgba(3, 6, 15, 0.8);
-      border: 1px solid rgba(148, 197, 255, 0.12);
-      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .transform-card:hover {
-      border-color: rgba(56, 189, 248, 0.34);
     }
 
     .transform-card.done-state {
-      border-color: rgba(16, 185, 129, 0.32);
-      background: linear-gradient(155deg, rgba(6, 24, 28, 0.72), rgba(3, 6, 15, 0.86));
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .t-status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
       width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .t-active { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28); }
-    .t-habit { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28); }
-    .t-done { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
+    .t-active { background: var(--accent-soft); color: var(--accent-ice); border: 1px solid rgba(59, 130, 246, 0.3); }
+    .t-habit { background: rgba(129, 140, 248, 0.12); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .t-done { background: var(--success-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
 
-    /* Sub-steps inside Transformation Card */
     .t-steps-box {
       margin-top: 12px;
-      padding: 11px 12px;
-      border-radius: var(--radius-lg);
-      background: rgba(5, 11, 25, 0.82);
-      border: 1px solid rgba(148, 197, 255, 0.1);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
     }
 
     .t-steps-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--text-soft);
-      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      text-transform: uppercase;
     }
 
     .t-steps-bar {
       width: 100%;
-      height: 4px;
-      background: rgba(30, 58, 138, 0.35);
-      border-radius: 999px;
+      height: 3px;
+      background: var(--bg-elevated);
+      border-radius: 2px;
       overflow: hidden;
       margin-bottom: 10px;
     }
 
     .t-steps-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--blue-bright), var(--cyan));
-      border-radius: 999px;
-      transition: width 0.3s ease;
+      background: var(--accent);
+      transition: width 0.25s ease;
     }
 
     .t-step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
     .t-step-item {
@@ -772,16 +1035,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 8px;
-      border-radius: 9px;
-      background: rgba(2, 5, 12, 0.75);
-      border: 1px solid rgba(148, 197, 255, 0.08);
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--border-hairline);
       font-size: 0.83rem;
-      transition: border-color 0.16s ease;
-    }
-
-    .t-step-item:hover {
-      border-color: rgba(56, 189, 248, 0.25);
     }
 
     .t-step-click {
@@ -794,22 +1050,21 @@
     }
 
     .t-step-check {
-      width: 17px;
-      height: 17px;
-      border-radius: 5px;
-      border: 1.5px solid rgba(96, 165, 250, 0.55);
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 9px;
       color: #fff;
       flex-shrink: 0;
-      transition: all 0.16s ease;
     }
 
     .t-step-item.done .t-step-check {
-      background: #10b981;
-      border-color: #10b981;
+      background: var(--success);
+      border-color: var(--success);
     }
 
     .t-step-item.done .t-step-text {
@@ -821,16 +1076,15 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
       padding: 2px 5px;
-      border-radius: 6px;
-      transition: color 0.15s ease, background 0.15s ease;
+      border-radius: 4px;
     }
 
     .t-step-del:hover {
-      color: #fda4af;
-      background: rgba(244, 63, 94, 0.14);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
     }
 
     .t-add-step-form {
@@ -842,290 +1096,30 @@
     .t-add-step-form input {
       padding: 7px 10px;
       font-size: 0.8rem;
-      border-radius: 9px;
-      background: rgba(2, 5, 12, 0.9);
     }
 
-    .t-add-step-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      background: rgba(29, 78, 216, 0.35);
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.16s ease;
-    }
-
-    .t-add-step-btn:hover {
-      background: rgba(56, 189, 248, 0.35);
-      border-color: var(--cyan);
-    }
-
-    /* ==================== 2. ГОЛОВНА ==================== */
-    .hero-banner {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-      margin-bottom: 18px;
-      background: linear-gradient(135deg, rgba(8, 19, 46, 0.72) 0%, rgba(3, 6, 15, 0.88) 100%);
-      border-color: rgba(56, 189, 248, 0.22);
-    }
-
-    @media (max-width: 740px) {
-      .hero-banner { grid-template-columns: 1fr; }
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero-metric {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hero-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 2.9rem;
-      font-weight: 700;
-      line-height: 1;
-      background: linear-gradient(180deg, #ffffff 15%, #7dd3fc 65%, #3b82f6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    .hero-footnote {
-      margin-top: 7px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .week-chart {
-      display: flex;
-      align-items: flex-end;
-      gap: 11px;
-      height: 86px;
-      padding: 12px 16px;
-      background: rgba(2, 5, 12, 0.74);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-    }
-
-    .w-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 26px;
-    }
-
-    .w-track {
-      width: 10px;
-      height: 44px;
-      background: rgba(30, 58, 138, 0.24);
-      border-radius: 999px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-
-    .w-fill {
-      width: 100%;
-      background: linear-gradient(180deg, var(--cyan), var(--blue-core));
-      border-radius: 999px;
-      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.42);
-    }
-
-    .w-day {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .w-col.today .w-day { color: var(--cyan); }
-
-    .pulse-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 860px) {
-      .pulse-grid { grid-template-columns: 1fr; }
-    }
-
-    .pulse-card {
-      padding: 16px 18px;
-      cursor: pointer;
-    }
-
-    .pulse-card:hover { transform: translateY(-2px); }
-
-    .pulse-kicker {
-      font-size: 0.73rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .pulse-main {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text);
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pulse-sub {
-      font-size: 0.79rem;
-      color: var(--text-soft);
-    }
-
-    .dual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 850px) {
-      .dual-grid { grid-template-columns: 1fr; }
-    }
-
-    .scroll-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      max-height: 420px;
-      overflow-y: auto;
-      padding-right: 3px;
-    }
-
-    .scroll-list::-webkit-scrollbar { width: 5px; }
-    .scroll-list::-webkit-scrollbar-thumb {
-      background: rgba(56, 189, 248, 0.22);
-      border-radius: 999px;
-    }
-
-    .task-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      background: rgba(3, 6, 15, 0.72);
-      border: 1px solid rgba(148, 197, 255, 0.1);
-      border-radius: var(--radius-lg);
-      transition: all 0.2s ease;
-    }
-
-    .task-item:hover {
-      border-color: rgba(56, 189, 248, 0.28);
-      background: rgba(6, 13, 30, 0.85);
-    }
-
-    .task-item.done { opacity: 0.52; }
-
-    .task-click {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      cursor: pointer;
-      min-width: 0;
-    }
-
-    .check-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 1.8px solid rgba(96, 165, 250, 0.58);
-      background: rgba(2, 5, 12, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #fff;
-      font-size: 12px;
-      transition: all 0.18s ease;
-    }
-
-    .task-item.done .check-box {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border-color: #10b981;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
-    }
-
-    .task-label {
-      font-size: 0.92rem;
-      word-break: break-word;
-    }
-
-    .task-item.done .task-label {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    /* ==================== 3. КАЛЕНДАР ==================== */
+    /* ==================== CALENDAR ==================== */
     .cal-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .cal-layout { grid-template-columns: 1fr; }
     }
 
     .cal-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .cal-month-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      min-width: 145px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      min-width: 138px;
       text-align: center;
       text-transform: capitalize;
     }
@@ -1133,11 +1127,11 @@
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 4px;
+      margin-bottom: 6px;
       text-align: center;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
       color: var(--text-muted);
       text-transform: uppercase;
     }
@@ -1145,86 +1139,79 @@
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 4px;
     }
 
     .cal-cell {
-      aspect-ratio: 1 / 0.92;
-      min-height: 52px;
-      background: rgba(3, 6, 15, 0.7);
-      border: 1px solid rgba(148, 197, 255, 0.09);
-      border-radius: var(--radius-lg);
-      padding: 7px 6px;
+      aspect-ratio: 1 / 0.9;
+      min-height: 50px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      color: var(--text);
-      transition: all 0.18s ease;
+      color: var(--text-primary);
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .cal-cell:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-      background: rgba(8, 16, 38, 0.85);
-      transform: translateY(-1px);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
     }
 
-    .cal-cell.other-month { opacity: 0.3; }
+    .cal-cell.other-month { opacity: 0.28; }
 
     .cal-cell.is-today {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.12);
+      border-color: var(--accent);
     }
 
     .cal-cell.selected {
-      background: linear-gradient(145deg, rgba(29, 78, 216, 0.55), rgba(3, 105, 161, 0.45));
-      border-color: var(--cyan);
-      box-shadow: 0 0 20px rgba(37, 99, 235, 0.34);
+      background: var(--bg-active);
+      border-color: var(--accent-ice);
     }
 
     .cal-day-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
     .cal-dots {
       display: flex;
-      gap: 4px;
-      align-items: center;
-      justify-content: center;
-      min-height: 7px;
+      gap: 3px;
+      min-height: 6px;
     }
 
     .cal-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
     }
 
-    .cal-dot.high { background: var(--prio-high); box-shadow: 0 0 6px var(--prio-high); }
-    .cal-dot.medium { background: var(--prio-med); box-shadow: 0 0 6px var(--prio-med); }
-    .cal-dot.low { background: var(--prio-low); box-shadow: 0 0 6px var(--prio-low); }
+    .cal-dot.high { background: var(--prio-high); }
+    .cal-dot.medium { background: var(--prio-med); }
+    .cal-dot.low { background: var(--prio-low); }
 
     .time-picker-box {
-      position: relative;
-      z-index: 30;
-      background: rgba(2, 5, 12, 0.8);
-      border: 1px solid rgba(148, 197, 255, 0.14);
-      border-radius: var(--radius-lg);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
       padding: 10px 12px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .time-picker-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 8px;
       font-size: 0.78rem;
-      color: var(--text-soft);
+      color: var(--text-secondary);
     }
 
     .time-selects {
@@ -1235,69 +1222,73 @@
 
     .quick-times {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .q-time-btn {
-      background: rgba(6, 13, 32, 0.82);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 4px 8px;
-      border-radius: 7px;
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 4px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .q-time-btn:hover { border-color: var(--cyan); color: #fff; }
+    .q-time-btn:hover { border-color: var(--border-strong); color: #fff; }
     .q-time-btn.active {
-      background: rgba(37, 99, 235, 0.32);
-      border-color: var(--cyan);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
     .prio-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
     }
 
     .prio-opt {
-      padding: 9px 6px;
+      padding: 8px 6px;
       border-radius: var(--radius-md);
-      background: rgba(3, 6, 15, 0.8);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      font-size: 0.77rem;
-      font-weight: 600;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: all 0.18s ease;
+      gap: 6px;
     }
 
-    .prio-opt:hover { border-color: var(--border-hover); color: #fff; }
+    .prio-opt:hover { border-color: var(--border-strong); color: #fff; }
+
+    .prio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
 
     .prio-opt.active[data-prio="high"] {
       background: var(--prio-high-bg);
-      border-color: var(--prio-high-border);
-      color: #fda4af;
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
     .prio-opt.active[data-prio="medium"] {
       background: var(--prio-med-bg);
-      border-color: var(--prio-med-border);
+      border-color: rgba(245, 158, 11, 0.45);
       color: #fcd34d;
     }
 
     .prio-opt.active[data-prio="low"] {
       background: var(--prio-low-bg);
-      border-color: var(--prio-low-border);
+      border-color: rgba(56, 189, 248, 0.45);
       color: #7dd3fc;
     }
 
@@ -1306,238 +1297,227 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      background: rgba(3, 6, 15, 0.78);
-      border: 1px solid rgba(148, 197, 255, 0.11);
-      border-left-width: 3.5px;
-      border-radius: var(--radius-lg);
-      margin-bottom: 9px;
-      transition: all 0.18s ease;
+      padding: 10px 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-left-width: 3px;
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
     }
 
     .event-card.prio-high { border-left-color: var(--prio-high); }
     .event-card.prio-medium { border-left-color: var(--prio-med); }
     .event-card.prio-low { border-left-color: var(--prio-low); }
-    .event-card.done { opacity: 0.52; }
+    .event-card.done { opacity: 0.48; }
 
     .event-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
       display: inline-block;
     }
 
-    .event-badge.high { background: var(--prio-high-bg); color: #fda4af; }
+    .event-badge.high { background: var(--prio-high-bg); color: #fca5a5; }
     .event-badge.medium { background: var(--prio-med-bg); color: #fcd34d; }
     .event-badge.low { background: var(--prio-low-bg); color: #7dd3fc; }
 
-    /* ==================== 4. ЗВИЧКИ ==================== */
+    /* ==================== HABITS ==================== */
     .habit-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 16px 18px;
-      background: rgba(3, 6, 15, 0.76);
-      border: 1px solid rgba(148, 197, 255, 0.11);
-      border-radius: var(--radius-xl);
-      margin-bottom: 12px;
+      gap: 14px;
+      padding: 13px 8px;
+      border-bottom: 1px solid var(--border-hairline);
       flex-wrap: wrap;
-      transition: all 0.2s ease;
+      transition: background 0.12s ease;
     }
 
     .habit-row:hover {
-      border-color: rgba(56, 189, 248, 0.3);
-      transform: translateY(-1px);
+      background: var(--bg-elevated);
     }
 
     .habit-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex: 1;
       min-width: 210px;
     }
 
     .habit-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 2px solid rgba(96, 165, 250, 0.55);
-      background: rgba(2, 5, 12, 0.9);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-canvas);
       color: #fff;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.22s ease;
+      transition: all 0.14s ease;
     }
 
     .habit-btn.checked {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border-color: #34d399;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+      background: var(--success);
+      border-color: var(--success);
     }
 
     .week-strip {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       align-items: center;
     }
 
     .strip-day {
-      width: 30px;
-      height: 38px;
-      border-radius: 9px;
-      background: rgba(6, 12, 26, 0.88);
-      border: 1px solid rgba(148, 197, 255, 0.1);
+      width: 28px;
+      height: 34px;
+      border-radius: 4px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.66rem;
-      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
       color: var(--text-muted);
       gap: 2px;
     }
 
     .strip-day.done {
-      background: rgba(16, 185, 129, 0.15);
+      background: var(--success-bg);
       border-color: rgba(16, 185, 129, 0.45);
       color: #34d399;
     }
 
-    .strip-day.today { border-color: var(--cyan); }
+    .strip-day.today { border-color: var(--accent); }
 
-    /* ==================== 5. КНИГИ ==================== */
+    /* ==================== BOOKS ==================== */
     .chip-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
 
     .chip {
-      background: rgba(4, 8, 19, 0.84);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.81rem;
-      font-weight: 600;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.79rem;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
+      gap: 5px;
     }
 
-    .chip:hover { border-color: var(--border-hover); color: #fff; }
+    .chip:hover { border-color: var(--border-strong); color: #fff; }
 
     .chip.active {
-      background: linear-gradient(135deg, rgba(29, 78, 216, 0.88), rgba(2, 132, 199, 0.88));
-      border-color: var(--cyan);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.34);
+      font-weight: 600;
     }
 
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
     }
 
     .book-item {
-      background: rgba(3, 6, 15, 0.8);
-      border: 1px solid rgba(148, 197, 255, 0.11);
-      border-radius: var(--radius-xl);
-      padding: 18px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: border-color 0.2s ease;
-    }
-
-    .book-item:hover {
-      border-color: rgba(56, 189, 248, 0.32);
     }
 
     .book-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
       width: fit-content;
+      text-transform: uppercase;
     }
 
-    .tag-reading { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28); }
-    .tag-want { background: rgba(129, 140, 248, 0.14); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28); }
-    .tag-done { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
+    .tag-reading { background: var(--accent-soft); color: var(--accent-ice); border: 1px solid rgba(59, 130, 246, 0.3); }
+    .tag-want { background: rgba(129, 140, 248, 0.12); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .tag-done { background: var(--success-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
 
-    /* ==================== 6. ЩОДЕННИК ==================== */
+    /* ==================== JOURNAL ==================== */
     .journal-grid {
       display: grid;
       grid-template-columns: 1fr 1.18fr;
-      gap: 20px;
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .journal-grid { grid-template-columns: 1fr; }
     }
 
     .vibe-row {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
     .vibe-chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(3, 6, 15, 0.84);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.16s ease;
     }
 
-    .vibe-chip:hover { border-color: var(--border-hover); color: #fff; }
+    .vibe-chip:hover { border-color: var(--border-strong); color: #fff; }
     .vibe-chip.active {
-      background: rgba(37, 99, 235, 0.28);
-      border-color: var(--cyan);
-      color: #bae6fd;
+      background: var(--bg-active);
+      border-color: var(--accent);
+      color: var(--accent-ice);
     }
 
     .tag-del-x {
       font-size: 0.72rem;
       opacity: 0.65;
       padding: 0 2px;
-      border-radius: 50%;
     }
 
     .tag-del-x:hover {
       opacity: 1;
-      color: #fda4af;
+      color: #fca5a5;
     }
 
     .archive-box {
-      background: rgba(2, 5, 12, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: var(--radius-xl);
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
 
     .archive-head {
@@ -1545,60 +1525,56 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ice);
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
     }
 
     .archive-dates-strip {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: thin;
     }
 
     .archive-dates-strip::-webkit-scrollbar { height: 4px; }
     .archive-dates-strip::-webkit-scrollbar-thumb {
-      background: rgba(56, 189, 248, 0.25);
-      border-radius: 999px;
+      background: var(--border-strong);
+      border-radius: 4px;
     }
 
     .date-pill-btn {
-      background: rgba(6, 13, 30, 0.88);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      padding: 6px 12px;
-      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.72rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.16s ease;
     }
 
-    .date-pill-btn:hover { border-color: var(--cyan); color: #fff; }
+    .date-pill-btn:hover { border-color: var(--border-strong); color: #fff; }
     .date-pill-btn.active {
-      background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      border-color: var(--cyan);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      font-weight: 600;
     }
 
     .entry-card {
-      background: rgba(3, 6, 15, 0.8);
-      border: 1px solid rgba(148, 197, 255, 0.11);
-      border-radius: var(--radius-xl);
-      padding: 16px 18px;
-      margin-bottom: 12px;
-      transition: border-color 0.2s ease;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
     }
 
     .entry-card.is-pinned {
-      border-color: rgba(251, 191, 36, 0.35);
-      background: linear-gradient(155deg, rgba(18, 18, 36, 0.84), rgba(3, 6, 15, 0.9));
+      border-color: rgba(245, 158, 11, 0.45);
+      background: #0a0f1c;
     }
 
     .entry-top {
@@ -1612,123 +1588,84 @@
 
     .entry-date {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--cyan);
+      font-size: 0.73rem;
+      color: var(--accent-ice);
     }
 
     .entry-tags {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-top: 10px;
     }
 
     .entry-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #93c5fd;
-      background: rgba(37, 99, 235, 0.15);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      padding: 2px 9px;
-      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 2px 7px;
+      border-radius: 4px;
     }
 
-    /* ==================== CLEAN GLASS NAVIGATION DOCK ==================== */
-    .dock-wrap {
-      position: fixed;
-      bottom: 16px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      padding: 0 12px;
-      z-index: 100;
-      pointer-events: none;
-    }
-
-    .nav-dock {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      background: rgba(4, 7, 16, 0.84);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid rgba(148, 197, 255, 0.16);
-      border-radius: 22px;
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.9),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
-    }
-
-    .nav-dock::-webkit-scrollbar { display: none; }
-
-    .nav-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 15px;
-      padding: 9px 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-soft);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      opacity: 0.78;
-      transition: opacity 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-tab:hover {
-      color: #fff;
-      background: rgba(37, 99, 235, 0.12);
-    }
-
-    .nav-tab:hover svg {
-      opacity: 1;
-    }
-
-    .nav-tab.active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(29, 78, 216, 0.36), rgba(14, 165, 233, 0.2));
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.22);
-    }
-
-    .nav-tab.active svg {
-      color: var(--cyan);
-      opacity: 1;
-    }
-
-    @media (max-width: 780px) {
-      .nav-dock {
-        padding: 6px;
-        gap: 3px;
-        border-radius: 20px;
+    /* ==================== RESPONSIVE MOBILE LAYOUT ==================== */
+    @media (max-width: 960px) {
+      .sidebar {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        padding: 6px 8px;
+        border-right: none;
+        border-top: 1px solid var(--border-strong);
+        background: rgba(6, 9, 17, 0.96);
+        backdrop-filter: blur(12px);
       }
+
+      .brand-block,
+      .nav-section-label,
+      .sidebar-footer,
+      .nav-code {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        gap: 2px;
+      }
+
       .nav-tab {
         flex-direction: column;
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 0.64rem;
+        text-align: center;
         gap: 4px;
-        padding: 7px 9px;
-        font-size: 0.65rem;
-        min-width: 62px;
       }
-      .nav-tab svg {
-        width: 18px;
-        height: 18px;
+
+      .nav-tab-left {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .main-area {
+        margin-left: 0;
+        padding: 16px 16px 84px;
+      }
+
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--border-hairline);
       }
     }
 
@@ -1736,8 +1673,8 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(1, 2, 6, 0.86);
-      backdrop-filter: blur(10px);
+      background: rgba(2, 4, 8, 0.84);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1749,491 +1686,526 @@
 
     .modal-panel {
       width: 100%;
-      max-width: 460px;
-      background: linear-gradient(165deg, #070e22 0%, #02040a 100%);
-      border: 1px solid rgba(96, 165, 250, 0.26);
-      border-radius: var(--radius-2xl);
-      padding: 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.92);
-      animation: viewEnter 0.22s ease;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
     }
 
-    .f-group { margin-bottom: 13px; }
+    .f-group { margin-bottom: 12px; }
     .f-group label {
       display: block;
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
       margin-bottom: 6px;
+      text-transform: uppercase;
     }
 
     .empty-state {
       text-align: center;
-      padding: 32px 16px;
-      border: 1px dashed rgba(96, 165, 250, 0.2);
-      border-radius: var(--radius-xl);
+      padding: 28px 14px;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
     .empty-state strong {
       display: block;
-      color: var(--text-soft);
-      margin-bottom: 4px;
-      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+      font-size: 0.9rem;
     }
 
     .toasts {
       position: fixed;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       z-index: 300;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .toast {
-      background: rgba(4, 8, 20, 0.96);
-      border: 1px solid var(--cyan);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: var(--radius-lg);
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-      animation: viewEnter 0.2s ease;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.81rem;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
     }
   </style>
 </head>
 <body>
 
-  <!-- Pure Transparent Glass Cursor -->
-  <div class="cursor-lens" id="cursorLens" aria-hidden="true">
-    <div class="cursor-lens-glass"></div>
-  </div>
-
-  <!-- Photorealistic Astrophotography Starry Sky -->
-  <canvas id="starfieldCanvas"></canvas>
-
-  <div class="shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
-          </svg>
+  <div class="app-layout">
+    <!-- ARCHITECTURAL SIDEBAR NAVIGATION -->
+    <aside class="sidebar" aria-label="Навігація">
+      <div>
+        <div class="brand-block">
+          <div class="brand-top">
+            <div class="brand-title">
+              <span class="status-dot"></span>
+              <span>PERSONAL OS</span>
+            </div>
+            <span class="brand-ver">MIDNIGHT</span>
+          </div>
+          <div class="brand-date" id="todayHeaderLabel">Сьогодні</div>
         </div>
+
+        <div class="nav-section-label">Робочий простір</div>
+        <nav class="nav-list">
+          <button class="nav-tab active" data-view="home" onclick="switchView('home', this)">
+            <div class="nav-tab-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Головна</span>
+            </div>
+            <span class="nav-code">01</span>
+          </button>
+
+          <button class="nav-tab" data-view="transform" onclick="switchView('transform', this)">
+            <div class="nav-tab-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+              <span>Що хочу в собі змінити</span>
+            </div>
+            <span class="nav-code" id="navCountTransform">02</span>
+          </button>
+
+          <button class="nav-tab" data-view="calendar" onclick="switchView('calendar', this)">
+            <div class="nav-tab-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Календар</span>
+            </div>
+            <span class="nav-code">03</span>
+          </button>
+
+          <button class="nav-tab" data-view="habits" onclick="switchView('habits', this)">
+            <div class="nav-tab-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Звички</span>
+            </div>
+            <span class="nav-code">04</span>
+          </button>
+
+          <button class="nav-tab" data-view="books" onclick="switchView('books', this)">
+            <div class="nav-tab-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Книги</span>
+            </div>
+            <span class="nav-code">05</span>
+          </button>
+
+          <button class="nav-tab" data-view="journal" onclick="switchView('journal', this)">
+            <div class="nav-tab-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Щоденник</span>
+            </div>
+            <span class="nav-code">06</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="clock-box">
+          <span class="clock-label">Локальний час</span>
+          <span class="live-clock" id="liveClock">00:00</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="openModal('backupModal')">Резервна копія (.json)</button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-area">
+      <!-- Mobile Header -->
+      <div class="mobile-topbar">
         <div>
-          <div class="brand-name">COSMOS // PERSONAL OS</div>
-          <div class="brand-sub" id="todayHeaderLabel">Сьогодні</div>
+          <div class="brand-title"><span class="status-dot"></span><span>PERSONAL OS</span></div>
+          <div class="brand-date" id="mobileDateLabel">Сьогодні</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="live-clock" id="mobileClock">00:00</span>
+          <button class="btn btn-ghost btn-sm" onclick="openModal('backupModal')">Бекап</button>
         </div>
       </div>
 
-      <div class="topbar-right">
-        <div class="live-clock" id="liveClock">00:00</div>
-        <button class="btn btn-ghost btn-sm" onclick="openModal('backupModal')">💾 Бекап</button>
-      </div>
-    </header>
-
-    <!-- 1. ВКЛАДКА: ЩО ХОЧУ В СОБІ ЗМІНИТИ -->
-    <section id="view-transform" class="view">
-      <div class="card transform-hero">
-        <div class="card-head">
-          <div class="card-title">
-            <span>💠 Що хочу в собі змінити</span>
-            <span class="pill-badge" id="transformCountPill">0</span>
+      <!-- 1. ГОЛОВНА -->
+      <section id="view-home" class="view active">
+        <div class="page-header">
+          <div>
+            <div class="page-kicker">01 // OVERVIEW</div>
+            <h1 class="page-title">Головна панель</h1>
           </div>
         </div>
 
-        <form class="transform-form-grid" onsubmit="addTransformation(event)">
-          <input type="text" id="transformWhatInput" placeholder="Що саме хочу в собі змінити?" required />
-          <input type="text" id="transformStepInput" placeholder="Перший конкретний крок (можна додати ще в картці)..." />
-          <button type="submit" class="btn">+ Додати</button>
-        </form>
-      </div>
-
-      <div id="transformContainer"></div>
-    </section>
-
-    <!-- 2. ВКЛАДКА: ГОЛОВНА -->
-    <section id="view-home" class="view active">
-      <!-- Таймер до 1 липня -->
-      <div class="card countdown-banner">
-        <div class="countdown-top">
-          <div class="countdown-title">
-            <span>⏳ Відлік до 1 липня <span id="cdTargetYear">2027</span></span>
+        <!-- Telemetry Countdown to July 1 -->
+        <div class="telemetry-panel">
+          <div class="telemetry-top">
+            <div class="telemetry-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ice)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>ВІДЛІК ДО 1 ЛИПНЯ <span id="cdTargetYear">2027</span></span>
+            </div>
+            <div class="telemetry-meta" id="cdTotalDays">Загалом: 0 дн.</div>
           </div>
-          <div class="countdown-total-pill" id="cdTotalDays">Загалом: 0 дн.</div>
-        </div>
-        <div class="countdown-grid">
-          <div class="cd-box">
-            <div class="cd-val" id="cdMonths">0</div>
-            <div class="cd-lbl" id="cdMonthsLbl">місяців</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-val" id="cdWeeks">0</div>
-            <div class="cd-lbl" id="cdWeeksLbl">тижнів</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-val" id="cdDays">0</div>
-            <div class="cd-lbl" id="cdDaysLbl">днів</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-val" id="cdHours">00</div>
-            <div class="cd-lbl" id="cdHoursLbl">годин</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-val" id="cdMinutes">00</div>
-            <div class="cd-lbl" id="cdMinutesLbl">хвилин</div>
-          </div>
-          <div class="cd-box sec-box">
-            <div class="cd-val" id="cdSeconds">00</div>
-            <div class="cd-lbl" id="cdSecondsLbl">секунд</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card hero-banner">
-        <div>
-          <div class="hero-tag">✦ Пульс тижня</div>
-          <div class="hero-metric">
-            <div class="hero-num" id="weekTasksNum">0</div>
-            <div class="hero-desc">задач виконано за цей тиждень</div>
-          </div>
-          <div class="hero-footnote" id="weekTasksSub">Сьогодні закрито: 0 • За весь час: 0 • День пройшов на 0%</div>
-        </div>
-        <div class="week-chart" id="weekChartBars"></div>
-      </div>
-
-      <!-- 3 Live Summary Cards -->
-      <div class="pulse-grid">
-        <div class="card pulse-card" onclick="goTab('transform')">
-          <div class="pulse-kicker">
-            <span>💠 Що хочу в собі змінити</span>
-            <span>→</span>
-          </div>
-          <div class="pulse-main" id="pulseTransformTitle">Немає доданих пунктів</div>
-          <div class="pulse-sub" id="pulseTransformSub">Натисни, щоб записати ціль і кроки</div>
-        </div>
-
-        <div class="card pulse-card" onclick="goTab('habits')">
-          <div class="pulse-kicker">
-            <span>⚡ Звички сьогодні</span>
-            <span id="pulseHabitsRatio">0/0</span>
-          </div>
-          <div class="pulse-main" id="pulseHabitsMain">Ще не додано звичок</div>
-          <div class="pulse-sub" id="pulseHabitsSub">Перейти до розділу звичок</div>
-        </div>
-
-        <div class="card pulse-card" onclick="goTab('calendar')">
-          <div class="pulse-kicker">
-            <span>🗓️ Найближча подія</span>
-            <span>→</span>
-          </div>
-          <div class="pulse-main" id="pulseCalTitle">Запланованих подій немає</div>
-          <div class="pulse-sub" id="pulseCalSub">Відкрити календар подій</div>
-        </div>
-      </div>
-
-      <!-- Daily & Long-Term Tasks -->
-      <div class="dual-grid">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">
-              <span>📅 Задачі на день</span>
-              <span class="pill-badge" id="dailyPill">0/0</span>
+          <div class="telemetry-grid">
+            <div class="tel-cell">
+              <div class="tel-val" id="cdMonths">0</div>
+              <div class="tel-lbl" id="cdMonthsLbl">місяців</div>
+            </div>
+            <div class="tel-cell">
+              <div class="tel-val" id="cdWeeks">0</div>
+              <div class="tel-lbl" id="cdWeeksLbl">тижнів</div>
+            </div>
+            <div class="tel-cell">
+              <div class="tel-val" id="cdDays">0</div>
+              <div class="tel-lbl" id="cdDaysLbl">днів</div>
+            </div>
+            <div class="tel-cell">
+              <div class="tel-val" id="cdHours">00</div>
+              <div class="tel-lbl" id="cdHoursLbl">годин</div>
+            </div>
+            <div class="tel-cell">
+              <div class="tel-val" id="cdMinutes">00</div>
+              <div class="tel-lbl" id="cdMinutesLbl">хвилин</div>
+            </div>
+            <div class="tel-cell is-sec">
+              <div class="tel-val" id="cdSeconds">00</div>
+              <div class="tel-lbl" id="cdSecondsLbl">секунд</div>
             </div>
           </div>
-          <form class="form-row" onsubmit="addTask(event, 'daily')">
-            <input type="text" id="dailyInput" placeholder="Що треба зробити сьогодні?" required />
+        </div>
+
+        <!-- Weekly Velocity -->
+        <div class="panel velocity-panel">
+          <div>
+            <div class="vel-kicker">ПУЛЬС ТИЖНЯ // ПРОДУКТИВНІСТЬ</div>
+            <div class="vel-main">
+              <div class="vel-num" id="weekTasksNum">0</div>
+              <div class="vel-desc">задач виконано за цей тиждень</div>
+            </div>
+            <div class="vel-sub" id="weekTasksSub">Сьогодні закрито: 0 • За весь час: 0 • День пройшов на 0%</div>
+          </div>
+          <div class="week-bars" id="weekChartBars"></div>
+        </div>
+
+        <!-- 3 Summary Tiles -->
+        <div class="summary-strip">
+          <div class="sum-tile" onclick="goTab('transform')">
+            <div class="sum-top">
+              <span>Що хочу в собі змінити</span>
+              <span>↗</span>
+            </div>
+            <div class="sum-title" id="pulseTransformTitle">Немає доданих пунктів</div>
+            <div class="sum-sub" id="pulseTransformSub">Натисни, щоб записати ціль і кроки</div>
+          </div>
+
+          <div class="sum-tile" onclick="goTab('habits')">
+            <div class="sum-top">
+              <span>Звички сьогодні</span>
+              <span id="pulseHabitsRatio">0/0</span>
+            </div>
+            <div class="sum-title" id="pulseHabitsMain">Ще не додано звичок</div>
+            <div class="sum-sub" id="pulseHabitsSub">Перейти до розділу звичок</div>
+          </div>
+
+          <div class="sum-tile" onclick="goTab('calendar')">
+            <div class="sum-top">
+              <span>Найближча подія</span>
+              <span>↗</span>
+            </div>
+            <div class="sum-title" id="pulseCalTitle">Запланованих подій немає</div>
+            <div class="sum-sub" id="pulseCalSub">Відкрити календар подій</div>
+          </div>
+        </div>
+
+        <!-- Daily & Long-Term Tasks -->
+        <div class="dual-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>Задачі на день</span>
+              </div>
+              <span class="mono-badge" id="dailyPill">0/0</span>
+            </div>
+            <form class="form-row" onsubmit="addTask(event, 'daily')">
+              <input type="text" id="dailyInput" placeholder="Що треба зробити сьогодні?" required />
+              <button type="submit" class="btn">+ Додати</button>
+            </form>
+            <div class="scroll-list" id="dailyList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <span>Довгострокові задачі</span>
+              </div>
+              <span class="mono-badge" id="generalPill">0/0</span>
+            </div>
+            <form class="form-row" onsubmit="addTask(event, 'general')">
+              <input type="text" id="generalInput" placeholder="Додати довгострокову задачу..." required />
+              <button type="submit" class="btn">+ Додати</button>
+            </form>
+            <div class="scroll-list" id="generalList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ЩО ХОЧУ В СОБІ ЗМІНИТИ -->
+      <section id="view-transform" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-kicker">02 // SELF-DEVELOPMENT</div>
+            <h1 class="page-title">Що хочу в собі змінити</h1>
+          </div>
+          <span class="mono-badge" id="transformCountPill">0</span>
+        </div>
+
+        <div class="panel">
+          <form class="transform-form-grid" onsubmit="addTransformation(event)">
+            <input type="text" id="transformWhatInput" placeholder="Що саме хочу в собі змінити?" required />
+            <input type="text" id="transformStepInput" placeholder="Перший конкретний крок (можна додати ще в картці)..." />
             <button type="submit" class="btn">+ Додати</button>
           </form>
-          <div class="scroll-list" id="dailyList"></div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">
-              <span>🚀 Довгострокові задачі</span>
-              <span class="pill-badge" id="generalPill">0/0</span>
-            </div>
-          </div>
-          <form class="form-row" onsubmit="addTask(event, 'general')">
-            <input type="text" id="generalInput" placeholder="Додати довгострокову задачу..." required />
-            <button type="submit" class="btn">+ Додати</button>
-          </form>
-          <div class="scroll-list" id="generalList"></div>
-        </div>
-      </div>
-    </section>
+        <div id="transformContainer"></div>
+      </section>
 
-    <!-- 3. ВКЛАДКА: КАЛЕНДАР -->
-    <section id="view-calendar" class="view">
-      <div class="cal-layout">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">🗓️ Календар</div>
-            <div class="cal-nav">
-              <button class="icon-action" onclick="changeMonth(-1)" title="Попередній місяць">‹</button>
-              <div class="cal-month-title" id="calMonthLabel">Грудень 2026</div>
-              <button class="icon-action" onclick="changeMonth(1)" title="Наступний місяць">›</button>
-              <button class="btn btn-ghost btn-sm" onclick="jumpToToday()">Сьогодні</button>
-            </div>
-          </div>
-
-          <div class="cal-weekdays">
-            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
-          </div>
-          <div class="cal-grid" id="calendarGrid"></div>
-
-          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; font-size:0.76rem; color:var(--text-soft);">
-            <span><span class="cal-dot high" style="display:inline-block; margin-right:5px;"></span>Дуже важливо</span>
-            <span><span class="cal-dot medium" style="display:inline-block; margin-right:5px;"></span>Важливо</span>
-            <span><span class="cal-dot low" style="display:inline-block; margin-right:5px;"></span>Звичайне</span>
+      <!-- 3. КАЛЕНДАР -->
+      <section id="view-calendar" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-kicker">03 // SCHEDULE</div>
+            <h1 class="page-title">Календар подій</h1>
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:20px;">
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title" id="selectedDateHeading">📌 Події на дату</div>
-              <span class="pill-badge" id="selectedDateCount">0</span>
+        <div class="cal-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Сітка місяця</div>
+              <div class="cal-nav">
+                <button class="icon-action" onclick="changeMonth(-1)" title="Попередній місяць">‹</button>
+                <div class="cal-month-title" id="calMonthLabel">Грудень 2026</div>
+                <button class="icon-action" onclick="changeMonth(1)" title="Наступний місяць">›</button>
+                <button class="btn btn-ghost btn-sm" onclick="jumpToToday()">Сьогодні</button>
+              </div>
             </div>
 
-            <form onsubmit="addCalendarEvent(event)">
-              <div style="margin-bottom:10px;">
-                <input type="text" id="eventTitleInput" placeholder="Що заплановано на цей день?" required />
+            <div class="cal-weekdays">
+              <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
+            </div>
+            <div class="cal-grid" id="calendarGrid"></div>
+
+            <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-hairline); font-size:0.75rem; color:var(--text-secondary);">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="cal-dot high"></span>Дуже важливо</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="cal-dot medium"></span>Важливо</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="cal-dot low"></span>Звичайне</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title" id="selectedDateHeading">Події на дату</div>
+                <span class="mono-badge" id="selectedDateCount">0</span>
               </div>
 
-              <div class="time-picker-box">
-                <div class="time-picker-top">
-                  <span>🕒 Час події (необов'язково)</span>
-                  <div class="time-selects">
-                    <!-- Custom Glass Hour Dropdown -->
-                    <div class="c-select compact" id="hourSelectWrap">
-                      <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('hourSelectWrap', event)">
-                        <span id="hourSelectVal">--</span>
-                        <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                      </button>
-                      <div class="c-select-menu" id="hourSelectMenu"></div>
-                    </div>
-                    <span style="font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--text-soft);">:</span>
-                    <!-- Custom Glass Minute Dropdown -->
-                    <div class="c-select compact" id="minSelectWrap">
-                      <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('minSelectWrap', event)">
-                        <span id="minSelectVal">--</span>
-                        <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                      </button>
-                      <div class="c-select-menu" id="minSelectMenu"></div>
+              <form onsubmit="addCalendarEvent(event)">
+                <div style="margin-bottom:10px;">
+                  <input type="text" id="eventTitleInput" placeholder="Що заплановано на цей день?" required />
+                </div>
+
+                <div class="time-picker-box">
+                  <div class="time-picker-top">
+                    <span>Час події (необов'язково)</span>
+                    <div class="time-selects">
+                      <div class="c-select compact" id="hourSelectWrap">
+                        <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('hourSelectWrap', event)">
+                          <span id="hourSelectVal">--</span>
+                          <svg class="c-select-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="c-select-menu" id="hourSelectMenu"></div>
+                      </div>
+                      <span style="font-family:'JetBrains Mono',monospace; color:var(--text-muted);">:</span>
+                      <div class="c-select compact" id="minSelectWrap">
+                        <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('minSelectWrap', event)">
+                          <span id="minSelectVal">--</span>
+                          <svg class="c-select-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="c-select-menu" id="minSelectMenu"></div>
+                      </div>
                     </div>
                   </div>
+                  <div class="quick-times" id="quickTimeChips">
+                    <button type="button" class="q-time-btn active" data-t="" onclick="setQuickTime('', this)">Без часу</button>
+                    <button type="button" class="q-time-btn" data-t="09:00" onclick="setQuickTime('09:00', this)">09:00</button>
+                    <button type="button" class="q-time-btn" data-t="12:00" onclick="setQuickTime('12:00', this)">12:00</button>
+                    <button type="button" class="q-time-btn" data-t="15:00" onclick="setQuickTime('15:00', this)">15:00</button>
+                    <button type="button" class="q-time-btn" data-t="18:00" onclick="setQuickTime('18:00', this)">18:00</button>
+                    <button type="button" class="q-time-btn" data-t="21:00" onclick="setQuickTime('21:00', this)">21:00</button>
+                  </div>
                 </div>
-                <div class="quick-times" id="quickTimeChips">
-                  <button type="button" class="q-time-btn active" data-t="" onclick="setQuickTime('', this)">Без часу</button>
-                  <button type="button" class="q-time-btn" data-t="09:00" onclick="setQuickTime('09:00', this)">09:00</button>
-                  <button type="button" class="q-time-btn" data-t="12:00" onclick="setQuickTime('12:00', this)">12:00</button>
-                  <button type="button" class="q-time-btn" data-t="15:00" onclick="setQuickTime('15:00', this)">15:00</button>
-                  <button type="button" class="q-time-btn" data-t="18:00" onclick="setQuickTime('18:00', this)">18:00</button>
-                  <button type="button" class="q-time-btn" data-t="21:00" onclick="setQuickTime('21:00', this)">21:00</button>
+
+                <div class="prio-selector" id="eventPrioSelector">
+                  <button type="button" class="prio-opt active" data-prio="high" onclick="selectEventPrio(this)"><span class="prio-dot" style="background:var(--prio-high);"></span>Дуже важливо</button>
+                  <button type="button" class="prio-opt" data-prio="medium" onclick="selectEventPrio(this)"><span class="prio-dot" style="background:var(--prio-med);"></span>Важливо</button>
+                  <button type="button" class="prio-opt" data-prio="low" onclick="selectEventPrio(this)"><span class="prio-dot" style="background:var(--prio-low);"></span>Звичайне</button>
                 </div>
-              </div>
 
-              <div class="prio-selector" id="eventPrioSelector">
-                <button type="button" class="prio-opt active" data-prio="high" onclick="selectEventPrio(this)">🔴 Дуже важливо</button>
-                <button type="button" class="prio-opt" data-prio="medium" onclick="selectEventPrio(this)">🟡 Важливо</button>
-                <button type="button" class="prio-opt" data-prio="low" onclick="selectEventPrio(this)">🔵 Звичайне</button>
-              </div>
+                <button type="submit" class="btn" style="width:100%;">+ Записати в календар</button>
+              </form>
 
-              <button type="submit" class="btn" style="width:100%;">+ Записати в календар</button>
-            </form>
-
-            <div style="margin-top:16px;" id="selectedDateEventsList"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">⏳ Найближчі події</div>
+              <div style="margin-top:16px;" id="selectedDateEventsList"></div>
             </div>
-            <div id="upcomingEventsList"></div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title">Найближчі події</div>
+              </div>
+              <div id="upcomingEventsList"></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. ВКЛАДКА: ЗВИЧКИ -->
-    <section id="view-habits" class="view">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">
-            <span>⚡ Мої щоденні звички</span>
-            <span class="pill-badge" id="habitsPill">0/0 сьогодні</span>
+      <!-- 4. ЗВИЧКИ -->
+      <section id="view-habits" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-kicker">04 // CONSISTENCY</div>
+            <h1 class="page-title">Щоденні звички</h1>
           </div>
+          <span class="mono-badge" id="habitsPill">0/0 сьогодні</span>
         </div>
 
-        <form class="form-row" onsubmit="addHabit(event)" style="max-width:640px;">
-          <input type="text" id="habitInput" placeholder="Впиши звичку, яка буде закріплена щодня..." required />
-          <button type="submit" class="btn">+ Додати звичку</button>
-        </form>
-
-        <div id="habitsList"></div>
-      </div>
-    </section>
-
-    <!-- 5. ВКЛАДКА: КНИГИ -->
-    <section id="view-books" class="view">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">
-            <span>📚 Бібліотека</span>
-            <span class="pill-badge" id="booksPill">0</span>
-          </div>
-          <button class="btn" onclick="openBookModal()">+ Додати книгу</button>
-        </div>
-
-        <div class="chip-bar">
-          <button class="chip active" data-filter="all" onclick="setBookFilter('all', this)">Усі (<span id="bCountAll">0</span>)</button>
-          <button class="chip" data-filter="reading" onclick="setBookFilter('reading', this)">📖 Читаю зараз (<span id="bCountReading">0</span>)</button>
-          <button class="chip" data-filter="want" onclick="setBookFilter('want', this)">🔖 Хочу прочитати (<span id="bCountWant">0</span>)</button>
-          <button class="chip" data-filter="done" onclick="setBookFilter('done', this)">✅ Прочитав (<span id="bCountDone">0</span>)</button>
-        </div>
-
-        <div id="booksGrid"></div>
-      </div>
-    </section>
-
-    <!-- 6. ВКЛАДКА: ЩОДЕННИК -->
-    <section id="view-journal" class="view">
-      <div class="journal-grid">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title" id="journalFormHeading">✍️ Новий запис</div>
-            <button type="button" class="btn btn-ghost btn-sm" id="cancelEditJournalBtn" style="display:none;" onclick="resetJournalForm()">Скасувати</button>
-          </div>
-
-          <form onsubmit="saveJournal(event)">
-            <input type="hidden" id="editJournalId" value="" />
-
-            <div class="f-group">
-              <label>Стан настрою</label>
-              <div class="vibe-row" id="vibeSelector">
-                <button type="button" class="vibe-chip active" data-vibe="⚡ На підйомі" onclick="selectVibe(this)">⚡ На підйомі</button>
-                <button type="button" class="vibe-chip" data-vibe="🧠 В фокусі" onclick="selectVibe(this)">🧠 В фокусі</button>
-                <button type="button" class="vibe-chip" data-vibe="🔥 Заряджений" onclick="selectVibe(this)">🔥 Заряджений</button>
-                <button type="button" class="vibe-chip" data-vibe="😌 Спокійно" onclick="selectVibe(this)">😌 Спокійно</button>
-                <button type="button" class="vibe-chip" data-vibe="🤔 В роздумах" onclick="selectVibe(this)">🤔 В роздумах</button>
-                <button type="button" class="vibe-chip" data-vibe="😴 Втома" onclick="selectVibe(this)">😴 Втома</button>
-                <button type="button" class="vibe-chip" data-vibe="😤 Напруга" onclick="selectVibe(this)">😤 Напруга</button>
-                <button type="button" class="vibe-chip" data-vibe="🌧️ Важкий день" onclick="selectVibe(this)">🌧️ Важкий день</button>
-              </div>
-            </div>
-
-            <div class="f-group">
-              <label>Твої теги (натисни щоб обрати, «×» щоб видалити непотрібний)</label>
-              <div class="vibe-row" id="journalTagSelector"></div>
-              <div style="display:flex; gap:7px; margin-top:6px;">
-                <input type="text" id="newCustomTagInput" placeholder="Новий тег (напр. спорт, цілі)..." style="padding:7px 11px; font-size:0.82rem;" />
-                <button type="button" class="btn btn-ghost btn-sm" onclick="createCustomTag()">+ Тег</button>
-              </div>
-            </div>
-
-            <div class="f-group">
-              <input type="text" id="journalTitle" placeholder="Заголовок запису (необов'язково)..." />
-            </div>
-
-            <div class="f-group">
-              <textarea id="journalBody" rows="7" placeholder="Записуй усе, що хочеш зберегти..." oninput="updateWordCount()" required></textarea>
-              <div style="text-align:right; font-size:0.73rem; color:var(--text-muted); margin-top:4px; font-family:'JetBrains Mono', monospace;" id="journalWordCount">0 слів</div>
-            </div>
-
-            <button type="submit" class="btn" style="width:100%;" id="saveJournalBtn">Зберегти в щоденник</button>
+        <div class="panel">
+          <form class="form-row" onsubmit="addHabit(event)" style="max-width:620px;">
+            <input type="text" id="habitInput" placeholder="Впиши звичку, яка буде закріплена щодня..." required />
+            <button type="submit" class="btn">+ Додати звичку</button>
           </form>
+
+          <div style="border-top:1px solid var(--border-hairline);" id="habitsList"></div>
+        </div>
+      </section>
+
+      <!-- 5. КНИГИ -->
+      <section id="view-books" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-kicker">05 // READING LIST</div>
+            <h1 class="page-title">Бібліотека</h1>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="mono-badge" id="booksPill">0</span>
+            <button class="btn" onclick="openBookModal()">+ Додати книгу</button>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">
-              <span>📓 Усі записи</span>
-              <span class="pill-badge" id="journalTotalPill">0</span>
-            </div>
+        <div class="panel">
+          <div class="chip-bar">
+            <button class="chip active" data-filter="all" onclick="setBookFilter('all', this)">Усі (<span id="bCountAll">0</span>)</button>
+            <button class="chip" data-filter="reading" onclick="setBookFilter('reading', this)">Читаю зараз (<span id="bCountReading">0</span>)</button>
+            <button class="chip" data-filter="want" onclick="setBookFilter('want', this)">Хочу прочитати (<span id="bCountWant">0</span>)</button>
+            <button class="chip" data-filter="done" onclick="setBookFilter('done', this)">Прочитав (<span id="bCountDone">0</span>)</button>
           </div>
 
-          <div class="archive-box">
-            <div class="archive-head">
-              <span>🕰️ Перегляд за датами (архів днів)</span>
-              <span id="archiveSelectedLabel" style="color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.74rem;">Усі дні</span>
-            </div>
-            <div class="archive-dates-strip" id="archiveDatesStrip"></div>
-          </div>
-
-          <div class="form-row" style="margin-bottom:12px;">
-            <input type="text" id="journalSearchInput" placeholder="Пошук по тексту чи заголовку..." oninput="renderJournal()" />
-          </div>
-
-          <div class="chip-bar" id="journalFilterChips" style="margin-bottom:14px;"></div>
-
-          <div id="journalFeed"></div>
+          <div id="booksGrid"></div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- 6. ЩОДЕННИК -->
+      <section id="view-journal" class="view">
+        <div class="page-header">
+          <div>
+            <div class="page-kicker">06 // LOGBOOK</div>
+            <h1 class="page-title">Особистий щоденник</h1>
+          </div>
+          <span class="mono-badge" id="journalTotalPill">0</span>
+        </div>
+
+        <div class="journal-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title" id="journalFormHeading">Новий запис</div>
+              <button type="button" class="btn btn-ghost btn-sm" id="cancelEditJournalBtn" style="display:none;" onclick="resetJournalForm()">Скасувати</button>
+            </div>
+
+            <form onsubmit="saveJournal(event)">
+              <input type="hidden" id="editJournalId" value="" />
+
+              <div class="f-group">
+                <label>Стан настрою</label>
+                <div class="vibe-row" id="vibeSelector">
+                  <button type="button" class="vibe-chip active" data-vibe="На підйомі" onclick="selectVibe(this)">На підйомі</button>
+                  <button type="button" class="vibe-chip" data-vibe="В фокусі" onclick="selectVibe(this)">В фокусі</button>
+                  <button type="button" class="vibe-chip" data-vibe="Заряджений" onclick="selectVibe(this)">Заряджений</button>
+                  <button type="button" class="vibe-chip" data-vibe="Спокійно" onclick="selectVibe(this)">Спокійно</button>
+                  <button type="button" class="vibe-chip" data-vibe="В роздумах" onclick="selectVibe(this)">В роздумах</button>
+                  <button type="button" class="vibe-chip" data-vibe="Втома" onclick="selectVibe(this)">Втома</button>
+                  <button type="button" class="vibe-chip" data-vibe="Напруга" onclick="selectVibe(this)">Напруга</button>
+                  <button type="button" class="vibe-chip" data-vibe="Важкий день" onclick="selectVibe(this)">Важкий день</button>
+                </div>
+              </div>
+
+              <div class="f-group">
+                <label>Теги запису</label>
+                <div class="vibe-row" id="journalTagSelector"></div>
+                <div style="display:flex; gap:6px; margin-top:6px;">
+                  <input type="text" id="newCustomTagInput" placeholder="Новий тег (напр. спорт, цілі)..." style="padding:7px 10px; font-size:0.8rem;" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="createCustomTag()">+ Тег</button>
+                </div>
+              </div>
+
+              <div class="f-group">
+                <input type="text" id="journalTitle" placeholder="Заголовок запису (необов'язково)..." />
+              </div>
+
+              <div class="f-group">
+                <textarea id="journalBody" rows="7" placeholder="Записуй усе, що хочеш зберегти..." oninput="updateWordCount()" required></textarea>
+                <div style="text-align:right; font-size:0.71rem; color:var(--text-muted); margin-top:4px; font-family:'JetBrains Mono', monospace;" id="journalWordCount">0 слів</div>
+              </div>
+
+              <button type="submit" class="btn" style="width:100%;" id="saveJournalBtn">Зберегти в щоденник</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Архів записів</div>
+            </div>
+
+            <div class="archive-box">
+              <div class="archive-head">
+                <span>Фільтр за датами</span>
+                <span id="archiveSelectedLabel" style="color:var(--accent-ice);">Усі дні</span>
+              </div>
+              <div class="archive-dates-strip" id="archiveDatesStrip"></div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:10px;">
+              <input type="text" id="journalSearchInput" placeholder="Пошук по тексту чи заголовку..." oninput="renderJournal()" />
+            </div>
+
+            <div class="chip-bar" id="journalFilterChips" style="margin-bottom:14px;"></div>
+
+            <div id="journalFeed"></div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-
-  <!-- CLEAN GLASS BOTTOM NAVIGATION -->
-  <nav class="dock-wrap" aria-label="Навігація">
-    <div class="nav-dock">
-      <button class="nav-tab" data-view="transform" onclick="switchView('transform', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-        </svg>
-        <span>Що хочу в собі змінити</span>
-      </button>
-
-      <button class="nav-tab active" data-view="home" onclick="switchView('home', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
-        </svg>
-        <span>Головна</span>
-      </button>
-
-      <button class="nav-tab" data-view="calendar" onclick="switchView('calendar', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="3"/>
-          <path d="M16 2v4M8 2v4M3 10h18"/>
-        </svg>
-        <span>Календар</span>
-      </button>
-
-      <button class="nav-tab" data-view="habits" onclick="switchView('habits', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-        </svg>
-        <span>Звички</span>
-      </button>
-
-      <button class="nav-tab" data-view="books" onclick="switchView('books', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
-        <span>Книги</span>
-      </button>
-
-      <button class="nav-tab" data-view="journal" onclick="switchView('journal', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"/>
-          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-        </svg>
-        <span>Щоденник</span>
-      </button>
-    </div>
-  </nav>
 
   <!-- BOOK MODAL -->
   <div class="modal-bg" id="bookModal">
     <div class="modal-panel">
-      <div class="card-head">
-        <div class="card-title" id="bookModalHeading">📖 Додати книгу</div>
+      <div class="panel-head">
+        <div class="panel-title" id="bookModalHeading">Додати книгу</div>
         <button class="icon-action" onclick="closeModal('bookModal')">✕</button>
       </div>
       <form onsubmit="saveBook(event)">
@@ -2250,14 +2222,14 @@
           <label>Категорія</label>
           <input type="hidden" id="bookStatus" value="reading" />
           <div class="c-select" id="modalBookStatusWrap">
-            <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('modalBookStatusWrap', event)" style="padding:11px 14px; border-radius:var(--radius-lg); font-size:0.88rem;">
-              <span id="modalBookStatusLabel">📖 Читаю зараз</span>
-              <svg class="c-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('modalBookStatusWrap', event)" style="padding:9px 12px; font-size:0.85rem;">
+              <span id="modalBookStatusLabel">Читаю зараз</span>
+              <svg class="c-select-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="c-select-menu">
-              <button type="button" class="c-select-opt active" data-val="reading" onclick="setModalBookStatus('reading', event)">📖 Читаю зараз</button>
-              <button type="button" class="c-select-opt" data-val="want" onclick="setModalBookStatus('want', event)">🔖 Хочу прочитати</button>
-              <button type="button" class="c-select-opt" data-val="done" onclick="setModalBookStatus('done', event)">✅ Прочитав</button>
+              <button type="button" class="c-select-opt active" data-val="reading" onclick="setModalBookStatus('reading', event)">Читаю зараз</button>
+              <button type="button" class="c-select-opt" data-val="want" onclick="setModalBookStatus('want', event)">Хочу прочитати</button>
+              <button type="button" class="c-select-opt" data-val="done" onclick="setModalBookStatus('done', event)">Прочитав</button>
             </div>
           </div>
         </div>
@@ -2275,7 +2247,7 @@
           <label>Нотатка (необов'язково)</label>
           <textarea id="bookNote" rows="3" placeholder="Думки про книгу..."></textarea>
         </div>
-        <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
           <button type="button" class="btn btn-ghost" onclick="closeModal('bookModal')">Скасувати</button>
           <button type="submit" class="btn">Зберегти</button>
         </div>
@@ -2286,17 +2258,17 @@
   <!-- BACKUP MODAL -->
   <div class="modal-bg" id="backupModal">
     <div class="modal-panel">
-      <div class="card-head">
-        <div class="card-title">💾 Резервна копія</div>
+      <div class="panel-head">
+        <div class="panel-title">Резервна копія даних</div>
         <button class="icon-action" onclick="closeModal('backupModal')">✕</button>
       </div>
-      <p style="font-size:0.86rem; color:var(--text-soft); margin-bottom:16px;">
-        Збережи файл резервної копії, щоб мати додатковий бекап усіх записів або перенести їх на інший пристрій.
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:16px;">
+        Експортуй JSON-файл, щоб зберегти копію всіх записів або перенести їх на інший пристрій.
       </p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn" onclick="exportData()">⬇️ Завантажити копію (.json)</button>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn" onclick="exportData()">Завантажити копію (.json)</button>
         <label class="btn btn-ghost" style="cursor:pointer;">
-          ⬆️ Відновити з файлу (.json)
+          Відновити з файлу (.json)
           <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
         </label>
       </div>
@@ -2347,10 +2319,7 @@
         if (!steps.length && t.how && t.how.trim()) {
           steps = [{ id: Date.now() + Math.random(), text: t.how.trim(), done: false }];
         }
-        return {
-          ...t,
-          steps
-        };
+        return { ...t, steps };
       });
     }
 
@@ -2411,7 +2380,7 @@
     let selectedEventTime = '';
 
     let bookFilter = 'all';
-    let selectedVibe = '⚡ На підйомі';
+    let selectedVibe = 'На підйомі';
     let selectedTags = new Set();
     let journalFilter = 'all';
     let journalDateFilter = 'all';
@@ -2437,10 +2406,9 @@
       box.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(-6px)';
-        el.style.transition = 'all 0.2s ease';
+        el.style.transition = 'opacity 0.2s ease';
         setTimeout(() => el.remove(), 200);
-      }, 2300);
+      }, 2200);
     }
 
     function switchView(name, btn) {
@@ -2459,12 +2427,10 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // ==================== CUSTOM GLASS SELECT CONTROLLER ====================
+    // ==================== CUSTOM DROPDOWNS ====================
     function closeAllCustomSelects(exceptId = null) {
       document.querySelectorAll('.c-select.open').forEach(el => {
-        if (!exceptId || el.id !== exceptId) {
-          el.classList.remove('open');
-        }
+        if (!exceptId || el.id !== exceptId) el.classList.remove('open');
       });
     }
 
@@ -2477,22 +2443,16 @@
       if (!wasOpen) {
         wrap.classList.add('open');
         const activeOpt = wrap.querySelector('.c-select-opt.active');
-        if (activeOpt) {
-          activeOpt.scrollIntoView({ block: 'nearest' });
-        }
+        if (activeOpt) activeOpt.scrollIntoView({ block: 'nearest' });
       }
     }
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.c-select')) {
-        closeAllCustomSelects();
-      }
+      if (!e.target.closest('.c-select')) closeAllCustomSelects();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeAllCustomSelects();
-      }
+      if (e.key === 'Escape') closeAllCustomSelects();
     });
 
     // ==================== LIVE CLOCK & JULY 1 COUNTDOWN ====================
@@ -2509,9 +2469,11 @@
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('liveClock').textContent = `${hh}:${mm}`;
+      const timeStr = `${hh}:${mm}`;
+      document.getElementById('liveClock').textContent = timeStr;
+      const mClock = document.getElementById('mobileClock');
+      if (mClock) mClock.textContent = timeStr;
 
-      // Target: upcoming July 1 at 00:00:00
       let targetYear = now.getFullYear();
       let target = new Date(targetYear, 6, 1, 0, 0, 0, 0);
       if (now >= target) {
@@ -2521,7 +2483,6 @@
 
       document.getElementById('cdTargetYear').textContent = targetYear;
 
-      // Exact calendar months remaining
       let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
       let cursor = new Date(
         now.getFullYear(),
@@ -2663,10 +2624,10 @@
 
       if (!state.transformations.length) {
         container.innerHTML = `
-          <div class="card">
+          <div class="panel" style="margin-top:16px;">
             <div class="empty-state">
-              <strong>Тут поки чисто — запиши те, що хочеш в собі змінити</strong>
-              Додай ціль вище, а всередині кожної картки зможеш розписати конкретні кроки та підпункти.
+              <strong>Список порожній</strong>
+              Додай ціль вище, а всередині кожної картки зможеш розписати конкретні кроки.
             </div>
           </div>
         `;
@@ -2674,15 +2635,15 @@
       }
 
       const statusOptions = [
-        { val: 'active', label: '💠 В процесі змін' },
-        { val: 'habit', label: '⚡ Закріплюю' },
-        { val: 'done', label: '✅ Змінено' }
+        { val: 'active', label: 'В процесі змін' },
+        { val: 'habit', label: 'Закріплюю' },
+        { val: 'done', label: 'Змінено' }
       ];
 
       const statusLabels = {
-        active: '<span class="t-status-pill t-active">💠 В процесі змін</span>',
-        habit: '<span class="t-status-pill t-habit">⚡ Закріплюю</span>',
-        done: '<span class="t-status-pill t-done">✅ Змінено</span>'
+        active: '<span class="t-status-pill t-active">В процесі змін</span>',
+        habit: '<span class="t-status-pill t-habit">Закріплюю</span>',
+        done: '<span class="t-status-pill t-done">Змінено</span>'
       };
 
       container.innerHTML = `<div class="transform-grid">${state.transformations.map(t => {
@@ -2696,14 +2657,14 @@
           <div class="transform-card ${t.status === 'done' ? 'done-state' : ''}">
             <div>
               ${statusLabels[t.status] || statusLabels.active}
-              <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.04rem; margin-top:10px; line-height:1.4;">
+              <div style="font-weight:600; font-size:1rem; margin-top:10px; line-height:1.4; color:var(--text-primary);">
                 ${esc(t.what)}
               </div>
 
               <div class="t-steps-box">
                 <div class="t-steps-head">
                   <span>Конкретні кроки</span>
-                  <span style="font-family:'JetBrains Mono',monospace; color:var(--cyan);">${doneSteps}/${steps.length}</span>
+                  <span style="color:var(--accent-ice);">${doneSteps}/${steps.length}</span>
                 </div>
 
                 ${steps.length ? `
@@ -2729,16 +2690,16 @@
 
                 <form class="t-add-step-form" onsubmit="addTransformStep(event, ${t.id})">
                   <input type="text" id="step-inp-${t.id}" placeholder="+ Додати конкретний крок..." />
-                  <button type="submit" class="t-add-step-btn" title="Додати крок">+</button>
+                  <button type="submit" class="btn btn-ghost btn-sm" title="Додати крок">+</button>
                 </form>
               </div>
             </div>
 
-            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(148,197,255,0.09);">
+            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid var(--border-hairline);">
               <div class="c-select" id="${selId}">
                 <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('${selId}', event)">
                   <span>${currentOpt.label}</span>
-                  <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  <svg class="c-select-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
                 <div class="c-select-menu">
                   ${statusOptions.map(opt => `
@@ -2798,7 +2759,7 @@
       const dayPct = Math.round(((now.getHours() * 60 + now.getMinutes()) / 1440) * 100);
 
       document.getElementById('weekTasksNum').textContent = weekDone.length;
-      document.getElementById('weekTasksSub').textContent = `Сьогодні закрито: ${todayDone} • За весь час: ${totalDone} • День пройшов на ${dayPct}%`;
+      document.getElementById('weekTasksSub').textContent = `Сьогодні закрито: ${todayDone}  •  За весь час: ${totalDone}  •  День пройшов на ${dayPct}%`;
 
       const dayCounts = week.map(d => ({
         ...d,
@@ -2807,7 +2768,7 @@
       const maxCnt = Math.max(1, ...dayCounts.map(x => x.cnt));
 
       document.getElementById('weekChartBars').innerHTML = dayCounts.map(d => {
-        const h = d.cnt === 0 ? 10 : Math.max(20, Math.round((d.cnt / maxCnt) * 100));
+        const h = d.cnt === 0 ? 8 : Math.max(20, Math.round((d.cnt / maxCnt) * 100));
         return `
           <div class="w-col ${d.isToday ? 'today' : ''}" title="${d.label}: ${d.cnt}">
             <div class="w-track"><div class="w-fill" style="height:${h}%; opacity:${d.cnt === 0 ? '0.25' : '1'};"></div></div>
@@ -2839,7 +2800,7 @@
         const nextHabit = state.habits.find(h => !h.completedDates.includes(today));
         document.getElementById('pulseHabitsMain').textContent = nextHabit
           ? `Далі: ${nextHabit.name}`
-          : 'Усі звички на сьогодні виконано!';
+          : 'Усі звички на сьогодні виконано';
         document.getElementById('pulseHabitsSub').textContent = `Виконано сьогодні: ${habitsDoneToday} із ${state.habits.length}`;
       } else {
         document.getElementById('pulseHabitsMain').textContent = 'Ще не додано звичок';
@@ -2867,12 +2828,12 @@
       document.getElementById('generalPill').textContent = `${generalAll.filter(t => t.done).length}/${generalAll.length}`;
       document.getElementById('generalList').innerHTML = generalAll.length
         ? generalAll.map(renderTaskHTML).join('')
-        : `<div class="empty-state"><strong>Довгострокових задач поки немає</strong>Додай важливі цілі та задачі на майбутнє</div>`;
+        : `<div class="empty-state"><strong>Довгострокових задач поки немає</strong>Додай важливі цілі на майбутнє</div>`;
     }
 
     function renderTaskHTML(t) {
       return `
-        <div class="task-item ${t.done ? 'done' : ''}">
+        <div class="task-row ${t.done ? 'done' : ''}">
           <div class="task-click" onclick="toggleTask(${t.id})">
             <div class="check-box">${t.done ? '✓' : ''}</div>
             <span class="task-label">${esc(t.text)}</span>
@@ -2882,7 +2843,7 @@
       `;
     }
 
-    // ==================== 3. КАЛЕНДАР (CUSTOM GLASS TIME DROPDOWNS) ====================
+    // ==================== 3. КАЛЕНДАР ====================
     function initCustomTimeSelectors() {
       const hMenu = document.getElementById('hourSelectMenu');
       const mMenu = document.getElementById('minSelectMenu');
@@ -2918,11 +2879,8 @@
     function selectCustomHour(val, e) {
       if (e) e.stopPropagation();
       selectedEventHour = val;
-      if (val && !selectedEventMin) {
-        selectedEventMin = '00';
-      } else if (!val) {
-        selectedEventMin = '';
-      }
+      if (val && !selectedEventMin) selectedEventMin = '00';
+      else if (!val) selectedEventMin = '';
       selectedEventTime = (selectedEventHour && selectedEventMin) ? `${selectedEventHour}:${selectedEventMin}` : '';
       document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.t === selectedEventTime);
@@ -2934,11 +2892,8 @@
     function selectCustomMin(val, e) {
       if (e) e.stopPropagation();
       selectedEventMin = val;
-      if (val && !selectedEventHour) {
-        selectedEventHour = '12';
-      } else if (!val) {
-        selectedEventHour = '';
-      }
+      if (val && !selectedEventHour) selectedEventHour = '12';
+      else if (!val) selectedEventHour = '';
       selectedEventTime = (selectedEventHour && selectedEventMin) ? `${selectedEventHour}:${selectedEventMin}` : '';
       document.querySelectorAll('#quickTimeChips .q-time-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.t === selectedEventTime);
@@ -3085,7 +3040,7 @@
 
       document.getElementById('calendarGrid').innerHTML = cellsHtml;
 
-      document.getElementById('selectedDateHeading').textContent = `📌 ${formatHumanDate(selectedCalDate)}`;
+      document.getElementById('selectedDateHeading').textContent = formatHumanDate(selectedCalDate);
       const selEvents = state.events
         .filter(ev => ev.date === selectedCalDate)
         .sort((a, b) => {
@@ -3097,21 +3052,21 @@
       document.getElementById('selectedDateCount').textContent = selEvents.length;
 
       const prioLabels = {
-        high: '🔴 Дуже важливо',
-        medium: '🟡 Важливо',
-        low: '🔵 Звичайне'
+        high: 'Дуже важливо',
+        medium: 'Важливо',
+        low: 'Звичайне'
       };
 
       const selListEl = document.getElementById('selectedDateEventsList');
       if (!selEvents.length) {
-        selListEl.innerHTML = `<div class="empty-state" style="padding:20px 12px;">На цю дату поки нічого не записано</div>`;
+        selListEl.innerHTML = `<div class="empty-state" style="padding:18px 10px;">На цю дату поки нічого не записано</div>`;
       } else {
         selListEl.innerHTML = selEvents.map(ev => `
           <div class="event-card prio-${ev.priority} ${ev.done ? 'done' : ''}">
             <div class="task-click" onclick="toggleEventDone(${ev.id})">
               <div class="check-box">${ev.done ? '✓' : ''}</div>
               <div>
-                <div class="task-label" style="font-weight:600;">${ev.time ? `<span style="color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.8rem;">${esc(ev.time)}</span> • ` : ''}${esc(ev.title)}</div>
+                <div class="task-label" style="font-weight:500;">${ev.time ? `<span style="color:var(--accent-ice); font-family:'JetBrains Mono',monospace; font-size:0.78rem;">${esc(ev.time)}</span> · ` : ''}${esc(ev.title)}</div>
                 <span class="event-badge ${ev.priority}" style="margin-top:4px;">${prioLabels[ev.priority]}</span>
               </div>
             </div>
@@ -3127,15 +3082,15 @@
 
       const upEl = document.getElementById('upcomingEventsList');
       if (!upcoming.length) {
-        upEl.innerHTML = `<div class="empty-state" style="padding:18px 12px;">Немає запланованих подій попереду</div>`;
+        upEl.innerHTML = `<div class="empty-state" style="padding:16px 10px;">Немає запланованих подій попереду</div>`;
       } else {
         upEl.innerHTML = upcoming.map(ev => `
           <div class="event-card prio-${ev.priority}" style="cursor:pointer;" onclick="selectCalDate('${ev.date}')">
             <div>
-              <div style="font-size:0.75rem; color:var(--cyan); font-family:'JetBrains Mono',monospace;">
-                ${formatHumanDate(ev.date)}${ev.time ? ` • ${esc(ev.time)}` : ''}
+              <div style="font-size:0.73rem; color:var(--accent-ice); font-family:'JetBrains Mono',monospace;">
+                ${formatHumanDate(ev.date)}${ev.time ? ` · ${esc(ev.time)}` : ''}
               </div>
-              <div style="font-weight:600; font-size:0.9rem; margin-top:2px;">${esc(ev.title)}</div>
+              <div style="font-weight:500; font-size:0.88rem; margin-top:2px;">${esc(ev.title)}</div>
             </div>
             <span class="event-badge ${ev.priority}">${prioLabels[ev.priority]}</span>
           </div>
@@ -3156,7 +3111,7 @@
       });
       input.value = '';
       save();
-      notify('Звичку додано на кожен день');
+      notify('Звичку додано');
     }
 
     function toggleHabit(id) {
@@ -3217,14 +3172,14 @@
             <div class="habit-left">
               <button class="habit-btn ${done ? 'checked' : ''}" onclick="toggleHabit(${h.id})">${done ? '✓' : ''}</button>
               <div>
-                <div style="font-weight:600; font-size:0.97rem;">${esc(h.name)}</div>
-                <div style="font-size:0.78rem; color:var(--text-soft); margin-top:2px;">
-                  <span style="color:${streak > 0 ? '#fbbf24' : 'inherit'}; font-weight:600;">🔥 Серія: ${streak} дн.</span>
-                  • ${done ? 'Виконано сьогодні' : 'Очікує сьогодні'}
+                <div style="font-weight:600; font-size:0.93rem;">${esc(h.name)}</div>
+                <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px; font-family:'JetBrains Mono',monospace;">
+                  <span style="color:${streak > 0 ? '#fbbf24' : 'inherit'};">Серія: ${streak} дн.</span>
+                  · ${done ? 'Виконано' : 'Очікує'}
                 </div>
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <div class="week-strip">
                 ${last7.map(d => {
                   const ok = h.completedDates.includes(d.dateStr);
@@ -3240,9 +3195,9 @@
 
     // ==================== 5. КНИГИ ====================
     const BOOK_STATUS_LABELS = {
-      reading: '📖 Читаю зараз',
-      want: '🔖 Хочу прочитати',
-      done: '✅ Прочитав'
+      reading: 'Читаю зараз',
+      want: 'Хочу прочитати',
+      done: 'Прочитав'
     };
 
     function setModalBookStatus(val, e) {
@@ -3261,7 +3216,7 @@
       if (id) {
         const b = state.books.find(x => x.id === id);
         if (!b) return;
-        heading.textContent = '✏️ Редагувати книгу';
+        heading.textContent = 'Редагувати книгу';
         document.getElementById('editBookId').value = b.id;
         document.getElementById('bookTitle').value = b.title;
         document.getElementById('bookAuthor').value = b.author || '';
@@ -3270,7 +3225,7 @@
         document.getElementById('bookTotalPage').value = b.totalPages || '';
         document.getElementById('bookNote').value = b.note || '';
       } else {
-        heading.textContent = '📖 Додати книгу';
+        heading.textContent = 'Додати книгу';
         document.getElementById('editBookId').value = '';
         document.getElementById('bookTitle').value = '';
         document.getElementById('bookAuthor').value = '';
@@ -3364,15 +3319,15 @@
       }
 
       const badges = {
-        reading: '<span class="book-tag tag-reading">📖 Читаю зараз</span>',
-        want: '<span class="book-tag tag-want">🔖 Хочу прочитати</span>',
-        done: '<span class="book-tag tag-done">✅ Прочитав</span>'
+        reading: '<span class="book-tag tag-reading">Читаю зараз</span>',
+        want: '<span class="book-tag tag-want">Хочу прочитати</span>',
+        done: '<span class="book-tag tag-done">Прочитав</span>'
       };
 
       const bookOpts = [
-        { val: 'reading', label: '📖 Читаю зараз' },
-        { val: 'want', label: '🔖 Хочу прочитати' },
-        { val: 'done', label: '✅ Прочитав' }
+        { val: 'reading', label: 'Читаю зараз' },
+        { val: 'want', label: 'Хочу прочитати' },
+        { val: 'done', label: 'Прочитав' }
       ];
 
       container.innerHTML = `<div class="books-grid">${list.map(b => {
@@ -3381,12 +3336,12 @@
           const pct = Math.min(100, Math.round(((b.currentPage || 0) / b.totalPages) * 100));
           progHtml = `
             <div style="margin-top:10px;">
-              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-soft); margin-bottom:5px; font-family:'JetBrains Mono',monospace;">
+              <div style="display:flex; justify-content:space-between; font-size:0.73rem; color:var(--text-secondary); margin-bottom:5px; font-family:'JetBrains Mono',monospace;">
                 <span>${b.currentPage || 0} / ${b.totalPages} стор. (${pct}%)</span>
-                <button class="btn btn-ghost btn-sm" style="padding:2px 8px; font-size:0.7rem;" onclick="bumpPages(${b.id}, 10)">+10 стор.</button>
+                <button class="btn btn-ghost btn-sm" style="padding:2px 7px; font-size:0.69rem;" onclick="bumpPages(${b.id}, 10)">+10 стор.</button>
               </div>
-              <div style="width:100%; height:6px; background:rgba(30,58,138,0.35); border-radius:999px; overflow:hidden;">
-                <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,var(--blue-bright),var(--cyan)); border-radius:999px;"></div>
+              <div style="width:100%; height:4px; background:var(--bg-elevated); border-radius:2px; overflow:hidden;">
+                <div style="width:${pct}%; height:100%; background:var(--accent);"></div>
               </div>
             </div>
           `;
@@ -3399,16 +3354,16 @@
           <div class="book-item">
             <div>
               ${badges[b.status] || ''}
-              <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.02rem; margin-top:8px;">${esc(b.title)}</div>
-              ${b.author ? `<div style="font-size:0.82rem; color:var(--text-soft); margin-top:2px;">${esc(b.author)}</div>` : ''}
+              <div style="font-weight:600; font-size:0.98rem; margin-top:8px;">${esc(b.title)}</div>
+              ${b.author ? `<div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">${esc(b.author)}</div>` : ''}
               ${progHtml}
-              ${b.note ? `<div style="margin-top:10px; font-size:0.81rem; color:var(--text-soft); background:rgba(6,12,26,0.78); padding:8px 10px; border-radius:9px; border-left:2px solid var(--cyan); white-space:pre-line;">${esc(b.note)}</div>` : ''}
+              ${b.note ? `<div style="margin-top:10px; font-size:0.8rem; color:var(--text-secondary); background:var(--bg-surface); padding:8px 10px; border-radius:6px; border-left:2px solid var(--accent); white-space:pre-line;">${esc(b.note)}</div>` : ''}
             </div>
-            <div style="display:flex; gap:8px; align-items:center; padding-top:10px; border-top:1px solid rgba(148,197,255,0.09);">
+            <div style="display:flex; gap:6px; align-items:center; padding-top:10px; border-top:1px solid var(--border-hairline);">
               <div class="c-select" id="${bSelId}">
                 <button type="button" class="c-select-trigger" onclick="toggleCustomSelect('${bSelId}', event)">
                   <span>${curLabel}</span>
-                  <svg class="c-select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  <svg class="c-select-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
                 <div class="c-select-menu">
                   ${bookOpts.map(opt => `
@@ -3480,7 +3435,7 @@
       const filterBar = document.getElementById('journalFilterChips');
       filterBar.innerHTML = `
         <button class="chip ${journalFilter === 'all' ? 'active' : ''}" onclick="setJournalFilter('all')">Усі</button>
-        <button class="chip ${journalFilter === 'pinned' ? 'active' : ''}" onclick="setJournalFilter('pinned')">📌 Закріплені</button>
+        <button class="chip ${journalFilter === 'pinned' ? 'active' : ''}" onclick="setJournalFilter('pinned')">Закріплені</button>
         ${state.customTags.map(tag => `
           <button class="chip ${journalFilter === tag ? 'active' : ''}" onclick="setJournalFilter('${esc(tag)}')">${esc(tag)}</button>
         `).join('')}
@@ -3495,7 +3450,7 @@
 
     function resetJournalForm() {
       document.getElementById('editJournalId').value = '';
-      document.getElementById('journalFormHeading').textContent = '✍️ Новий запис';
+      document.getElementById('journalFormHeading').textContent = 'Новий запис';
       document.getElementById('saveJournalBtn').textContent = 'Зберегти в щоденник';
       document.getElementById('cancelEditJournalBtn').style.display = 'none';
       document.getElementById('journalTitle').value = '';
@@ -3509,13 +3464,13 @@
       const entry = state.journal.find(x => x.id === id);
       if (!entry) return;
       document.getElementById('editJournalId').value = entry.id;
-      document.getElementById('journalFormHeading').textContent = '✏️ Редагування запису';
+      document.getElementById('journalFormHeading').textContent = 'Редагування запису';
       document.getElementById('saveJournalBtn').textContent = 'Оновити запис';
       document.getElementById('cancelEditJournalBtn').style.display = 'inline-flex';
       document.getElementById('journalTitle').value = entry.title || '';
       document.getElementById('journalBody').value = entry.text || '';
 
-      selectedVibe = entry.vibe || '⚡ На підйомі';
+      selectedVibe = entry.vibe || 'На підйомі';
       document.querySelectorAll('#vibeSelector .vibe-chip').forEach(c => {
         c.classList.toggle('active', c.dataset.vibe === selectedVibe);
       });
@@ -3556,9 +3511,9 @@
           vibe: selectedVibe,
           tags: tagsArr,
           pinned: false,
-          dateLabel: `${dateStr} • ${time}`
+          dateLabel: `${dateStr} · ${time}`
         });
-        notify('Запис збережено назавжди');
+        notify('Запис збережено');
       }
 
       resetJournalForm();
@@ -3625,7 +3580,7 @@
 
       const stripEl = document.getElementById('archiveDatesStrip');
       if (!uniqueDates.length) {
-        stripEl.innerHTML = `<span style="font-size:0.78rem; color:var(--text-muted);">Тут з'являться дати твоїх записів (Сьогодні, Вчора та інші дні)</span>`;
+        stripEl.innerHTML = `<span style="font-size:0.76rem; color:var(--text-muted);">Тут з'являться дати твоїх записів</span>`;
       } else {
         stripEl.innerHTML = `
           <button type="button" class="date-pill-btn ${journalDateFilter === 'all' ? 'active' : ''}" onclick="setJournalDateFilter('all')">
@@ -3673,16 +3628,16 @@
           <div class="entry-card ${entry.pinned ? 'is-pinned' : ''}">
             <div class="entry-top">
               <div class="entry-date">
-                ${entry.pinned ? '📌 ' : ''}${esc(entry.dateLabel)} ${entry.vibe ? `• <span style="color:var(--text-soft);">${esc(entry.vibe)}</span>` : ''}
+                ${entry.pinned ? '[PIN] ' : ''}${esc(entry.dateLabel)} ${entry.vibe ? `· <span style="color:var(--text-secondary);">${esc(entry.vibe)}</span>` : ''}
               </div>
-              <div style="display:flex; gap:6px;">
-                <button class="icon-action ${entry.pinned ? 'pinned' : ''}" style="width:28px; height:28px;" onclick="togglePinJournal(${entry.id})" title="Закріпити зверху">📌</button>
-                <button class="icon-action" style="width:28px; height:28px;" onclick="editJournalEntry(${entry.id})" title="Редагувати">✎</button>
-                <button class="icon-action del" style="width:28px; height:28px;" onclick="deleteJournal(${entry.id})" title="Видалити">✕</button>
+              <div style="display:flex; gap:5px;">
+                <button class="icon-action ${entry.pinned ? 'pinned' : ''}" style="width:26px; height:26px;" onclick="togglePinJournal(${entry.id})" title="Закріпити">★</button>
+                <button class="icon-action" style="width:26px; height:26px;" onclick="editJournalEntry(${entry.id})" title="Редагувати">✎</button>
+                <button class="icon-action del" style="width:26px; height:26px;" onclick="deleteJournal(${entry.id})" title="Видалити">✕</button>
               </div>
             </div>
-            ${entry.title ? `<div style="font-weight:700; font-size:0.98rem; margin-bottom:6px;">${esc(entry.title)}</div>` : ''}
-            <div style="font-size:0.9rem; color:var(--text-soft); white-space:pre-line; line-height:1.6;">${esc(entry.text)}</div>
+            ${entry.title ? `<div style="font-weight:600; font-size:0.95rem; margin-bottom:5px;">${esc(entry.title)}</div>` : ''}
+            <div style="font-size:0.87rem; color:var(--text-secondary); white-space:pre-line; line-height:1.6;">${esc(entry.text)}</div>
             ${tags.length ? `<div class="entry-tags">${tags.map(t => `<span class="entry-tag">${esc(t)}</span>`).join('')}</div>` : ''}
           </div>
         `;
@@ -3695,7 +3650,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `cosmos-backup-${getTodayStr()}.json`;
+      a.download = `personal-os-backup-${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       notify('Копію завантажено');
@@ -3728,11 +3683,15 @@
     }
 
     function renderAll() {
-      document.getElementById('todayHeaderLabel').textContent = new Date().toLocaleDateString('uk-UA', {
+      const dateText = new Date().toLocaleDateString('uk-UA', {
         weekday: 'long',
         day: 'numeric',
         month: 'long'
       });
+      document.getElementById('todayHeaderLabel').textContent = dateText;
+      const mDate = document.getElementById('mobileDateLabel');
+      if (mDate) mDate.textContent = dateText;
+
       renderTransformations();
       renderHome();
       renderCalendar();
@@ -3740,322 +3699,6 @@
       renderBooks();
       renderJournal();
     }
-
-    // ==================== SHARED POINTER STATE ====================
-    const pointer = {
-      x: -500,
-      y: -500,
-      lensX: -500,
-      lensY: -500,
-      active: false
-    };
-
-    (function initTransparentGlassCursor() {
-      const lens = document.getElementById('cursorLens');
-      if (!lens || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-
-      const interactiveSelector = 'button, a, input, textarea, label, .task-click, .pulse-card, .cal-cell, .vibe-chip, .chip, .date-pill-btn, .nav-tab, .t-step-click, .c-select-trigger, .c-select-opt';
-
-      window.addEventListener('mousemove', (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        if (!pointer.active) {
-          pointer.lensX = e.clientX;
-          pointer.lensY = e.clientY;
-          pointer.active = true;
-          lens.classList.add('visible');
-        }
-
-        document.querySelectorAll('.card').forEach(card => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-        });
-      }, { passive: true });
-
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          lens.classList.add('is-hover');
-        } else {
-          lens.classList.remove('is-hover');
-        }
-      }, { passive: true });
-
-      window.addEventListener('mousedown', () => lens.classList.add('is-down'), { passive: true });
-      window.addEventListener('mouseup', () => lens.classList.remove('is-down'), { passive: true });
-
-      document.addEventListener('mouseleave', () => {
-        pointer.active = false;
-        lens.classList.remove('visible');
-      });
-
-      function tickLens() {
-        if (pointer.active) {
-          pointer.lensX += (pointer.x - pointer.lensX) * 0.28;
-          pointer.lensY += (pointer.y - pointer.lensY) * 0.28;
-          lens.style.transform = `translate3d(${pointer.lensX.toFixed(1)}px, ${pointer.lensY.toFixed(1)}px, 0)`;
-        }
-        requestAnimationFrame(tickLens);
-      }
-
-      requestAnimationFrame(tickLens);
-    })();
-
-    // ==================== REALISTIC ASTROPHOTOGRAPHY SKY RENDERER ====================
-    (function initAstrophotographySky() {
-      const canvas = document.getElementById('starfieldCanvas');
-      const ctx = canvas.getContext('2d');
-      let w = 0;
-      let h = 0;
-      let dpr = 1;
-
-      const skyBuffer = document.createElement('canvas');
-      const bCtx = skyBuffer.getContext('2d');
-
-      let twinkleStars = [];
-      let meteor = null;
-      let nextMeteorTime = performance.now() + 5000;
-
-      function fract(x) { return x - Math.floor(x); }
-      function hash(n) { return fract(Math.sin(n) * 43758.5453123); }
-
-      function gauss(seed) {
-        const u1 = Math.max(1e-6, hash(seed));
-        const u2 = hash(seed + 19.37);
-        return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
-      }
-
-      function buildAstrophotographyBuffer() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        canvas.style.width = w + 'px';
-        canvas.style.height = h + 'px';
-
-        skyBuffer.width = w * dpr;
-        skyBuffer.height = h * dpr;
-
-        bCtx.save();
-        bCtx.scale(dpr, dpr);
-
-        const baseGrad = bCtx.createLinearGradient(0, 0, w, h);
-        baseGrad.addColorStop(0, '#010204');
-        baseGrad.addColorStop(0.5, '#02040a');
-        baseGrad.addColorStop(1, '#010205');
-        bCtx.fillStyle = baseGrad;
-        bCtx.fillRect(0, 0, w, h);
-
-        const cloudClusters = [
-          { t: 0.18, off: -0.02, rx: 0.28, ry: 0.12, c: 'rgba(18, 52, 98, 0.16)' },
-          { t: 0.34, off: 0.03,  rx: 0.34, ry: 0.15, c: 'rgba(26, 76, 138, 0.18)' },
-          { t: 0.48, off: -0.01, rx: 0.36, ry: 0.16, c: 'rgba(34, 98, 168, 0.17)' },
-          { t: 0.62, off: 0.02,  rx: 0.32, ry: 0.14, c: 'rgba(24, 68, 128, 0.16)' },
-          { t: 0.78, off: -0.03, rx: 0.28, ry: 0.12, c: 'rgba(16, 48, 92, 0.14)' },
-          { t: 0.45, off: 0.01,  rx: 0.22, ry: 0.09, c: 'rgba(56, 132, 212, 0.09)' }
-        ];
-
-        cloudClusters.forEach(cl => {
-          const cx = w * (0.08 + cl.t * 0.84) + w * cl.off;
-          const cy = h * (0.90 - cl.t * 0.80) + h * cl.off;
-          const rad = Math.max(w, h) * cl.rx;
-
-          bCtx.save();
-          bCtx.translate(cx, cy);
-          bCtx.rotate(-0.56);
-          bCtx.scale(1, cl.ry / cl.rx);
-          const g = bCtx.createRadialGradient(0, 0, 0, 0, 0, rad);
-          g.addColorStop(0, cl.c);
-          g.addColorStop(0.55, cl.c.replace(/0\.\d+\)/, '0.06)'));
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          bCtx.fillStyle = g;
-          bCtx.beginPath();
-          bCtx.arc(0, 0, rad, 0, Math.PI * 2);
-          bCtx.fill();
-          bCtx.restore();
-        });
-
-        for (let i = 0; i < 9; i++) {
-          const t = 0.22 + (i / 8) * 0.56;
-          const cx = w * (0.08 + t * 0.84) + (hash(i * 3.1) - 0.5) * 40;
-          const cy = h * (0.90 - t * 0.80) + (hash(i * 5.7) - 0.5) * 35;
-          const r = 55 + hash(i * 8.3) * 65;
-
-          bCtx.save();
-          bCtx.translate(cx, cy);
-          bCtx.rotate(-0.56);
-          bCtx.scale(1.8, 0.45);
-          const dg = bCtx.createRadialGradient(0, 0, 0, 0, 0, r);
-          dg.addColorStop(0, 'rgba(1, 2, 4, 0.46)');
-          dg.addColorStop(1, 'rgba(1, 2, 4, 0)');
-          bCtx.fillStyle = dg;
-          bCtx.beginPath();
-          bCtx.arc(0, 0, r, 0, Math.PI * 2);
-          bCtx.fill();
-          bCtx.restore();
-        }
-
-        const starPalette = [
-          '#ffffff', '#f8fafc', '#e2e8f0', '#bae6fd', '#93c5fd', '#dbeafe', '#fef3c7'
-        ];
-
-        const areaScale = Math.min(1.6, Math.max(0.65, (w * h) / (1440 * 900)));
-        const mwCount = Math.floor(2400 * areaScale);
-
-        for (let i = 0; i < mwCount; i++) {
-          const t = hash(i * 1.37 + 2.1);
-          const spread = gauss(i * 4.19 + 7.3) * 0.085;
-          const perpX = -0.62;
-          const perpY = -0.78;
-
-          const x = (0.05 + t * 0.90 + spread * perpX) * w;
-          const y = (0.94 - t * 0.88 + spread * perpY) * h;
-
-          if (x < 0 || x > w || y < 0 || y > h) continue;
-
-          const mag = hash(i * 9.73 + 1.1);
-          const size = mag < 0.82 ? 0.55 : (mag < 0.96 ? 0.85 : 1.15);
-          const alpha = 0.16 + Math.pow(mag, 1.8) * 0.72;
-          const col = starPalette[Math.floor(hash(i * 13.1) * starPalette.length)];
-
-          bCtx.globalAlpha = alpha;
-          bCtx.fillStyle = col;
-          if (size <= 0.85) {
-            bCtx.fillRect(x, y, size, size);
-          } else {
-            bCtx.beginPath();
-            bCtx.arc(x, y, size * 0.65, 0, Math.PI * 2);
-            bCtx.fill();
-          }
-        }
-
-        const fieldCount = Math.floor(950 * areaScale);
-        for (let i = 0; i < fieldCount; i++) {
-          const x = hash(i * 2.91 + 41.2) * w;
-          const y = hash(i * 6.47 + 17.8) * h;
-          const mag = hash(i * 11.13 + 3.4);
-
-          const size = mag < 0.78 ? 0.6 : (mag < 0.95 ? 0.95 : 1.35);
-          const alpha = 0.22 + Math.pow(mag, 1.6) * 0.75;
-          const col = starPalette[Math.floor(hash(i * 15.7) * starPalette.length)];
-
-          bCtx.globalAlpha = alpha;
-          bCtx.fillStyle = col;
-          if (size <= 0.95) {
-            bCtx.fillRect(x, y, size, size);
-          } else {
-            bCtx.beginPath();
-            bCtx.arc(x, y, size * 0.68, 0, Math.PI * 2);
-            bCtx.fill();
-          }
-        }
-
-        bCtx.restore();
-
-        twinkleStars = [];
-        const twCount = Math.floor(150 * areaScale);
-        for (let i = 0; i < twCount; i++) {
-          const inBand = i % 2 === 0;
-          let x, y;
-          if (inBand) {
-            const t = hash(i * 7.1 + 99);
-            const sp = gauss(i * 3.3 + 55) * 0.08;
-            x = (0.08 + t * 0.84 - sp * 0.62) * w;
-            y = (0.90 - t * 0.80 - sp * 0.78) * h;
-          } else {
-            x = hash(i * 8.3 + 12) * w;
-            y = hash(i * 4.7 + 34) * h;
-          }
-          twinkleStars.push({
-            x,
-            y,
-            r: 0.7 + hash(i * 5.9) * 0.65,
-            speed: 0.015 + hash(i * 2.3) * 0.025,
-            phase: hash(i * 9.4) * Math.PI * 2,
-            color: i % 3 === 0 ? '#bae6fd' : '#ffffff'
-          });
-        }
-      }
-
-      buildAstrophotographyBuffer();
-      window.addEventListener('resize', buildAstrophotographyBuffer);
-
-      function renderSky(now) {
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.drawImage(skyBuffer, 0, 0);
-        ctx.scale(dpr, dpr);
-
-        for (let i = 0; i < twinkleStars.length; i++) {
-          const s = twinkleStars[i];
-          s.phase += s.speed;
-          const glow = 0.5 + 0.5 * Math.sin(s.phase);
-
-          let lensBoost = 0;
-          if (pointer.active) {
-            const dist = Math.hypot(pointer.lensX - s.x, pointer.lensY - s.y);
-            if (dist < 65) {
-              lensBoost = (1 - dist / 65) * 0.22;
-            }
-          }
-
-          const finalAlpha = Math.min(1, Math.max(0, (glow - 0.35) * 0.85) + lensBoost);
-          if (finalAlpha > 0.04) {
-            ctx.globalAlpha = finalAlpha;
-            ctx.fillStyle = s.color;
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r + lensBoost * 0.3, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        if (!meteor && now > nextMeteorTime) {
-          meteor = {
-            x: w * (0.2 + Math.random() * 0.55),
-            y: h * (0.12 + Math.random() * 0.35),
-            vx: 5.5 + Math.random() * 2.5,
-            vy: -3.8 - Math.random() * 1.8,
-            life: 0,
-            maxLife: 28
-          };
-        }
-
-        if (meteor) {
-          meteor.x += meteor.vx;
-          meteor.y += meteor.vy;
-          meteor.life++;
-          const progress = meteor.life / meteor.maxLife;
-          const alpha = Math.sin(progress * Math.PI) * 0.65;
-
-          const tailX = meteor.x - meteor.vx * 9;
-          const tailY = meteor.y - meteor.vy * 9;
-
-          const grad = ctx.createLinearGradient(tailX, tailY, meteor.x, meteor.y);
-          grad.addColorStop(0, 'rgba(186, 230, 253, 0)');
-          grad.addColorStop(1, `rgba(224, 242, 254, ${alpha})`);
-
-          ctx.globalAlpha = 1;
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(tailX, tailY);
-          ctx.lineTo(meteor.x, meteor.y);
-          ctx.stroke();
-
-          if (meteor.life >= meteor.maxLife) {
-            meteor = null;
-            nextMeteorTime = now + 14000 + Math.random() * 12000;
-          }
-        }
-
-        ctx.restore();
-        requestAnimationFrame(renderSky);
-      }
-
-      requestAnimationFrame(renderSky);
-    })();
 
     initCustomTimeSelectors();
     renderAll();
