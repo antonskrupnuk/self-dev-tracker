@@ -1,56 +1,39 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="dark">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Шлях Розвитку — Трекер саморозвитку</title>
+  <meta name="theme-color" content="#02050e" />
+  <title>ABYSS // Особистий трекер</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --surface-2: #1b2438;
-      --surface-hover: #222d46;
-      --border: rgba(148, 163, 184, 0.14);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --purple: #a855f7;
+      --bg-void: #02050e;
+      --bg-deep: #050b1c;
+      --surface: rgba(8, 16, 38, 0.68);
+      --surface-solid: #081026;
+      --surface-elevated: rgba(13, 25, 58, 0.75);
+      --border: rgba(56, 189, 248, 0.13);
+      --border-strong: rgba(59, 130, 246, 0.35);
+      --text: #f0f6ff;
+      --text-secondary: #8ea4c8;
+      --text-muted: #52678c;
+      --blue-core: #2563eb;
+      --blue-bright: #3b82f6;
+      --cyan-glow: #38bdf8;
+      --indigo-deep: #1e3a8a;
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-bg: rgba(16, 185, 129, 0.14);
       --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-bg: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
-
-    [data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-hover: #eef2ff;
-      --border: rgba(15, 23, 42, 0.1);
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: rgba(79, 70, 229, 0.1);
-      --purple: #9333ea;
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
     }
 
     * {
@@ -59,43 +42,173 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg-void);
       color: var(--text);
-      line-height: 1.5;
       min-height: 100vh;
-      transition: background 0.25s ease, color 0.25s ease;
-      padding-bottom: 48px;
+      overflow-x: hidden;
+      line-height: 1.5;
+      padding-bottom: 115px;
+      selection-background-color: var(--blue-core);
     }
 
-    .container {
-      max-width: 1120px;
+    ::selection {
+      background: rgba(59, 130, 246, 0.4);
+      color: #fff;
+    }
+
+    /* Animated Deep Midnight Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(16, 42, 112, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(9, 28, 78, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(14, 52, 138, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #02050e 0%, #04091a 50%, #02040c 100%);
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.55;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, #1d4ed8, #091842);
+      top: -140px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, #0369a1, #071330);
+      bottom: 5%;
+      right: -120px;
+      animation-delay: -8s;
+      animation-duration: 28s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #1e40af, transparent);
+      top: 42%;
+      left: 35%;
+      animation-delay: -14s;
+      animation-duration: 25s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.08); }
+      100% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      pointer-events: none;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Custom Cursor Follower */
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(37, 99, 235, 0.04) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9997;
+      transition: opacity 0.3s ease;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9998;
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .cursor-ring.hovering {
+      width: 50px;
+      height: 50px;
+      border-color: var(--cyan-glow);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: var(--cyan-glow);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      box-shadow: 0 0 12px var(--cyan-glow), 0 0 24px var(--blue-bright);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .cursor-glow, .cursor-ring, .cursor-dot {
+        display: none !important;
+      }
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 24px 18px 0;
     }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(19, 26, 42, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-    }
-
-    [data-theme="light"] header {
-      background: rgba(255, 255, 255, 0.88);
-    }
-
-    .header-inner {
+    /* Minimal Top Bar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding: 12px 18px;
+      background: rgba(6, 13, 32, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
 
     .brand {
@@ -104,230 +217,223 @@
       gap: 12px;
     }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .xp-panel {
-      flex: 1;
-      min-width: 230px;
-      max-width: 400px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 14px;
-    }
-
-    .xp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .rank-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.75rem;
-    }
-
-    .xp-bar-bg {
-      width: 100%;
-      height: 7px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .xp-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--purple));
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .brand-mark {
+      width: 38px;
       height: 38px;
-      padding: 0 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-    }
-
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      margin: 22px 0;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .nav-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      background: var(--surface-2);
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-    }
-
-    /* Sections */
-    .section {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-sub {
-      font-size: 0.76rem;
-      color: var(--success);
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .stat-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      box-shadow: 0 0 22px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #fff;
     }
 
-    /* Cards & Layouts */
-    .grid-2 {
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-date {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-transform: capitalize;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Glass Cards with Interactive Spotlight */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(10, 20, 46, 0.76) 0%, rgba(4, 9, 22, 0.88) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+        0 20px 45px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.08),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.26);
+    }
+
+    /* Section Transitions */
+    .view-section {
+      display: none;
+      animation: viewReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Weekly Hero Counter Banner (Home) */
+    .weekly-hero {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, rgba(13, 30, 74, 0.82) 0%, rgba(5, 11, 28, 0.92) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.28);
     }
 
-    @media (max-width: 860px) {
-      .grid-2 {
+    @media (max-width: 740px) {
+      .weekly-hero {
         grid-template-columns: 1fr;
       }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-glow);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .card-header {
+    .hero-counter-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.85rem;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 20%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(59, 130, 246, 0.35);
+    }
+
+    .hero-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .week-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 82px;
+      padding: 12px 16px;
+      background: rgba(3, 7, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .week-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 26px;
+    }
+
+    .week-bar-track {
+      width: 10px;
+      height: 40px;
+      background: rgba(30, 58, 138, 0.25);
+      border-radius: 999px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .week-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, var(--cyan-glow), var(--blue-core));
+      border-radius: 999px;
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .week-bar-day {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .week-bar-col.today .week-bar-day {
+      color: var(--cyan-glow);
+    }
+
+    /* Two-column Task Grid */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 840px) {
+      .tasks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -336,63 +442,31 @@
       flex-wrap: wrap;
     }
 
-    .card-title {
-      font-size: 1.05rem;
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
       font-weight: 700;
       display: flex;
       align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
       gap: 8px;
-    }
-
-    /* Buttons & Inputs */
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.18s ease, transform 0.1s ease;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .btn-danger:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      border-radius: 8px;
+      margin-bottom: 16px;
     }
 
     input[type="text"],
@@ -400,118 +474,219 @@
     select,
     textarea {
       width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(3, 8, 22, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.16);
       color: var(--text);
-      padding: 10px 13px;
-      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
     }
 
     input:focus,
     select:focus,
     textarea:focus {
-      border-color: var(--accent);
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
     }
 
-    .inline-form {
+    .btn {
+      background: linear-gradient(135deg, var(--blue-core), var(--blue-bright));
+      color: #fff;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 8px 26px rgba(59, 130, 246, 0.48);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      background: rgba(13, 25, 58, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(20, 38, 86, 0.7);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      background: rgba(13, 25, 58, 0.5);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+      color: var(--text);
+      border-color: var(--cyan-glow);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .btn-icon.danger:hover {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--danger-bg);
+    }
+
+    /* Task Items */
+    .task-list {
       display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
-    /* To-Do List */
-    .todo-item {
+    .task-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .task-list::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.25);
+      border-radius: 999px;
+    }
+
+    .task-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
+      background: rgba(4, 10, 26, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.09);
+      border-radius: var(--radius-md);
       transition: all 0.2s ease;
     }
 
-    .todo-item.done {
-      opacity: 0.62;
+    .task-row:hover {
+      border-color: rgba(56, 189, 248, 0.25);
+      background: rgba(9, 19, 46, 0.8);
     }
 
-    .todo-left {
+    .task-row.completed {
+      opacity: 0.55;
+    }
+
+    .task-main {
       display: flex;
       align-items: center;
       gap: 12px;
       flex: 1;
       cursor: pointer;
+      min-width: 0;
     }
 
-    .checkbox-circle {
+    .custom-check {
       width: 22px;
       height: 22px;
       border-radius: 7px;
-      border: 2px solid var(--accent);
+      border: 1.8px solid rgba(96, 165, 250, 0.6);
+      background: rgba(3, 8, 22, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 13px;
       color: #fff;
-      transition: all 0.15s ease;
+      font-size: 12px;
+      transition: all 0.18s ease;
     }
 
-    .todo-item.done .checkbox-circle {
-      background: var(--success);
-      border-color: var(--success);
+    .task-row.completed .custom-check {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
     }
 
-    .todo-item.done .todo-text {
+    .task-text {
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .task-row.completed .task-text {
       text-decoration: line-through;
       color: var(--text-muted);
     }
 
-    .priority-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-
-    .prio-high { background: var(--danger-soft); color: var(--danger); }
-    .prio-med { background: var(--warning-soft); color: var(--warning); }
-    .prio-low { background: var(--success-soft); color: var(--success); }
-
-    /* Habits */
-    .habit-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+    /* Habits Section */
+    .habit-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      padding: 16px 18px;
+      background: rgba(4, 10, 26, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.12);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
       flex-wrap: wrap;
+      transition: all 0.2s ease;
     }
 
-    .habit-info {
+    .habit-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .habit-left {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 200px;
+      gap: 14px;
+      flex: 1;
+      min-width: 210px;
     }
 
-    .habit-check {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 2px solid var(--accent);
-      background: transparent;
+    .habit-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      background: rgba(3, 8, 22, 0.9);
       color: #fff;
       font-size: 16px;
       font-weight: 700;
@@ -519,820 +694,808 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
       flex-shrink: 0;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .habit-check.checked {
-      background: var(--success);
-      border-color: var(--success);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    .habit-toggle:hover {
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
     }
 
-    .habit-meta {
+    .habit-toggle.checked {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+    }
+
+    .habit-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .habit-streak {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 3px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
     }
 
-    .streak-pill {
-      color: var(--warning);
-      font-weight: 700;
+    .streak-hot {
+      color: #fbbf24;
+      font-weight: 600;
     }
 
-    .week-dots {
+    .habit-days {
       display: flex;
       gap: 6px;
       align-items: center;
     }
 
-    .day-dot {
-      width: 28px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .h-day {
+      width: 30px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(8, 16, 38, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.1);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-size: 0.66rem;
-      color: var(--text-muted);
       font-weight: 600;
+      color: var(--text-muted);
+      gap: 2px;
     }
 
-    .day-dot.active {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: var(--success);
+    .h-day.done {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34d399;
     }
 
-    .day-dot.today {
-      border-color: var(--accent);
+    .h-day.today {
+      border-color: var(--cyan-glow);
     }
 
-    /* Goals */
-    .goal-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .goal-top {
+    /* Books Section */
+    .filter-pills {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--surface);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
+    .filter-pill {
+      background: rgba(6, 13, 32, 0.75);
       border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
     }
 
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--success));
-      transition: width 0.35s ease;
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
     }
 
-    .subtask-list {
-      margin-top: 10px;
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.85), rgba(3, 105, 161, 0.85));
+      border-color: var(--cyan-glow);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .book-card {
+      background: rgba(4, 10, 26, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.13);
+      border-radius: var(--radius-lg);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      transition: all 0.22s ease;
     }
 
-    .subtask-row {
+    .book-card:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .book-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .badge-reading {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .badge-want {
+      background: rgba(129, 140, 248, 0.14);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.28);
+    }
+
+    .badge-done {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .book-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    .book-author {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .book-progress-wrap {
+      margin-top: 8px;
+    }
+
+    .book-progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .book-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(30, 58, 138, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .book-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-bright), var(--cyan-glow));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .book-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: rgba(8, 16, 38, 0.65);
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid var(--blue-bright);
+      white-space: pre-line;
+    }
+
+    .book-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(56, 189, 248, 0.08);
+    }
+
+    .book-status-select {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+      width: auto;
+      flex: 1;
+    }
+
+    /* Journal Section */
+    .journal-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .journal-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .journal-card {
+      background: rgba(4, 10, 26, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .journal-card:hover {
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .journal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--cyan-glow);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .journal-heading {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .journal-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    /* Floating Bottom Navigation Dock */
+    .bottom-dock-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .bottom-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px;
+      background: rgba(5, 11, 28, 0.84);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 24px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.75),
+        0 0 30px rgba(37, 99, 235, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .dock-item {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .subtask-row:hover {
-      background: var(--surface);
+    .dock-item svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
     }
 
-    .subtask-row.done span {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    /* Pomodoro */
-    .pomodoro-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 16px 0;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 24px;
-    }
-
-    .mode-btn {
-      padding: 8px 18px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.86rem;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--accent);
+    .dock-item:hover {
       color: #fff;
+      background: rgba(59, 130, 246, 0.12);
     }
 
-    .timer-ring-wrap {
-      position: relative;
-      width: 230px;
-      height: 230px;
-      margin-bottom: 24px;
+    .dock-item.active {
+      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+      box-shadow:
+        0 6px 20px rgba(37, 99, 235, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    .timer-ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 230px;
-      height: 230px;
+    @media (max-width: 540px) {
+      .bottom-dock {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 6px;
+      }
+      .dock-item {
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 6px;
+        font-size: 0.72rem;
+        border-radius: 16px;
+      }
     }
 
-    .ring-bg {
-      fill: none;
-      stroke: var(--surface-2);
-      stroke-width: 12;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 12;
-      stroke-linecap: round;
-      stroke-dasharray: 628;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 0.5s linear, stroke 0.3s ease;
-    }
-
-    .timer-display {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .timer-time {
-      font-size: 2.75rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-    }
-
-    .timer-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .timer-controls {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .timer-settings {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .timer-settings input {
-      width: 72px;
-      text-align: center;
-      padding: 6px 8px;
-    }
-
-    /* Journal */
-    .mood-picker {
-      display: flex;
-      gap: 10px;
-      margin: 10px 0 16px;
-      flex-wrap: wrap;
-    }
-
-    .mood-btn {
-      flex: 1;
-      min-width: 64px;
-      padding: 10px 8px;
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
-      text-align: center;
-      color: var(--text);
-      transition: all 0.18s ease;
-    }
-
-    .mood-btn span {
-      font-size: 1.5rem;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .mood-btn small {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .mood-btn.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .journal-entry {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .journal-entry-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* Modal */
-    .modal-backdrop {
+    /* Modals & Toasts */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 5, 14, 0.78);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 150;
     }
 
-    .modal-backdrop.open {
+    .modal-overlay.open {
       display: flex;
     }
 
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 460px;
+    .modal-box {
       width: 100%;
-      padding: 22px;
-      box-shadow: var(--shadow);
+      max-width: 460px;
+      background: linear-gradient(160deg, #0a1533 0%, #040919 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      animation: viewReveal 0.22s ease;
     }
 
-    .form-group {
+    .field-group {
       margin-bottom: 14px;
     }
 
-    .form-group label {
+    .field-group label {
       display: block;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       font-weight: 600;
+      color: var(--text-secondary);
       margin-bottom: 6px;
-      color: var(--text-muted);
     }
 
-    /* Toast */
-    .toast-container {
+    .empty-box {
+      text-align: center;
+      padding: 36px 16px;
+      border: 1px dashed rgba(56, 189, 248, 0.18);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .empty-box strong {
+      display: block;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .toast-stack {
       position: fixed;
-      bottom: 20px;
+      top: 20px;
       right: 20px;
-      z-index: 200;
+      z-index: 250;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .toast {
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      color: var(--text);
+    .toast-msg {
+      background: rgba(8, 18, 44, 0.94);
+      border: 1px solid var(--cyan-glow);
+      color: #fff;
       padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 0.86rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: var(--shadow);
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 26px 12px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.2);
+      animation: viewReveal 0.2s ease;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container header-inner">
+  <!-- Deep Midnight Background & Interactive Canvas -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Custom Cursor Elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <div class="app-shell">
+    <!-- Minimalist Top Header -->
+    <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">🚀</div>
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
         <div>
-          <h1>Шлях Розвитку</h1>
-          <span id="todayDateLabel">Твій персональний трекер прогресу</span>
+          <div class="brand-title">DEEP FOCUS // TRACKER</div>
+          <div class="brand-date" id="headerDate">Сьогодні</div>
         </div>
       </div>
 
-      <div class="xp-panel">
-        <div class="xp-top">
-          <span>Рівень <strong id="userLevel">1</strong> • <span class="rank-badge" id="userRank">Новачок</span></span>
-          <span id="xpText">0 / 100 XP</span>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openModal('backupModal')" title="Зберегти або відновити дані">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          Бекап
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. ГОЛОВНА -->
+    <section id="view-home" class="view-section active">
+      <!-- Weekly Counter Card -->
+      <div class="glass-card weekly-hero">
+        <div>
+          <div class="hero-eyebrow">⚡ Продуктивність тижня</div>
+          <div class="hero-counter-row">
+            <div class="hero-number" id="weeklyDoneCount">0</div>
+            <div class="hero-label">задач виконано за цей тиждень</div>
+          </div>
+          <div class="hero-sub" id="weeklySubStats">Сьогодні закрито: 0 • Всього закрито за весь час: 0</div>
         </div>
-        <div class="xp-bar-bg">
-          <div class="xp-bar-fill" id="xpBarFill"></div>
-        </div>
+
+        <div class="week-bars" id="weeklyBarsChart" title="Активність по днях тижня (Пн–Нд)"></div>
       </div>
 
-      <div class="header-actions">
-        <button class="icon-btn" onclick="openModal('backupModal')" title="Резервна копія даних">💾 Бекап</button>
-        <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Змінити тему">☀️</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">📊 Огляд</button>
-      <button class="tab-btn" data-tab="habits" onclick="switchTab('habits', this)">🔥 Звички та Задачі</button>
-      <button class="tab-btn" data-tab="goals" onclick="switchTab('goals', this)">🎯 Цілі</button>
-      <button class="tab-btn" data-tab="focus" onclick="switchTab('focus', this)">⏱️ Фокус-таймер</button>
-      <button class="tab-btn" data-tab="journal" onclick="switchTab('journal', this)">📓 Щоденник</button>
-    </nav>
-
-    <!-- DASHBOARD -->
-    <section id="tab-dashboard" class="section active">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">Звички сьогодні</div>
-            <div class="stat-value" id="statHabits">0/0</div>
-            <div class="stat-sub" id="statStreakBest">Найкраща серія: 0 дн.</div>
+      <!-- Daily Tasks & All-Time Tasks -->
+      <div class="tasks-grid">
+        <!-- Daily Tasks -->
+        <div class="glass-card">
+          <div class="section-head">
+            <div class="section-title">
+              <span>📅 Задачі на день</span>
+              <span class="count-pill" id="dailyCounterPill">0/0</span>
+            </div>
           </div>
-          <div class="stat-icon" style="background: var(--success-soft); color: var(--success);">🔥</div>
-        </div>
-
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">Задачі на день</div>
-            <div class="stat-value" id="statTodos">0/0</div>
-            <div class="stat-sub">План продуктивності</div>
-          </div>
-          <div class="stat-icon" style="background: var(--accent-soft); color: var(--accent);">✅</div>
-        </div>
-
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">Фокус сьогодні</div>
-            <div class="stat-value" id="statFocus">0 хв</div>
-            <div class="stat-sub">Глибока концентрація</div>
-          </div>
-          <div class="stat-icon" style="background: var(--warning-soft); color: var(--warning);">⚡</div>
-        </div>
-
-        <div class="stat-card">
-          <div>
-            <div class="stat-label">Активні цілі</div>
-            <div class="stat-value" id="statGoals">0</div>
-            <div class="stat-sub" id="statGoalsDone">Виконано: 0</div>
-          </div>
-          <div class="stat-icon" style="background: rgba(168, 85, 247, 0.16); color: var(--purple);">🏆</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🔥 Щоденні звички</div>
-            <button class="btn btn-sm" onclick="openModal('habitModal')">+ Звичка</button>
-          </div>
-          <div id="dashHabitsList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">📌 Швидкі задачі дня</div>
-          </div>
-          <form class="inline-form" onsubmit="addTodo(event, 'dashTodoInput', 'dashTodoPrio')">
-            <input type="text" id="dashTodoInput" placeholder="Що потрібно зробити сьогодні?" required />
-            <select id="dashTodoPrio" style="width: 115px;">
-              <option value="med">Середній</option>
-              <option value="high">Важливо</option>
-              <option value="low">Легко</option>
-            </select>
-            <button type="submit" class="btn">+</button>
+          <form class="input-row" onsubmit="handleAddTask(event, 'daily')">
+            <input type="text" id="dailyTaskInput" placeholder="Що треба зробити сьогодні?" required />
+            <button type="submit" class="btn">+ Додати</button>
           </form>
-          <div id="dashTodosList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HABITS & TODOS -->
-    <section id="tab-habits" class="section">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🔥 Трекер звичок (7 днів)</div>
-            <button class="btn btn-sm" onclick="openModal('habitModal')">+ Нова звичка</button>
-          </div>
-          <div id="fullHabitsList"></div>
+          <div class="task-list" id="dailyTaskList"></div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">✅ Планер задач</div>
-            <button class="btn btn-sm btn-secondary" onclick="clearCompletedTodos()">Очистити виконані</button>
+        <!-- General / All-Time Tasks -->
+        <div class="glass-card">
+          <div class="section-head">
+            <div class="section-title">
+              <span>🌌 Задачі взагалі (на весь час)</span>
+              <span class="count-pill" id="generalCounterPill">0/0</span>
+            </div>
           </div>
-          <form class="inline-form" onsubmit="addTodo(event, 'fullTodoInput', 'fullTodoPrio')">
-            <input type="text" id="fullTodoInput" placeholder="Нове завдання..." required />
-            <select id="fullTodoPrio" style="width: 115px;">
-              <option value="med">Середній</option>
-              <option value="high">Важливо</option>
-              <option value="low">Легко</option>
-            </select>
-            <button type="submit" class="btn">Додати</button>
+          <form class="input-row" onsubmit="handleAddTask(event, 'general')">
+            <input type="text" id="generalTaskInput" placeholder="Глобальна задача або справа..." required />
+            <button type="submit" class="btn">+ Додати</button>
           </form>
-          <div id="fullTodosList"></div>
+          <div class="task-list" id="generalTaskList"></div>
         </div>
       </div>
     </section>
 
-    <!-- GOALS -->
-    <section id="tab-goals" class="section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🎯 Мої цілі та великі проєкти</div>
-          <button class="btn" onclick="openModal('goalModal')">+ Створити ціль</button>
+    <!-- 2. ЗВИЧКИ -->
+    <section id="view-habits" class="view-section">
+      <div class="glass-card">
+        <div class="section-head">
+          <div class="section-title">
+            <span>🔥 Мої щоденні звички</span>
+            <span class="count-pill" id="habitsDonePill">0/0 сьогодні</span>
+          </div>
         </div>
-        <div id="goalsList"></div>
+
+        <form class="input-row" onsubmit="handleAddHabit(event)" style="max-width: 620px;">
+          <input type="text" id="habitNameInput" placeholder="Впиши свою звичку (напр. Тренування, Кодинг 1 год, Читання)..." required />
+          <button type="submit" class="btn">+ Додати звичку</button>
+        </form>
+
+        <div id="habitsContainer"></div>
       </div>
     </section>
 
-    <!-- FOCUS TIMER -->
-    <section id="tab-focus" class="section">
-      <div class="card" style="max-width: 560px; margin: 0 auto;">
-        <div class="card-header" style="justify-content: center;">
-          <div class="card-title">⏱️ Таймер глибокого фокусу (Pomodoro)</div>
+    <!-- 3. КНИГИ -->
+    <section id="view-books" class="view-section">
+      <div class="glass-card">
+        <div class="section-head">
+          <div class="section-title">
+            <span>📚 Моя бібліотека</span>
+            <span class="count-pill" id="booksTotalPill">0 книг</span>
+          </div>
+          <button class="btn" onclick="openBookModal()">+ Додати книгу</button>
         </div>
 
-        <div class="pomodoro-box">
-          <div class="mode-switch">
-            <button class="mode-btn active" id="modeFocusBtn" onclick="setTimerMode('focus')">Фокус (+25 XP)</button>
-            <button class="mode-btn" id="modeBreakBtn" onclick="setTimerMode('break')">Перерва</button>
-          </div>
-
-          <div class="timer-ring-wrap">
-            <svg viewBox="0 0 220 220">
-              <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
-              <circle class="ring-progress" id="timerRing" cx="110" cy="110" r="100"></circle>
-            </svg>
-            <div class="timer-display">
-              <div class="timer-time" id="timerDisplay">25:00</div>
-              <div class="timer-label" id="timerStatusLabel">Готовий до роботи</div>
-            </div>
-          </div>
-
-          <div class="timer-controls">
-            <button class="btn" id="timerStartBtn" onclick="toggleTimer()">▶ Старт</button>
-            <button class="btn btn-secondary" onclick="resetTimer()">↺ Скинути</button>
-          </div>
-
-          <div class="timer-settings">
-            <label>Фокус (хв): <input type="number" id="focusMinutesInput" min="1" max="180" value="25" onchange="updateTimerSettings()" /></label>
-            <label>Перерва (хв): <input type="number" id="breakMinutesInput" min="1" max="60" value="5" onchange="updateTimerSettings()" /></label>
-          </div>
+        <div class="filter-pills" id="bookFilterPills">
+          <button class="filter-pill active" data-filter="all" onclick="setBookFilter('all', this)">Усі (<span id="countBookAll">0</span>)</button>
+          <button class="filter-pill" data-filter="reading" onclick="setBookFilter('reading', this)">📖 Читаю зараз (<span id="countBookReading">0</span>)</button>
+          <button class="filter-pill" data-filter="want" onclick="setBookFilter('want', this)">🔖 Хочу прочитати (<span id="countBookWant">0</span>)</button>
+          <button class="filter-pill" data-filter="done" onclick="setBookFilter('done', this)">✅ Прочитав (<span id="countBookDone">0</span>)</button>
         </div>
+
+        <div id="booksContainer"></div>
       </div>
     </section>
 
-    <!-- JOURNAL -->
-    <section id="tab-journal" class="section">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">✍️ Запис за сьогодні (+20 XP)</div>
+    <!-- 4. ЩОДЕННИК -->
+    <section id="view-journal" class="view-section">
+      <div class="journal-layout">
+        <div class="glass-card" style="height: fit-content;">
+          <div class="section-head">
+            <div class="section-title">✍️ Новий запис</div>
           </div>
-          <form onsubmit="saveJournalEntry(event)">
-            <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Як твій настрій та енергія?</label>
-            <div class="mood-picker" id="moodPicker">
-              <button type="button" class="mood-btn selected" data-mood="🔥 На максимумі" onclick="selectMood(this)">
-                <span>🔥</span><small>Топ</small>
-              </button>
-              <button type="button" class="mood-btn" data-mood="😊 Добре" onclick="selectMood(this)">
-                <span>😊</span><small>Добре</small>
-              </button>
-              <button type="button" class="mood-btn" data-mood="😐 Нормально" onclick="selectMood(this)">
-                <span>😐</span><small>Норм</small>
-              </button>
-              <button type="button" class="mood-btn" data-mood="😴 Втомлений" onclick="selectMood(this)">
-                <span>😴</span><small>Втома</small>
-              </button>
-              <button type="button" class="mood-btn" data-mood="😤 Стрес" onclick="selectMood(this)">
-                <span>😤</span><small>Стрес</small>
-              </button>
+          <form onsubmit="handleAddJournal(event)">
+            <div class="field-group">
+              <label>Заголовок або головна думка (необов'язково)</label>
+              <input type="text" id="journalTitleInput" placeholder="Підсумки дня, ідея, настрій..." />
             </div>
-
-            <div class="form-group">
-              <label>Головна перемога або за що ти вдячний сьогодні:</label>
-              <input type="text" id="journalGratitude" placeholder="Наприклад: закрив складне завдання, потренувався..." required />
+            <div class="field-group">
+              <label>Що сьогодні на думці?</label>
+              <textarea id="journalTextInput" rows="7" placeholder="Запиши все, що хочеш зберегти..." required></textarea>
             </div>
-
-            <div class="form-group">
-              <label>Думки, інсайти або план на завтра:</label>
-              <textarea id="journalNote" rows="4" placeholder="Запиши свої думки..."></textarea>
-            </div>
-
-            <button type="submit" class="btn" style="width: 100%;">Зберегти запис</button>
+            <button type="submit" class="btn" style="width: 100%;">Зберегти в щоденник</button>
           </form>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">📚 Історія рефлексій</div>
+        <div class="glass-card">
+          <div class="section-head">
+            <div class="section-title">
+              <span>📓 Мої записи</span>
+              <span class="count-pill" id="journalCountPill">0</span>
+            </div>
           </div>
-          <div id="journalList"></div>
+          <div id="journalContainer"></div>
         </div>
       </div>
     </section>
-  </main>
-
-  <!-- MODAL: ADD HABIT -->
-  <div class="modal-backdrop" id="habitModal">
-    <div class="modal">
-      <div class="card-header">
-        <div class="card-title">🔥 Нова звичка</div>
-        <button class="icon-btn" onclick="closeModal('habitModal')">✕</button>
-      </div>
-      <form onsubmit="addHabit(event)">
-        <div class="form-group">
-          <label>Назва звички</label>
-          <input type="text" id="habitTitleInput" placeholder="Наприклад: Читати 20 сторінок / Кодити 1 год" required />
-        </div>
-        <div class="form-group">
-          <label>Категорія</label>
-          <select id="habitCategoryInput">
-            <option value="🧠 Навчання та IT">🧠 Навчання та IT</option>
-            <option value="💪 Спорт та здоров'я">💪 Спорт та здоров'я</option>
-            <option value="⚡ Продуктивність">⚡ Продуктивність</option>
-            <option value="📚 Читання та розвиток">📚 Читання та розвиток</option>
-            <option value="🧘 Ментальний баланс">🧘 Ментальний баланс</option>
-          </select>
-        </div>
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('habitModal')">Скасувати</button>
-          <button type="submit" class="btn">Створити (+15 XP за виконання)</button>
-        </div>
-      </form>
-    </div>
   </div>
 
-  <!-- MODAL: ADD GOAL -->
-  <div class="modal-backdrop" id="goalModal">
-    <div class="modal">
-      <div class="card-header">
-        <div class="card-title">🎯 Нова ціль</div>
-        <button class="icon-btn" onclick="closeModal('goalModal')">✕</button>
+  <!-- FLOATING BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-dock-wrap" aria-label="Головна навігація">
+    <div class="bottom-dock">
+      <button class="dock-item active" data-target="home" onclick="switchView('home', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Головна</span>
+      </button>
+
+      <button class="dock-item" data-target="habits" onclick="switchView('habits', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+        </svg>
+        <span>Звички</span>
+      </button>
+
+      <button class="dock-item" data-target="books" onclick="switchView('books', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Книги</span>
+      </button>
+
+      <button class="dock-item" data-target="journal" onclick="switchView('journal', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Щоденник</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: ADD / EDIT BOOK -->
+  <div class="modal-overlay" id="bookModal">
+    <div class="modal-box">
+      <div class="section-head">
+        <div class="section-title" id="bookModalTitle">📖 Додати книгу</div>
+        <button class="btn-icon" onclick="closeModal('bookModal')">✕</button>
       </div>
-      <form onsubmit="addGoal(event)">
-        <div class="form-group">
-          <label>Назва цілі</label>
-          <input type="text" id="goalTitleInput" placeholder="Наприклад: Прочитати 12 книг або Запустити проєкт" required />
+      <form onsubmit="handleSaveBook(event)">
+        <input type="hidden" id="editBookId" value="" />
+        <div class="field-group">
+          <label>Назва книги</label>
+          <input type="text" id="bookTitleInput" placeholder="Наприклад: Розум убивці" required />
         </div>
-        <div class="form-group">
-          <label>Тип відстеження</label>
-          <select id="goalTypeInput" onchange="toggleGoalTypeFields()">
-            <option value="numeric">Числовий прогрес (напр. 0 / 12)</option>
-            <option value="checklist">Чек-лист підзавдань (кроки)</option>
+        <div class="field-group">
+          <label>Автор</label>
+          <input type="text" id="bookAuthorInput" placeholder="Наприклад: Майк Омер" />
+        </div>
+        <div class="field-group">
+          <label>Статус</label>
+          <select id="bookStatusInput" onchange="toggleBookPagesFields()">
+            <option value="reading">📖 Читаю зараз</option>
+            <option value="want">🔖 Хочу прочитати</option>
+            <option value="done">✅ Прочитав</option>
           </select>
         </div>
-        <div id="goalNumericFields" class="form-group" style="display: flex; gap: 10px;">
+        <div id="bookPagesGroup" class="field-group" style="display: flex; gap: 10px;">
           <div style="flex: 1;">
-            <label>Цільове значення</label>
-            <input type="number" id="goalTargetInput" min="1" value="10" />
+            <label>Прочитано сторінок</label>
+            <input type="number" id="bookCurrentPageInput" min="0" value="0" />
           </div>
           <div style="flex: 1;">
-            <label>Одиниця виміру</label>
-            <input type="text" id="goalUnitInput" placeholder="книг / год / км" value="кроків" />
+            <label>Всього сторінок</label>
+            <input type="number" id="bookTotalPagesInput" min="0" placeholder="320" />
           </div>
         </div>
-        <div id="goalChecklistFields" class="form-group" style="display: none;">
-          <label>Етапи (кожен з нового рядка)</label>
-          <textarea id="goalStepsInput" rows="4" placeholder="Створити дизайн&#10;Написати код&#10;Задеплоїти на Vercel"></textarea>
+        <div class="field-group">
+          <label>Нотатка або враження (необов'язково)</label>
+          <textarea id="bookNoteInput" rows="3" placeholder="Цитата, думка або чому хочеш прочитати..."></textarea>
         </div>
         <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('goalModal')">Скасувати</button>
-          <button type="submit" class="btn">Додати ціль</button>
+          <button type="button" class="btn btn-ghost" onclick="closeModal('bookModal')">Скасувати</button>
+          <button type="submit" class="btn">Зберегти книгу</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- MODAL: BACKUP -->
-  <div class="modal-backdrop" id="backupModal">
-    <div class="modal">
-      <div class="card-header">
-        <div class="card-title">💾 Резервна копія прогресу</div>
-        <button class="icon-btn" onclick="closeModal('backupModal')">✕</button>
+  <div class="modal-overlay" id="backupModal">
+    <div class="modal-box">
+      <div class="section-head">
+        <div class="section-title">💾 Резервна копія даних</div>
+        <button class="btn-icon" onclick="closeModal('backupModal')">✕</button>
       </div>
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
-        Усі твої дані зберігаються локально у браузері. Ти можеш завантажити файл бекапу, щоб перенести прогрес на телефон чи інший ПК.
+      <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 16px;">
+        Усі задачі, звички, книги та записи щоденника зберігаються у твоєму браузері. Завантаж бекап, щоб перенести дані між ноутбуком і телефоном.
       </p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
-        <button class="btn" onclick="exportData()">⬇️ Завантажити резервну копію (.json)</button>
-        <label class="btn btn-secondary" style="cursor: pointer;">
+        <button class="btn" onclick="exportBackup()">⬇️ Завантажити файл резервної копії (.json)</button>
+        <label class="btn btn-ghost" style="cursor: pointer;">
           ⬆️ Відновити з файлу (.json)
-          <input type="file" accept=".json" style="display: none;" onchange="importData(event)" />
+          <input type="file" accept=".json" style="display: none;" onchange="importBackup(event)" />
         </label>
       </div>
     </div>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-stack" id="toastStack"></div>
 
   <script>
-    const STORAGE_KEY = 'shlyakh_rozvytku_v1';
+    const STORAGE_KEY = 'abyss_self_tracker_v2';
 
     function getTodayStr() {
       const d = new Date();
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function getOffsetDateStr(offsetDays) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    const defaultState = {
-      xp: 0,
-      theme: 'dark',
-      focusMinutesToday: 0,
-      lastActiveDate: getTodayStr(),
-      timerSettings: { focus: 25, break: 5 },
-      todos: [
-        { id: 1, text: 'Налаштувати свій трекер саморозвитку', priority: 'high', done: false, xpAwarded: false }
-      ],
-      habits: [
-        { id: 101, title: '30 хвилин навчання або кодингу', category: '🧠 Навчання та IT', completedDates: [] },
-        { id: 102, title: 'Фізична активність / тренування', category: "💪 Спорт та здоров'я", completedDates: [] },
-        { id: 103, title: 'Читання книги 15+ сторінок', category: '📚 Читання та розвиток', completedDates: [] }
-      ],
-      goals: [
-        {
-          id: 201,
-          title: 'Запустити власний веб-проєкт на GitHub та Vercel',
-          type: 'checklist',
-          completed: false,
-          items: [
-            { id: 1, text: 'Створити репозиторій на GitHub', done: false },
-            { id: 2, text: 'Завантажити index.html', done: false },
-            { id: 3, text: 'Підключити до Vercel та перевірити сайт', done: false }
-          ]
-        }
-      ],
+    function getCurrentWeekDates() {
+      const now = new Date();
+      const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() + diffToMonday);
+
+      const labels = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+      const today = getTodayStr();
+      return labels.map((label, idx) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + idx);
+        const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return { label, dateStr, isToday: dateStr === today };
+      });
+    }
+
+    const defaultData = {
+      tasks: [],
+      habits: [],
+      books: [],
       journal: []
     };
 
     let state = loadState();
-    let selectedMood = '🔥 На максимумі';
+    let currentBookFilter = 'all';
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
+        if (!raw) return structuredClone(defaultData);
         const parsed = JSON.parse(raw);
-        const merged = { ...structuredClone(defaultState), ...parsed };
-        if (merged.lastActiveDate !== getTodayStr()) {
-          merged.focusMinutesToday = 0;
-          merged.lastActiveDate = getTodayStr();
-        }
-        return merged;
+        return {
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+          books: Array.isArray(parsed.books) ? parsed.books : [],
+          journal: Array.isArray(parsed.journal) ? parsed.journal : []
+        };
       } catch (e) {
-        return structuredClone(defaultState);
+        return structuredClone(defaultData);
       }
     }
 
     function saveState() {
-      state.lastActiveDate = getTodayStr();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    function showToast(msg) {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      el.className = 'toast';
-      el.textContent = msg;
-      container.appendChild(el);
+    function toast(text) {
+      const stack = document.getElementById('toastStack');
+      const item = document.createElement('div');
+      item.className = 'toast-msg';
+      item.textContent = text;
+      stack.appendChild(item);
       setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-        el.style.transition = 'all 0.2s ease';
-        setTimeout(() => el.remove(), 220);
-      }, 2600);
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(-8px)';
+        item.style.transition = 'all 0.2s ease';
+        setTimeout(() => item.remove(), 220);
+      }, 2400);
     }
 
-    // XP & Levels
-    function addXP(amount, reason) {
-      const oldLevel = Math.floor(state.xp / 100) + 1;
-      state.xp = Math.max(0, state.xp + amount);
-      const newLevel = Math.floor(state.xp / 100) + 1;
-      if (amount > 0) {
-        showToast(`+${amount} XP • ${reason}`);
-      }
-      if (newLevel > oldLevel) {
-        setTimeout(() => showToast(`🎉 Вітаємо! Ти досяг ${newLevel} рівня!`), 400);
-      }
-    }
-
-    function getRank(level) {
-      if (level >= 20) return 'Легенда дисципліни';
-      if (level >= 15) return 'Архітектор життя';
-      if (level >= 10) return 'Майстер фокусу';
-      if (level >= 6) return 'Стратег';
-      if (level >= 3) return 'Практик';
-      return 'Новачок';
-    }
-
-    // Theme & Navigation
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      saveState();
-    }
-
-    function switchTab(tabName, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(`tab-${tabName}`).classList.add('active');
+    // Navigation & Modals
+    function switchView(viewName, btn) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
       if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openModal(id) {
@@ -1343,72 +1506,125 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // To-Dos
-    function addTodo(e, inputId, prioId) {
+    // ==================== 1. TASKS & WEEKLY COUNTER ====================
+    function handleAddTask(e, scope) {
       e.preventDefault();
+      const inputId = scope === 'daily' ? 'dailyTaskInput' : 'generalTaskInput';
       const input = document.getElementById(inputId);
-      const prio = document.getElementById(prioId).value;
       const text = input.value.trim();
       if (!text) return;
-      state.todos.unshift({
-        id: Date.now(),
+
+      state.tasks.unshift({
+        id: Date.now() + Math.random(),
         text,
-        priority: prio,
+        scope,
         done: false,
-        xpAwarded: false
+        createdAt: getTodayStr(),
+        completedAt: null
       });
+
       input.value = '';
       saveState();
     }
 
-    function toggleTodo(id) {
-      const item = state.todos.find(t => t.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      if (item.done && !item.xpAwarded) {
-        item.xpAwarded = true;
-        addXP(10, 'Задачу виконано');
+    function toggleTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      task.completedAt = task.done ? getTodayStr() : null;
+      saveState();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+    }
+
+    function renderHome() {
+      const today = getTodayStr();
+      const weekDays = getCurrentWeekDates();
+      const weekSet = new Set(weekDays.map(d => d.dateStr));
+
+      // Weekly stats
+      const completedThisWeek = state.tasks.filter(t => t.done && t.completedAt && weekSet.has(t.completedAt));
+      const completedToday = state.tasks.filter(t => t.done && t.completedAt === today).length;
+      const completedTotal = state.tasks.filter(t => t.done).length;
+
+      document.getElementById('weeklyDoneCount').textContent = completedThisWeek.length;
+      document.getElementById('weeklySubStats').textContent = `Сьогодні закрито: ${completedToday} • Всього закрито: ${completedTotal}`;
+
+      // Mini bar chart Mon-Sun
+      const countsByDay = weekDays.map(d => ({
+        ...d,
+        count: state.tasks.filter(t => t.done && t.completedAt === d.dateStr).length
+      }));
+      const maxDayCount = Math.max(1, ...countsByDay.map(c => c.count));
+
+      document.getElementById('weeklyBarsChart').innerHTML = countsByDay.map(d => {
+        const pct = d.count === 0 ? 8 : Math.max(18, Math.round((d.count / maxDayCount) * 100));
+        return `
+          <div class="week-bar-col ${d.isToday ? 'today' : ''}" title="${d.label}: ${d.count} задач">
+            <div class="week-bar-track">
+              <div class="week-bar-fill" style="height: ${pct}%; opacity: ${d.count === 0 ? '0.25' : '1'};"></div>
+            </div>
+            <span class="week-bar-day">${d.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Daily tasks: show active daily tasks + tasks completed today (auto-clears yesterday's completed tasks)
+      const visibleDaily = state.tasks.filter(t => t.scope === 'daily' && (!t.done || t.completedAt === today));
+      const dailyDoneCount = visibleDaily.filter(t => t.done).length;
+      document.getElementById('dailyCounterPill').textContent = `${dailyDoneCount}/${visibleDaily.length}`;
+
+      const dailyListEl = document.getElementById('dailyTaskList');
+      if (!visibleDaily.length) {
+        dailyListEl.innerHTML = `<div class="empty-box"><strong>На сьогодні задач немає</strong>Додай план на цей день вище</div>`;
+      } else {
+        dailyListEl.innerHTML = visibleDaily.map(t => renderTaskRow(t)).join('');
       }
-      saveState();
-    }
 
-    function deleteTodo(id) {
-      state.todos = state.todos.filter(t => t.id !== id);
-      saveState();
-    }
+      // General tasks: all-time tasks
+      const generalTasks = state.tasks.filter(t => t.scope === 'general');
+      const generalDoneCount = generalTasks.filter(t => t.done).length;
+      document.getElementById('generalCounterPill').textContent = `${generalDoneCount}/${generalTasks.length}`;
 
-    function clearCompletedTodos() {
-      state.todos = state.todos.filter(t => !t.done);
-      saveState();
-    }
-
-    // Habits
-    function calculateStreak(completedDates) {
-      const set = new Set(completedDates);
-      let streak = 0;
-      let offset = set.has(getTodayStr()) ? 0 : -1;
-      while (set.has(getOffsetDateStr(offset))) {
-        streak++;
-        offset--;
+      const generalListEl = document.getElementById('generalTaskList');
+      if (!generalTasks.length) {
+        generalListEl.innerHTML = `<div class="empty-box"><strong>Загальний список порожній</strong>Запиши справи, які треба зробити взагалі</div>`;
+      } else {
+        generalListEl.innerHTML = generalTasks.map(t => renderTaskRow(t)).join('');
       }
-      return streak;
     }
 
-    function addHabit(e) {
+    function renderTaskRow(task) {
+      return `
+        <div class="task-row ${task.done ? 'completed' : ''}">
+          <div class="task-main" onclick="toggleTask(${task.id})">
+            <div class="custom-check">${task.done ? '✓' : ''}</div>
+            <span class="task-text">${escapeHtml(task.text)}</span>
+          </div>
+          <button class="btn-icon danger" onclick="deleteTask(${task.id})" title="Видалити">✕</button>
+        </div>
+      `;
+    }
+
+    // ==================== 2. HABITS ====================
+    function handleAddHabit(e) {
       e.preventDefault();
-      const title = document.getElementById('habitTitleInput').value.trim();
-      const category = document.getElementById('habitCategoryInput').value;
-      if (!title) return;
+      const input = document.getElementById('habitNameInput');
+      const name = input.value.trim();
+      if (!name) return;
+
       state.habits.push({
-        id: Date.now(),
-        title,
-        category,
+        id: Date.now() + Math.random(),
+        name,
         completedDates: []
       });
-      document.getElementById('habitTitleInput').value = '';
-      closeModal('habitModal');
+
+      input.value = '';
       saveState();
-      showToast('Звичку додано!');
+      toast('Звичку закріплено на кожен день');
     }
 
     function toggleHabitToday(id) {
@@ -1418,10 +1634,8 @@
       const idx = habit.completedDates.indexOf(today);
       if (idx === -1) {
         habit.completedDates.push(today);
-        addXP(15, `Звичка: ${habit.title}`);
       } else {
         habit.completedDates.splice(idx, 1);
-        addXP(-15, '');
       }
       saveState();
     }
@@ -1431,452 +1645,464 @@
       saveState();
     }
 
-    // Goals
-    function toggleGoalTypeFields() {
-      const type = document.getElementById('goalTypeInput').value;
-      document.getElementById('goalNumericFields').style.display = type === 'numeric' ? 'flex' : 'none';
-      document.getElementById('goalChecklistFields').style.display = type === 'checklist' ? 'block' : 'none';
-    }
-
-    function addGoal(e) {
-      e.preventDefault();
-      const title = document.getElementById('goalTitleInput').value.trim();
-      const type = document.getElementById('goalTypeInput').value;
-      if (!title) return;
-
-      if (type === 'numeric') {
-        const target = Math.max(1, parseInt(document.getElementById('goalTargetInput').value, 10) || 10);
-        const unit = document.getElementById('goalUnitInput').value.trim() || 'кроків';
-        state.goals.unshift({
-          id: Date.now(),
-          title,
-          type: 'numeric',
-          current: 0,
-          target,
-          unit,
-          completed: false
-        });
-      } else {
-        const rawSteps = document.getElementById('goalStepsInput').value
-          .split('\n')
-          .map(s => s.trim())
-          .filter(Boolean);
-        const items = (rawSteps.length ? rawSteps : ['Перший крок']).map((text, idx) => ({
-          id: Date.now() + idx,
-          text,
-          done: false
-        }));
-        state.goals.unshift({
-          id: Date.now(),
-          title,
-          type: 'checklist',
-          items,
-          completed: false
-        });
+    function getHabitStreak(dates) {
+      const set = new Set(dates);
+      let streak = 0;
+      let offset = set.has(getTodayStr()) ? 0 : -1;
+      while (set.has(getOffsetDateStr(offset))) {
+        streak++;
+        offset--;
       }
-
-      document.getElementById('goalTitleInput').value = '';
-      document.getElementById('goalStepsInput').value = '';
-      closeModal('goalModal');
-      saveState();
-      showToast('Нову ціль створено!');
+      return streak;
     }
 
-    function updateNumericGoal(id, delta) {
-      const goal = state.goals.find(g => g.id === id);
-      if (!goal || goal.type !== 'numeric') return;
-      goal.current = Math.min(goal.target, Math.max(0, goal.current + delta));
-      if (goal.current >= goal.target && !goal.completed) {
-        goal.completed = true;
-        addXP(100, `Ціль досягнута: ${goal.title}!`);
-      }
-      saveState();
-    }
-
-    function toggleGoalStep(goalId, stepId) {
-      const goal = state.goals.find(g => g.id === goalId);
-      if (!goal || goal.type !== 'checklist') return;
-      const step = goal.items.find(s => s.id === stepId);
-      if (!step) return;
-      step.done = !step.done;
-      const allDone = goal.items.length > 0 && goal.items.every(s => s.done);
-      if (allDone && !goal.completed) {
-        goal.completed = true;
-        addXP(100, `Ціль досягнута: ${goal.title}!`);
-      }
-      saveState();
-    }
-
-    function deleteGoal(id) {
-      state.goals = state.goals.filter(g => g.id !== id);
-      saveState();
-    }
-
-    // Pomodoro Timer
-    let timerMode = 'focus';
-    let timerInterval = null;
-    let isRunning = false;
-    let totalSeconds = state.timerSettings.focus * 60;
-    let remainingSeconds = totalSeconds;
-
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.65);
-      } catch (e) {}
-    }
-
-    function updateTimerUI() {
-      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
-      const secs = String(remainingSeconds % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
-      const circumference = 628;
-      const ratio = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
-      const offset = circumference * (1 - ratio);
-      const ring = document.getElementById('timerRing');
-      ring.style.strokeDashoffset = offset;
-      ring.style.stroke = timerMode === 'focus' ? 'var(--accent)' : 'var(--success)';
-    }
-
-    function setTimerMode(mode) {
-      pauseTimer();
-      timerMode = mode;
-      document.getElementById('modeFocusBtn').classList.toggle('active', mode === 'focus');
-      document.getElementById('modeBreakBtn').classList.toggle('active', mode === 'break');
-      totalSeconds = (mode === 'focus' ? state.timerSettings.focus : state.timerSettings.break) * 60;
-      remainingSeconds = totalSeconds;
-      document.getElementById('timerStatusLabel').textContent = mode === 'focus' ? 'Час фокусу' : 'Час відпочинку';
-      updateTimerUI();
-    }
-
-    function updateTimerSettings() {
-      const f = Math.min(180, Math.max(1, parseInt(document.getElementById('focusMinutesInput').value, 10) || 25));
-      const b = Math.min(60, Math.max(1, parseInt(document.getElementById('breakMinutesInput').value, 10) || 5));
-      state.timerSettings = { focus: f, break: b };
-      saveState();
-      if (!isRunning) {
-        setTimerMode(timerMode);
-      }
-    }
-
-    function toggleTimer() {
-      if (isRunning) {
-        pauseTimer();
-      } else {
-        isRunning = true;
-        document.getElementById('timerStartBtn').textContent = '⏸ Пауза';
-        document.getElementById('timerStatusLabel').textContent = timerMode === 'focus' ? 'Йде сесія фокусу...' : 'Перерва...';
-        timerInterval = setInterval(() => {
-          remainingSeconds--;
-          updateTimerUI();
-          if (remainingSeconds <= 0) {
-            pauseTimer();
-            playChime();
-            if (timerMode === 'focus') {
-              state.focusMinutesToday += state.timerSettings.focus;
-              addXP(25, `Фокус-сесія (${state.timerSettings.focus} хв)`);
-              saveState();
-              setTimerMode('break');
-            } else {
-              showToast('Перерва завершена! Повертаємось до справ.');
-              setTimerMode('focus');
-            }
-          }
-        }, 1000);
-      }
-    }
-
-    function pauseTimer() {
-      isRunning = false;
-      clearInterval(timerInterval);
-      document.getElementById('timerStartBtn').textContent = '▶ Старт';
-    }
-
-    function resetTimer() {
-      setTimerMode(timerMode);
-    }
-
-    // Journal
-    function selectMood(btn) {
-      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedMood = btn.dataset.mood;
-    }
-
-    function saveJournalEntry(e) {
-      e.preventDefault();
-      const gratitude = document.getElementById('journalGratitude').value.trim();
-      const note = document.getElementById('journalNote').value.trim();
-      if (!gratitude) return;
-
+    function renderHabits() {
       const today = getTodayStr();
-      const alreadyToday = state.journal.some(j => j.date === today);
+      const doneTodayCount = state.habits.filter(h => h.completedDates.includes(today)).length;
+      document.getElementById('habitsDonePill').textContent = `${doneTodayCount}/${state.habits.length} сьогодні`;
 
-      state.journal.unshift({
-        id: Date.now(),
-        date: today,
-        mood: selectedMood,
-        gratitude,
-        note
+      const container = document.getElementById('habitsContainer');
+      if (!state.habits.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>У тебе ще немає доданих звичок</strong>
+            Впиши свої звички вище — вони залишатимуться тут стабільно щодня, щоб ти міг їх відмічати.
+          </div>
+        `;
+        return;
+      }
+
+      const dayNames = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const last7Days = Array.from({ length: 7 }, (_, i) => {
+        const offset = i - 6;
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        return {
+          dateStr: getOffsetDateStr(offset),
+          label: dayNames[d.getDay()],
+          isToday: offset === 0
+        };
       });
 
-      document.getElementById('journalGratitude').value = '';
-      document.getElementById('journalNote').value = '';
+      container.innerHTML = state.habits.map(h => {
+        const isDoneToday = h.completedDates.includes(today);
+        const streak = getHabitStreak(h.completedDates);
 
-      if (!alreadyToday) {
-        addXP(20, 'Запис у щоденнику');
+        return `
+          <div class="habit-card">
+            <div class="habit-left">
+              <button class="habit-toggle ${isDoneToday ? 'checked' : ''}" onclick="toggleHabitToday(${h.id})" title="Відмітити за сьогодні">
+                ${isDoneToday ? '✓' : ''}
+              </button>
+              <div>
+                <div class="habit-name">${escapeHtml(h.name)}</div>
+                <div class="habit-streak">
+                  <span class="${streak > 0 ? 'streak-hot' : ''}">🔥 Серія: ${streak} дн.</span>
+                  <span>•</span>
+                  <span>${isDoneToday ? 'Виконано сьогодні' : 'Очікує виконання'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <div class="habit-days">
+                ${last7Days.map(day => {
+                  const done = h.completedDates.includes(day.dateStr);
+                  return `
+                    <div class="h-day ${done ? 'done' : ''} ${day.isToday ? 'today' : ''}">
+                      <span>${day.label}</span>
+                      <span>${done ? '●' : '·'}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <button class="btn-icon danger" onclick="deleteHabit(${h.id})" title="Видалити звичку">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 3. BOOKS ====================
+    function openBookModal(bookId = null) {
+      const titleEl = document.getElementById('bookModalTitle');
+      if (bookId) {
+        const book = state.books.find(b => b.id === bookId);
+        if (!book) return;
+        titleEl.textContent = '✏️ Редагувати книгу';
+        document.getElementById('editBookId').value = book.id;
+        document.getElementById('bookTitleInput').value = book.title;
+        document.getElementById('bookAuthorInput').value = book.author || '';
+        document.getElementById('bookStatusInput').value = book.status;
+        document.getElementById('bookCurrentPageInput').value = book.currentPage || 0;
+        document.getElementById('bookTotalPagesInput').value = book.totalPages || '';
+        document.getElementById('bookNoteInput').value = book.note || '';
       } else {
-        showToast('Запис збережено!');
+        titleEl.textContent = '📖 Додати книгу';
+        document.getElementById('editBookId').value = '';
+        document.getElementById('bookTitleInput').value = '';
+        document.getElementById('bookAuthorInput').value = '';
+        document.getElementById('bookStatusInput').value = currentBookFilter !== 'all' ? currentBookFilter : 'reading';
+        document.getElementById('bookCurrentPageInput').value = 0;
+        document.getElementById('bookTotalPagesInput').value = '';
+        document.getElementById('bookNoteInput').value = '';
+      }
+      toggleBookPagesFields();
+      openModal('bookModal');
+    }
+
+    function toggleBookPagesFields() {
+      const status = document.getElementById('bookStatusInput').value;
+      document.getElementById('bookPagesGroup').style.display = status === 'reading' ? 'flex' : 'none';
+    }
+
+    function handleSaveBook(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editBookId').value;
+      const title = document.getElementById('bookTitleInput').value.trim();
+      const author = document.getElementById('bookAuthorInput').value.trim();
+      const status = document.getElementById('bookStatusInput').value;
+      const currentPage = Math.max(0, parseInt(document.getElementById('bookCurrentPageInput').value, 10) || 0);
+      const totalPages = Math.max(0, parseInt(document.getElementById('bookTotalPagesInput').value, 10) || 0);
+      const note = document.getElementById('bookNoteInput').value.trim();
+
+      if (!title) return;
+
+      if (editId) {
+        const book = state.books.find(b => String(b.id) === String(editId));
+        if (book) {
+          Object.assign(book, { title, author, status, currentPage, totalPages, note });
+        }
+        toast('Книгу оновлено');
+      } else {
+        state.books.unshift({
+          id: Date.now() + Math.random(),
+          title,
+          author,
+          status,
+          currentPage,
+          totalPages,
+          note
+        });
+        toast('Книгу додано до бібліотеки');
+      }
+
+      closeModal('bookModal');
+      saveState();
+    }
+
+    function changeBookStatus(id, newStatus) {
+      const book = state.books.find(b => b.id === id);
+      if (!book) return;
+      book.status = newStatus;
+      if (newStatus === 'done' && book.totalPages > 0) {
+        book.currentPage = book.totalPages;
       }
       saveState();
     }
 
-    function deleteJournalEntry(id) {
+    function addBookPages(id, delta) {
+      const book = state.books.find(b => b.id === id);
+      if (!book) return;
+      book.currentPage = Math.max(0, (book.currentPage || 0) + delta);
+      if (book.totalPages > 0 && book.currentPage >= book.totalPages) {
+        book.currentPage = book.totalPages;
+        book.status = 'done';
+        toast(`Вітаю! Книгу «${book.title}» прочитано!`);
+      }
+      saveState();
+    }
+
+    function deleteBook(id) {
+      state.books = state.books.filter(b => b.id !== id);
+      saveState();
+    }
+
+    function setBookFilter(filter, btn) {
+      currentBookFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const readingCount = state.books.filter(b => b.status === 'reading').length;
+      const wantCount = state.books.filter(b => b.status === 'want').length;
+      const doneCount = state.books.filter(b => b.status === 'done').length;
+
+      document.getElementById('booksTotalPill').textContent = `${state.books.length} книг`;
+      document.getElementById('countBookAll').textContent = state.books.length;
+      document.getElementById('countBookReading').textContent = readingCount;
+      document.getElementById('countBookWant').textContent = wantCount;
+      document.getElementById('countBookDone').textContent = doneCount;
+
+      const filtered = currentBookFilter === 'all'
+        ? state.books
+        : state.books.filter(b => b.status === currentBookFilter);
+
+      const container = document.getElementById('booksContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>У цій категорії поки немає книг</strong>
+            Натисни «+ Додати книгу», щоб записати, що читаєш зараз, хочеш прочитати або вже завершив.
+          </div>
+        `;
+        return;
+      }
+
+      const badgeMap = {
+        reading: '<span class="book-badge badge-reading">📖 Читаю зараз</span>',
+        want: '<span class="book-badge badge-want">🔖 Хочу прочитати</span>',
+        done: '<span class="book-badge badge-done">✅ Прочитав</span>'
+      };
+
+      container.innerHTML = `<div class="books-grid">${filtered.map(b => {
+        let progressHtml = '';
+        if (b.status === 'reading' && b.totalPages > 0) {
+          const pct = Math.min(100, Math.round(((b.currentPage || 0) / b.totalPages) * 100));
+          progressHtml = `
+            <div class="book-progress-wrap">
+              <div class="book-progress-top">
+                <span>${b.currentPage || 0} / ${b.totalPages} стор. (${pct}%)</span>
+                <button class="btn btn-ghost btn-sm" style="padding: 2px 8px; font-size: 0.72rem;" onclick="addBookPages(${b.id}, 10)">+10 стор.</button>
+              </div>
+              <div class="book-bar"><div class="book-bar-fill" style="width: ${pct}%"></div></div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="book-card">
+            <div>
+              ${badgeMap[b.status] || ''}
+              <div class="book-title">${escapeHtml(b.title)}</div>
+              ${b.author ? `<div class="book-author">${escapeHtml(b.author)}</div>` : ''}
+              ${progressHtml}
+              ${b.note ? `<div class="book-note" style="margin-top: 10px;">${escapeHtml(b.note)}</div>` : ''}
+            </div>
+
+            <div class="book-footer">
+              <select class="book-status-select" onchange="changeBookStatus(${b.id}, this.value)">
+                <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>📖 Читаю зараз</option>
+                <option value="want" ${b.status === 'want' ? 'selected' : ''}>🔖 Хочу прочитати</option>
+                <option value="done" ${b.status === 'done' ? 'selected' : ''}>✅ Прочитав</option>
+              </select>
+              <button class="btn-icon" onclick="openBookModal(${b.id})" title="Редагувати">✎</button>
+              <button class="btn-icon danger" onclick="deleteBook(${b.id})" title="Видалити">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    // ==================== 4. JOURNAL ====================
+    function handleAddJournal(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('journalTitleInput');
+      const textInput = document.getElementById('journalTextInput');
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const dateLabel = now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      state.journal.unshift({
+        id: Date.now() + Math.random(),
+        title: titleInput.value.trim(),
+        text,
+        dateLabel: `${dateLabel} • ${timeStr}`
+      });
+
+      titleInput.value = '';
+      textInput.value = '';
+      saveState();
+      toast('Запис збережено у щоденник');
+    }
+
+    function deleteJournal(id) {
       state.journal = state.journal.filter(j => j.id !== id);
       saveState();
     }
 
-    // Backup Export / Import
-    function exportData() {
+    function renderJournal() {
+      document.getElementById('journalCountPill').textContent = state.journal.length;
+      const container = document.getElementById('journalContainer');
+
+      if (!state.journal.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>Щоденник поки порожній</strong>
+            Напиши свій перший запис зліва — тут зберігатимуться всі твої думки та підсумки днів.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.journal.map(entry => `
+        <div class="journal-card">
+          <div class="journal-meta">
+            <span>${escapeHtml(entry.dateLabel)}</span>
+            <button class="btn-icon danger" style="width: 28px; height: 28px;" onclick="deleteJournal(${entry.id})" title="Видалити запис">✕</button>
+          </div>
+          ${entry.title ? `<div class="journal-heading">${escapeHtml(entry.title)}</div>` : ''}
+          <div class="journal-body">${escapeHtml(entry.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== BACKUP ====================
+    function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `shlyakh-rozvytku-backup-${getTodayStr()}.json`;
+      a.download = `tracker-backup-${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Файл бекапу завантажено!');
+      toast('Файл бекапу завантажено');
     }
 
-    function importData(e) {
+    function importBackup(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (evt) {
         try {
-          const imported = JSON.parse(evt.target.result);
-          if (typeof imported.xp === 'number' && Array.isArray(imported.habits)) {
-            state = { ...structuredClone(defaultState), ...imported };
-            saveState();
-            applyTheme();
-            closeModal('backupModal');
-            showToast('Прогрес успішно відновлено!');
-          } else {
-            showToast('Помилка: некоректний формат файлу.');
-          }
+          const parsed = JSON.parse(evt.target.result);
+          state = {
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+            habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+            books: Array.isArray(parsed.books) ? parsed.books : [],
+            journal: Array.isArray(parsed.journal) ? parsed.journal : []
+          };
+          saveState();
+          closeModal('backupModal');
+          toast('Дані успішно відновлено!');
         } catch (err) {
-          showToast('Не вдалося прочитати JSON-файл.');
+          toast('Помилка читання файлу бекапу');
         }
       };
       reader.readAsText(file);
     }
 
-    // Render Functions
-    function renderTodos(containerId) {
-      const container = document.getElementById(containerId);
-      if (!state.todos.length) {
-        container.innerHTML = `<div class="empty-state">Список задач порожній. Додай перше завдання!</div>`;
-        return;
-      }
-      const prioLabels = { high: 'Важливо', med: 'Середньо', low: 'Легко' };
-      container.innerHTML = state.todos.map(t => `
-        <div class="todo-item ${t.done ? 'done' : ''}">
-          <div class="todo-left" onclick="toggleTodo(${t.id})">
-            <div class="checkbox-circle">${t.done ? '✓' : ''}</div>
-            <span class="todo-text">${escapeHtml(t.text)}</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="priority-tag prio-${t.priority}">${prioLabels[t.priority]}</span>
-            <button class="btn btn-sm btn-danger" onclick="deleteTodo(${t.id})" title="Видалити">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderHabits(containerId, showWeek) {
-      const container = document.getElementById(containerId);
-      if (!state.habits.length) {
-        container.innerHTML = `<div class="empty-state">Ще немає звичок. Натисни «+ Звичка», щоб почати!</div>`;
-        return;
-      }
-      const today = getTodayStr();
-      const dayNames = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-      const last7 = Array.from({ length: 7 }, (_, i) => {
-        const offset = i - 6;
-        const dateStr = getOffsetDateStr(offset);
-        const d = new Date();
-        d.setDate(d.getDate() + offset);
-        return { dateStr, label: dayNames[d.getDay()], isToday: offset === 0 };
-      });
-
-      container.innerHTML = state.habits.map(h => {
-        const doneToday = h.completedDates.includes(today);
-        const streak = calculateStreak(h.completedDates);
-        const weekHtml = showWeek ? `
-          <div class="week-dots">
-            ${last7.map(d => {
-              const active = h.completedDates.includes(d.dateStr);
-              return `<div class="day-dot ${active ? 'active' : ''} ${d.isToday ? 'today' : ''}">
-                <span>${d.label}</span>
-                <span>${active ? '●' : '·'}</span>
-              </div>`;
-            }).join('')}
-          </div>
-        ` : '';
-
-        return `
-          <div class="habit-item">
-            <div class="habit-info">
-              <button class="habit-check ${doneToday ? 'checked' : ''}" onclick="toggleHabitToday(${h.id})">
-                ${doneToday ? '✓' : ''}
-              </button>
-              <div>
-                <div style="font-weight: 700; font-size: 0.94rem;">${escapeHtml(h.title)}</div>
-                <div class="habit-meta">
-                  <span>${escapeHtml(h.category)}</span>
-                  <span>•</span>
-                  <span class="streak-pill">🔥 ${streak} дн.</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              ${weekHtml}
-              ${showWeek ? `<button class="btn btn-sm btn-danger" onclick="deleteHabit(${h.id})">✕</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderGoals() {
-      const container = document.getElementById('goalsList');
-      if (!state.goals.length) {
-        container.innerHTML = `<div class="empty-state">У тебе поки немає цілей. Створи першу велику мету!</div>`;
-        return;
-      }
-
-      container.innerHTML = state.goals.map(g => {
-        let percent = 0;
-        let bodyHtml = '';
-
-        if (g.type === 'numeric') {
-          percent = Math.min(100, Math.round((g.current / g.target) * 100));
-          bodyHtml = `
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-muted);">
-              <span>Прогрес: <strong style="color:var(--text);">${g.current} / ${g.target} ${escapeHtml(g.unit)}</strong> (${percent}%)</span>
-              <div style="display:flex; gap:6px;">
-                <button class="btn btn-sm btn-secondary" onclick="updateNumericGoal(${g.id}, -1)">−1</button>
-                <button class="btn btn-sm" onclick="updateNumericGoal(${g.id}, 1)">+1</button>
-              </div>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-          `;
-        } else {
-          const doneCount = g.items.filter(i => i.done).length;
-          percent = g.items.length ? Math.round((doneCount / g.items.length) * 100) : 0;
-          bodyHtml = `
-            <div style="font-size:0.85rem; color:var(--text-muted);">Виконано етапів: <strong style="color:var(--text);">${doneCount} з ${g.items.length}</strong> (${percent}%)</div>
-            <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-            <div class="subtask-list">
-              ${g.items.map(step => `
-                <div class="subtask-row ${step.done ? 'done' : ''}" onclick="toggleGoalStep(${g.id}, ${step.id})">
-                  <input type="checkbox" ${step.done ? 'checked' : ''} style="width:auto; pointer-events:none;" />
-                  <span>${escapeHtml(step.text)}</span>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        }
-
-        return `
-          <div class="goal-card">
-            <div class="goal-top">
-              <div>
-                <div style="font-weight:700; font-size:1rem;">${g.completed ? '🏆 ' : '🎯 '}${escapeHtml(g.title)}</div>
-              </div>
-              <button class="btn btn-sm btn-danger" onclick="deleteGoal(${g.id})">Видалити</button>
-            </div>
-            ${bodyHtml}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderJournal() {
-      const container = document.getElementById('journalList');
-      if (!state.journal.length) {
-        container.innerHTML = `<div class="empty-state">Записів ще немає. Підбий підсумки свого дня зліва!</div>`;
-        return;
-      }
-      container.innerHTML = state.journal.map(entry => `
-        <div class="journal-entry">
-          <div class="journal-entry-head">
-            <span><strong>${escapeHtml(entry.mood)}</strong> • ${entry.date}</span>
-            <button class="btn btn-sm btn-danger" onclick="deleteJournalEntry(${entry.id})">✕</button>
-          </div>
-          <div style="font-weight:600; font-size:0.9rem; margin-bottom:4px;">✨ ${escapeHtml(entry.gratitude)}</div>
-          ${entry.note ? `<div style="font-size:0.85rem; color:var(--text-muted); white-space:pre-line;">${escapeHtml(entry.note)}</div>` : ''}
-        </div>
-      `).join('');
-    }
-
     function renderAll() {
-      // Header XP & Date
-      const level = Math.floor(state.xp / 100) + 1;
-      const currentLevelXp = state.xp % 100;
-      document.getElementById('userLevel').textContent = level;
-      document.getElementById('userRank').textContent = getRank(level);
-      document.getElementById('xpText').textContent = `${currentLevelXp} / 100 XP`;
-      document.getElementById('xpBarFill').style.width = `${currentLevelXp}%`;
-
-      const dateFormatted = new Date().toLocaleDateString('uk-UA', {
+      const dateStr = new Date().toLocaleDateString('uk-UA', {
         weekday: 'long',
         day: 'numeric',
         month: 'long'
       });
-      document.getElementById('todayDateLabel').textContent = dateFormatted.charAt(0).toUpperCase() + dateFormatted.slice(1);
+      document.getElementById('headerDate').textContent = dateStr;
 
-      // Dashboard Stats
-      const today = getTodayStr();
-      const habitsDone = state.habits.filter(h => h.completedDates.includes(today)).length;
-      const bestStreak = state.habits.reduce((max, h) => Math.max(max, calculateStreak(h.completedDates)), 0);
-      document.getElementById('statHabits').textContent = `${habitsDone}/${state.habits.length}`;
-      document.getElementById('statStreakBest').textContent = `Найкраща серія: ${bestStreak} дн.`;
-
-      const todosDone = state.todos.filter(t => t.done).length;
-      document.getElementById('statTodos').textContent = `${todosDone}/${state.todos.length}`;
-      document.getElementById('statFocus').textContent = `${state.focusMinutesToday} хв`;
-
-      const goalsDone = state.goals.filter(g => g.completed).length;
-      document.getElementById('statGoals').textContent = state.goals.length;
-      document.getElementById('statGoalsDone').textContent = `Виконано: ${goalsDone}`;
-
-      // Lists
-      renderHabits('dashHabitsList', false);
-      renderHabits('fullHabitsList', true);
-      renderTodos('dashTodosList');
-      renderTodos('fullTodosList');
-      renderGoals();
+      renderHome();
+      renderHabits();
+      renderBooks();
       renderJournal();
-
-      // Timer inputs
-      document.getElementById('focusMinutesInput').value = state.timerSettings.focus;
-      document.getElementById('breakMinutesInput').value = state.timerSettings.break;
     }
 
-    // Init
-    applyTheme();
-    updateTimerUI();
+    // ==================== INTERACTIVE CURSOR & PARTICLES ====================
+    (function initEffects() {
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      const glow = document.getElementById('cursorGlow');
+
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+      let glowX = mouseX;
+      let glowY = mouseY;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+
+        // Update card hover spotlight
+        document.querySelectorAll('.glass-card').forEach(card => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('button, a, input, select, textarea, .task-main, .dock-item, .filter-pill')) {
+          ring.classList.add('hovering');
+        } else {
+          ring.classList.remove('hovering');
+        }
+      });
+
+      // Ambient Particle Canvas
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.6
+      }));
+
+      function animate() {
+        // Smooth cursor trail interpolation
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        glowX += (mouseX - glowX) * 0.09;
+        glowY += (mouseY - glowY) * 0.09;
+
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+        glow.style.left = `${glowX}px`;
+        glow.style.top = `${glowY}px`;
+
+        // Render deep blue particles & cursor constellation lines
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(96, 165, 250, 0.38)';
+          ctx.fill();
+
+          // Connect particles near cursor
+          const dx = mouseX - p.x;
+          const dy = mouseY - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouseX, mouseY);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 150) * 0.25})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    // Initialize
     renderAll();
   </script>
 </body>
